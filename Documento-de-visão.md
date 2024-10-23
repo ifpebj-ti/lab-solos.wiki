@@ -15,7 +15,7 @@
 5. [Equipe do Projeto](#5-equipe-do-projeto)
 6. [Marcos do Projeto](#6-marcos-do-projeto)
 7. [Cronograma](#7-cronograma)
-8. [User Storie](#8-user-storie)
+8. [User Stories](#8-user-stories)
 9. [Critérios de Aceitação/Sucesso](#9-critérios-de-aceitação-sucesso)
 
 
