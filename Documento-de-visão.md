@@ -8,14 +8,14 @@
 **Belo Jardim, 22 de Outubro de 2024**
 
 ## Índice
-1. [Introdução](#1-introdução) - 3  
-2. [Descrição](#2-descrição) - 4  
-3. [Justificativa](#3-justificativa) - 4  
-4. [Partes Interessadas (Stakeholders)](#4-partes-interessadas-stakeholders) - 4  
-5. [Equipe do Projeto](#5-equipe-do-projeto) - 4  
-6. [Marcos do Projeto](#6-marcos-do-projeto) - 5  
-7. [Cronograma](#7-cronograma) - 6  
-8. [User Storie](#8-User-Storie) - 7  
+1. [Introdução](#1-introdução) 
+2. [Descrição](#2-descrição)
+3. [Justificativa](#3-justificativa)
+4. [Partes Interessadas (Stakeholders)](#4-partes-interessadas-stakeholders)
+5. [Equipe do Projeto](#5-equipe-do-projeto)
+6. [Marcos do Projeto](#6-marcos-do-projeto)
+7. [Cronograma](#7-cronograma)
+8. [User Storie](#8-user-storie)
 9. [Critérios de Aceitação/Sucesso](#9-critérios-de-aceitação-sucesso) - 9  
 
 
