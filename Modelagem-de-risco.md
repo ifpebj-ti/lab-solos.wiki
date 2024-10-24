@@ -2,6 +2,8 @@
 
 ## Cenário
 
+Este documento de modelagem de ameaças identifica as principais vulnerabilidades no sistema de gerenciamento de insumos e reagentes de laboratório. Ao focar nas ameaças mais críticas, como comprometimento do código-fonte e vazamento de credenciais, e implementando as devidas medidas de mitigação, é possível garantir maior segurança e confiabilidade no sistema, protegendo o estoque e os dados dos usuários. A segurança deve ser revisada continuamente à medida que o sistema evolui.
+
 ### Ativos
 
 - Código-fonte do sistema de gerenciamento de insumos e reagentes.
@@ -114,7 +116,4 @@ As ameaças identificadas foram avaliadas com base em sua gravidade e probabilid
 - Verificação de identidade e aprovação por parte dos administradores.
 - Registro detalhado de atividades e notificações para os administradores em caso de tentativas de acesso suspeitas.
 
-## Conclusão
-
-Este documento de modelagem de ameaças identifica as principais vulnerabilidades no sistema de gerenciamento de insumos e reagentes de laboratório. Ao focar nas ameaças mais críticas, como comprometimento do código-fonte e vazamento de credenciais, e implementando as devidas medidas de mitigação, é possível garantir maior segurança e confiabilidade no sistema, protegendo o estoque e os dados dos usuários. A segurança deve ser revisada continuamente à medida que o sistema evolui.
 
