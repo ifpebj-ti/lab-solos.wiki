@@ -30,8 +30,9 @@ Alguns institutos utilizam módulos de ERP para controlar o estoque e os insumos
 | Notificações de Validade           | **Sim**                       | Sim                         | Sim                           | Sim                            | Não                           |
 | Rastreio de Histórico de Uso       | **Sim**                       | Sim                         | Sim                           | Sim                            | Limitado                      |
 | Acesso Multiusuário                | **Sim**                       | Sim                         | Sim                           | Sim                            | Limitado                      |
-| Integração com Instituições de Ensino | **Sim, direcionado**        | Não                         | Não                           | Limitado                       | Sim, mas sem automação        |
+| Colaboração entre Instituições de Ensino | **Sim, direcionado**        | Não                         | Não                           | Limitado                       | Sim, mas sem automação        |
 | Custo/Complexidade                 | **Acessível e Simples**       | Alto                        | Alto                          | Médio                          | Baixo                         |
+| Empréstimos de insumos e equipamentos       | **Sim**                       | Não                         | Não                             | Não                             | Não                       |
 
 ## 5. Vantagens Competitivas do Labon
 
