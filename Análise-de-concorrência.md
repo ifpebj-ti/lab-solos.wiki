@@ -51,4 +51,4 @@ Alguns institutos utilizam módulos de ERP para controlar o estoque e os insumos
 
 - **Customização para Outras Áreas de Ensino**: Expandir a usabilidade de Labon para outros tipos de laboratórios educacionais (como química e biologia) pode abrir novas oportunidades de mercado.
 
-Labon se apresenta como uma solução única e vantajosa para instituições educacionais com laboratórios que demandam um sistema acessível, seguro e fácil de gerenciar. Além de tudo É GRATUITO!
+Labon se apresenta como uma solução única e vantajosa para instituições educacionais com laboratórios que demandam um sistema acessível, seguro e fácil de gerenciar. Além do mais, É GRATUITO!
