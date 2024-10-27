@@ -1,7 +1,7 @@
 # Análise de Concorrência do Sistema Labon
 
 ## 1. Visão Geral
-Labon é uma solução de gerenciamento de estoque focada no controle de insumos e reagentes de laboratórios, com um diferencial em suporte à organização, monitoramento e segurança no uso de recursos. O sistema possui um foco educacional e ambiental, atendendo especificamente as necessidades de um laboratório de solos e sustentabilidade ambiental, o que o diferencia de muitos concorrentes de soluções mais gerais de gestão de laboratórios.
+Labon é uma solução de gerenciamento de estoque focada no controle de insumos e reagentes de laboratórios, com um diferencial em suporte à organização, monitoramento e segurança no uso de recursos. O sistema possui um foco educacional e ambiental, , o que o diferencia de muitos concorrentes de soluções mais gerais de gestão de laboratórios.
 
 ## 2. Concorrentes Diretos
 
