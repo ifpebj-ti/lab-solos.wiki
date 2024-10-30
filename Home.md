@@ -16,7 +16,7 @@
 **- Função: DevSecOps**
 ## 2. Ricardo Espindola ⚽️
 **- UI/UX e Dev Front-End**
-## 3. Tomás ☕️
+## 3. Tomás Abdias ☕️
 **- Dev Back-End**
 
 ## 📚 Documentação
