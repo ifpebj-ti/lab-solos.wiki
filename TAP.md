@@ -5,7 +5,7 @@
 **Versão 1.0**
 
 ### Responsáveis
-1. Jéssica Roberta de Souza Santos (@discente.ifpe.edu.br)
+1. Jéssica Roberta de Souza Santos (jrss1@discente.ifpe.edu.br)
 2. José Ricardo Espíndola Macena (jrem1@discente.ifpe.edu.br)
 3. Tomás Abdias dos Anjos Lima (taal@discente.ifpe.edu.br)
 
