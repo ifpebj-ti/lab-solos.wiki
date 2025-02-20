@@ -1,5 +1,3 @@
-# 📌 Executando o Sistema Localmente com Docker Compose
-
 ## ✅ **Pré-requisitos**
 Antes de iniciar, você precisa ter instalado:
 - [[Docker](https://docs.docker.com/get-docker/)](https://docs.docker.com/get-docker/)
