@@ -113,5 +113,3 @@ E pare o processo em execução antes de rodar o `docker-compose`.
 
 ---
 
-## 🔥 **Conclusão**
-Agora você tem um passo a passo claro de **como rodar o sistema localmente usando Docker Compose**. Basta seguir as instruções e garantir que a aplicação esteja funcionando corretamente. 🚀
