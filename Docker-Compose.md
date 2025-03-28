@@ -1,76 +1,82 @@
-Aqui está a **versão adaptada da documentação** para incluir um link para sua Wiki do GitHub, com instruções claras e formatação Markdown pronta para ser copiada:
+Aqui está a versão adaptada da documentação com referência à sua Wiki do GitHub, em formato Markdown:
 
 ---
 
-# **📌 Documentação: Como Executar o Projeto (Docker Compose)**
+# **📚 Documentação: Executando o Projeto com Docker Compose**
 
-> **Nota:** Para informações detalhadas sobre configuração, troubleshooting ou contribuição, consulte a **[Wiki do Projeto](https://github.com/seu-usuario/seu-repositorio/wiki)** no GitHub.
+> ℹ️ **Documentação Completa**: Para configurações avançadas, troubleshooting detalhado e boas práticas, consulte nossa **[Wiki Oficial](https://github.com/seu-usuario/seu-repositorio/wiki)**.
 
 ---
 
-## **🚀 Passo a Passo Rápido**
+## **🔍 Visão Geral dos Serviços**
+| Serviço       | Descrição                | Porta      | Acesso               |
+|---------------|--------------------------|------------|----------------------|
+| `frontend`    | Aplicação Web React      | 80         | http://localhost     |
+| `backend`     | API ASP.NET Core         | 5000       | http://localhost:5000|
+| `db`          | Banco PostgreSQL         | 5432       | Via backend          |
+
+---
+
+## **🚀 Guia Rápido de Inicialização**
 
 ### **Pré-requisitos**
-- ✅ Docker Desktop instalado ([Download](https://www.docker.com/products/docker-desktop))
-- ✅ Git (opcional)  
-- ✅ **Windows**: WSL 2 ativado ([Guia oficial](https://learn.microsoft.com/pt-br/windows/wsl/install))
+- Docker Desktop ([Instalação](https://docs.docker.com/get-docker/))
+- Docker Compose
+- **Windows**: WSL 2 ativado ([Guia](https://aka.ms/wsl2-install))
 
----
-
-### **1. Clone o repositório**
 ```bash
+# 1. Clone o repositório (se aplicável)
 git clone https://github.com/seu-usuario/seu-repositorio.git
 cd seu-repositorio
+
+# 2. Inicie os containers
+docker compose up -d --build
+
+# 3. Verifique os serviços
+docker compose ps
 ```
 
-### **2. Inicie os containers**
-```bash
-docker compose up -d
+---
+
+## **⚙️ Configuração Essencial**
+### **Variáveis de Ambiente**
+Crie um arquivo `.env` na raiz do projeto (baseado no `.env.example`):
+```env
+DB_USER=usuario_producao
+DB_PASSWORD=senha_ultra_segura
 ```
-
-### **3. Acesse os serviços**
-| Serviço      | URL                          |
-|--------------|------------------------------|
-| **Frontend** | http://localhost             |
-| **Backend**  | http://localhost:5000        |
-| **PostgreSQL** | Porta: `5432` (credenciais na [Wiki](https://github.com/seu-usuario/seu-repositorio/wiki/Acesso-ao-Banco-de-Dados)) |
+> 🔒 **Importante**: Nunca comite este arquivo! Veja [Gestão de Secrets na Wiki](https://github.com/seu-usuario/seu-repositorio/wiki/Segurança#variáveis-de-ambiente).
 
 ---
 
-## **🔧 Troubleshooting Comum**
+## **🛠 Troubleshooting Básico**
 
-### **Erro: "Cannot connect to Docker daemon"**
-- Solução: Reinicie o Docker Desktop ou execute como administrador.
-
-### **Erro no Windows (pipe não encontrado)**
-```bash
-# Se o Docker não responder, force o TCP:
-$env:DOCKER_HOST = "tcp://localhost:2375"
-docker compose up
-```
-*(Ative "Expose daemon on TCP" nas configurações do Docker Desktop)*.
+### **Problemas Comuns**
+| Sintoma                          | Solução rápida               | Link Wiki                  |
+|-----------------------------------|-------------------------------|----------------------------|
+| Erro de conexão com Docker       | Reinicie o Docker Desktop    | [Troubleshooting Docker](https://github.com/seu-usuario/seu-repositorio/wiki/Erros-Comuns#docker) |
+| Portas ocupadas                  | Altere as portas no compose  | [Configuração de Portas](https://github.com/seu-usuario/seu-repositorio/wiki/Redes-e-Portas) |
+| Banco não inicializa             | Verifique logs do container  | [Problemas com PostgreSQL](https://github.com/seu-usuario/seu-repositorio/wiki/PostgreSQL) |
 
 ---
 
-## **📚 Recursos Adicionais**
-- **[Wiki do Projeto](https://github.com/seu-usuario/seu-repositorio/wiki)**: Configuração avançada, variáveis de ambiente e deploy em produção.  
-- **[Issues](https://github.com/seu-usuario/seu-repositorio/issues)**: Reporte problemas aqui.  
+## **🔗 Links Úteis**
+- **[Wiki Oficial](https://github.com/seu-usuario/seu-repositorio/wiki)** - Configurações detalhadas por ambiente
+- **[FAQ](https://github.com/seu-usuario/seu-repositorio/wiki/FAQ)** - Perguntas frequentes
+- **[Guia de Contribuição](https://github.com/seu-usuario/seu-repositorio/wiki/Contribuindo)** - Como colaborar no projeto
 
 ---
 
-## **💡 Dicas**
-- ✨ **Credenciais do banco**: Nunca as comite no código! Use `.env` ou secrets ([veja na Wiki](https://github.com/seu-usuario/seu-repositorio/wiki/Segurança)).  
-- 🔄 **Atualizações**: Sempre puxe as mudanças com `git pull` antes de executar `docker compose up --build`.  
+## **📌 Próximos Passos**
+1. Acesse o frontend em http://localhost
+2. Consulte a seção **[Monitoramento](https://github.com/seu-usuario/seu-repositorio/wiki/Monitoramento)** para configurar logs e métricas
+3. Para deploy em produção, veja **[Guia de Deploy](https://github.com/seu-usuario/seu-repositorio/wiki/Deploy-Produção)**
 
 ---
 
-### **✅ Pronto!**  
-Seu ambiente deve estar rodando. Caso precise de ajuda, consulte a **[Wiki](https://github.com/seu-usuario/seu-repositorio/wiki)** ou abra uma **issue**.  
+> ✨ **Dica**: Encontrou um problema não listado? [Abra uma issue](https://github.com/seu-usuario/seu-repositorio/issues/new) ou contribua com a Wiki!
 
---- 
-
-### **Como Personalizar**
-- Substitua `https://github.com/seu-usuario/seu-repositorio/wiki` pelo link real da sua Wiki.  
-- Adicione seções específicas da sua Wiki (ex.: "Como configurar SMTP" ou "Deploy em AWS").  
-
-Quer que eu ajuste algo ou adicione mais detalhes? 😊
+**Como Personalizar**:
+1. Substitua todos os links `seu-usuario/seu-repositorio` pelos seus dados reais
+2. Adicione links específicos para seções relevantes da sua Wiki
+3. Inclua QR codes para acesso rápido via mobile (opcional)
