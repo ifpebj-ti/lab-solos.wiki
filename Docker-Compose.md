@@ -20,14 +20,9 @@ cd lab-solos
 ### 2. Configure o ambiente
 Crie um arquivo `.env` 
 
-Edite o `.env` com seus valores (use um editor de texto):
-```bash
-nano .env  # ou vim, code, etc.
-```
-
 ### 3. Construa e inicie os containers
 ```bash
-docker compose up -d --build
+docker compose up -d 
 ```
 
 ## 🔍 Verificação dos Serviços
@@ -41,15 +36,14 @@ Saída esperada:
 ```
 NAME                SERVICE             STATUS              PORTS
 frontend            frontend            running             0.0.0.0:80->80/tcp
-backend             backend             running             5289/tcp
-database            db                  running             5432/tcp
+backend             backend             running             5000/tcp
+database            db                  running             ${DB_PORT}/tcp
 ```
 
 ## 🌐 Acessando a Aplicação
 
 - **Frontend**: http://localhost:80
 - **Backend API**: http://localhost:5289 (se exposto)
-- **PGAdmin** (opcional): http://localhost:5050 (se configurado)
 
 ## 🛠 Comandos Úteis
 
@@ -67,7 +61,6 @@ database            db                  running             5432/tcp
 **Solução**: Altere as portas no `.env`:
 ```env
 FRONTEND_PORT=8080
-DB_PORT=5433
 ```
 
 ### Problema: Erros de permissão
@@ -77,35 +70,10 @@ sudo usermod -aG docker $USER
 newgrp docker
 ```
 
-## 🔒 Segurança (Para Produção)
-
-1. **NUNCA** use senhas padrão
-2. Gere novas credenciais:
-   ```bash
-   openssl rand -base64 32 | head -c 32  # Para senhas do DB
-   ```
-3. Restrinja acesso ao banco:
-   ```yaml
-   # No compose.yml
-   db:
-     ports:
-       - "127.0.0.1:${DB_PORT}:5432"
-   ```
-
 ## ♻️ Atualização
 Para atualizar quando houver mudanças:
 ```bash
 docker compose down
 git pull origin main  # Se aplicável
 docker compose up -d --build
-```
-
-## 📊 Monitoramento (Opcional)
-Adicione ao `docker-compose.yml`:
-```yaml
-services:
-  prometheus:
-    image: prom/prometheus
-    ports:
-      - "9090:9090"
 ```
