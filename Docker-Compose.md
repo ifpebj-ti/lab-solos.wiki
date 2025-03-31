@@ -1,82 +1,111 @@
-Aqui está a versão adaptada da documentação com referência à sua Wiki do GitHub, em formato Markdown:
+Aqui está uma documentação completa em formato **README.md** que você pode incluir no seu repositório. Basta copiar este conteúdo para um arquivo `README.md` na raiz do projeto:
 
 ---
 
-# **📚 Documentação: Executando o Projeto com Docker Compose**
+# 🐳 Projeto Docker Compose - Guia de Implementação
 
-> ℹ️ **Documentação Completa**: Para configurações avançadas, troubleshooting detalhado e boas práticas, consulte nossa **[Wiki Oficial](https://github.com/seu-usuario/seu-repositorio/wiki)**.
+## 📋 Pré-requisitos
+- Docker Engine 
+- Docker Compose 
+- Git (opcional)
+- 4GB RAM disponível (recomendado)
 
----
+## 🚀 Primeiros Passos
 
-## **🔍 Visão Geral dos Serviços**
-| Serviço       | Descrição                | Porta      | Acesso               |
-|---------------|--------------------------|------------|----------------------|
-| `frontend`    | Aplicação Web React      | 80         | http://localhost     |
-| `backend`     | API ASP.NET Core         | 5000       | http://localhost:5000|
-| `db`          | Banco PostgreSQL         | 5432       | Via backend          |
-
----
-
-## **🚀 Guia Rápido de Inicialização**
-
-### **Pré-requisitos**
-- Docker Desktop ([Instalação](https://docs.docker.com/get-docker/))
-- Docker Compose
-- **Windows**: WSL 2 ativado ([Guia](https://aka.ms/wsl2-install))
-
+### 1. Clone o repositório (se aplicável)
 ```bash
-# 1. Clone o repositório (se aplicável)
-git clone https://github.com/seu-usuario/seu-repositorio.git
-cd seu-repositorio
+git clone https://github.com/ifpebj-ti/lab-solos
+cd lab-solos
+```
+### 2. Configure o ambiente
+Crie um arquivo `.env` 
 
-# 2. Inicie os containers
+Edite o `.env` com seus valores (use um editor de texto):
+```bash
+nano .env  # ou vim, code, etc.
+```
+
+### 3. Construa e inicie os containers
+```bash
 docker compose up -d --build
+```
 
-# 3. Verifique os serviços
+## 🔍 Verificação dos Serviços
+
+Verifique se todos os containers estão rodando:
+```bash
 docker compose ps
 ```
 
----
-
-## **⚙️ Configuração Essencial**
-### **Variáveis de Ambiente**
-Crie um arquivo `.env` na raiz do projeto (baseado no `.env.example`):
-```env
-DB_USER=usuario_producao
-DB_PASSWORD=senha_ultra_segura
+Saída esperada:
 ```
-> 🔒 **Importante**: Nunca comite este arquivo! Veja [Gestão de Secrets na Wiki](https://github.com/seu-usuario/seu-repositorio/wiki/Segurança#variáveis-de-ambiente).
+NAME                SERVICE             STATUS              PORTS
+frontend            frontend            running             0.0.0.0:80->80/tcp
+backend             backend             running             5289/tcp
+database            db                  running             5432/tcp
+```
 
----
+## 🌐 Acessando a Aplicação
 
-## **🛠 Troubleshooting Básico**
+- **Frontend**: http://localhost:80
+- **Backend API**: http://localhost:5289 (se exposto)
+- **PGAdmin** (opcional): http://localhost:5050 (se configurado)
 
-### **Problemas Comuns**
-| Sintoma                          | Solução rápida               | Link Wiki                  |
-|-----------------------------------|-------------------------------|----------------------------|
-| Erro de conexão com Docker       | Reinicie o Docker Desktop    | [Troubleshooting Docker](https://github.com/seu-usuario/seu-repositorio/wiki/Erros-Comuns#docker) |
-| Portas ocupadas                  | Altere as portas no compose  | [Configuração de Portas](https://github.com/seu-usuario/seu-repositorio/wiki/Redes-e-Portas) |
-| Banco não inicializa             | Verifique logs do container  | [Problemas com PostgreSQL](https://github.com/seu-usuario/seu-repositorio/wiki/PostgreSQL) |
+## 🛠 Comandos Úteis
 
----
+| Comando | Descrição |
+|---------|-----------|
+| `docker compose logs -f` | Mostra logs em tempo real |
+| `docker compose stop` | Para os serviços |
+| `docker compose down` | Remove containers e redes |
+| `docker compose down -v` | Remove containers, redes e volumes |
+| `docker compose exec backend bash` | Acessa o container do backend |
 
-## **🔗 Links Úteis**
-- **[Wiki Oficial](https://github.com/seu-usuario/seu-repositorio/wiki)** - Configurações detalhadas por ambiente
-- **[FAQ](https://github.com/seu-usuario/seu-repositorio/wiki/FAQ)** - Perguntas frequentes
-- **[Guia de Contribuição](https://github.com/seu-usuario/seu-repositorio/wiki/Contribuindo)** - Como colaborar no projeto
+## ⚠ Solução de Problemas
 
----
+### Problema: Portas conflitantes
+**Solução**: Altere as portas no `.env`:
+```env
+FRONTEND_PORT=8080
+DB_PORT=5433
+```
 
-## **📌 Próximos Passos**
-1. Acesse o frontend em http://localhost
-2. Consulte a seção **[Monitoramento](https://github.com/seu-usuario/seu-repositorio/wiki/Monitoramento)** para configurar logs e métricas
-3. Para deploy em produção, veja **[Guia de Deploy](https://github.com/seu-usuario/seu-repositorio/wiki/Deploy-Produção)**
+### Problema: Erros de permissão
+**Solução**: Execute com sudo ou configure seu usuário no grupo docker:
+```bash
+sudo usermod -aG docker $USER
+newgrp docker
+```
 
----
+## 🔒 Segurança (Para Produção)
 
-> ✨ **Dica**: Encontrou um problema não listado? [Abra uma issue](https://github.com/seu-usuario/seu-repositorio/issues/new) ou contribua com a Wiki!
+1. **NUNCA** use senhas padrão
+2. Gere novas credenciais:
+   ```bash
+   openssl rand -base64 32 | head -c 32  # Para senhas do DB
+   ```
+3. Restrinja acesso ao banco:
+   ```yaml
+   # No compose.yml
+   db:
+     ports:
+       - "127.0.0.1:${DB_PORT}:5432"
+   ```
 
-**Como Personalizar**:
-1. Substitua todos os links `seu-usuario/seu-repositorio` pelos seus dados reais
-2. Adicione links específicos para seções relevantes da sua Wiki
-3. Inclua QR codes para acesso rápido via mobile (opcional)
+## ♻️ Atualização
+Para atualizar quando houver mudanças:
+```bash
+docker compose down
+git pull origin main  # Se aplicável
+docker compose up -d --build
+```
+
+## 📊 Monitoramento (Opcional)
+Adicione ao `docker-compose.yml`:
+```yaml
+services:
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+```
