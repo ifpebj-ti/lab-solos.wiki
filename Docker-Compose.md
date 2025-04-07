@@ -32,8 +32,8 @@ BACKEND_PORT=5000
 
 ### 2. Credenciais de Acesso Iniciais
 O sistema é provisionado com um usuário admin padrão:
-- **Email**: admin@labsolos.com
-- **Senha**: Admin@123
+- **Email**: ricardo.almeida@labs.com
+- **Senha**: SenhaAdmin123
 
 ## 🚀 Primeiros Passos
 
