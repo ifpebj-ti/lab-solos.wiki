@@ -1,33 +1,54 @@
-Aqui está uma documentação completa em formato **README.md** que você pode incluir no seu repositório. Basta copiar este conteúdo para um arquivo `README.md` na raiz do projeto:
+# Documentação Aprimorada para o Projeto LabSolos
+
+Vou ajudar a melhorar sua documentação com base nas observações do professor. Aqui está uma versão completa e melhorada:
 
 ---
 
-# 🐳 Projeto Docker Compose - Guia de Implementação
+# 🐳 Projeto LabSolos - Documentação Completa
 
 ## 📋 Pré-requisitos
-- Docker Engine 
-- Docker Compose 
-- Git (opcional)
+- Docker Engine (versão 20.10.0+)
+- Docker Compose (versão 2.0.0+)
 - 4GB RAM disponível (recomendado)
+- Conexão com a internet para baixar imagens
+
+## ⚙ Configuração do Ambiente
+
+### 1. Arquivo .env (Obrigatório)
+Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
+
+```env
+# Configurações do Banco de Dados PostgreSQL
+DB_USER=labsolos_user
+DB_PASSWORD=labsolos_senha!@123
+DB_NAME=labsolos
+DB_PORT=5432
+
+# Configurações da Aplicação
+ASPNETCORE_ENVIRONMENT=Production
+FRONTEND_PORT=80
+BACKEND_PORT=5000
+```
+
+### 2. Credenciais de Acesso Iniciais
+O sistema é provisionado com um usuário admin padrão:
+- **Email**: admin@labsolos.com
+- **Senha**: Admin@123
 
 ## 🚀 Primeiros Passos
 
-### 1. Clone o repositório (se aplicável)
+### 1. Clone o repositório
 ```bash
 git clone https://github.com/ifpebj-ti/lab-solos
 cd lab-solos
 ```
-### 2. Configure o ambiente
-Crie um arquivo `.env` 
 
-### 3. Construa e inicie os containers
+### 2. Inicie os containers
 ```bash
-docker compose up -d 
+docker compose up -d
 ```
 
-## 🔍 Verificação dos Serviços
-
-Verifique se todos os containers estão rodando:
+### 3. Verifique os serviços
 ```bash
 docker compose ps
 ```
@@ -36,44 +57,80 @@ Saída esperada:
 ```
 NAME                SERVICE             STATUS              PORTS
 frontend            frontend            running             0.0.0.0:80->80/tcp
-backend             backend             running             5000/tcp
-database            db                  running             ${DB_PORT}/tcp
+backend             backend             running             0.0.0.0:5000->5000/tcp
+database            db                  running             0.0.0.0:5432->5432/tcp
 ```
 
 ## 🌐 Acessando a Aplicação
 
 - **Frontend**: http://localhost:80
-- **Backend API**: http://localhost:5289 (se exposto)
+- **Backend API**: http://localhost:5000/swagger (documentação da API)
+- **Banco de Dados**: postgresql://labsolos_user:labsolos_senha!@123@localhost:5432/labsolos
 
-## 🛠 Comandos Úteis
+## 🔧 Gerenciamento do Sistema
+
+### Comandos Úteis
 
 | Comando | Descrição |
 |---------|-----------|
-| `docker compose logs -f` | Mostra logs em tempo real |
-| `docker compose stop` | Para os serviços |
+| `docker compose logs -f service` | Monitora logs em tempo real |
+| `docker compose stop` | Para os serviços mantendo os containers |
 | `docker compose down` | Remove containers e redes |
-| `docker compose down -v` | Remove containers, redes e volumes |
+| `docker compose down -v` | Remove tudo incluindo volumes |
 | `docker compose exec backend bash` | Acessa o container do backend |
 
-## ⚠ Solução de Problemas
+### Reset do Banco de Dados
+Para limpar completamente os dados:
+```bash
+docker compose down -v
+docker volume prune -f
+docker compose up -d
+```
 
-### Problema: Portas conflitantes
+## ⚠ Solução de Problemas Comuns
+
+### 1. Portas em uso
 **Solução**: Altere as portas no `.env`:
 ```env
 FRONTEND_PORT=8080
+BACKEND_PORT=5001
+DB_PORT=5433
 ```
 
-### Problema: Erros de permissão
-**Solução**: Execute com sudo ou configure seu usuário no grupo docker:
-```bash
-sudo usermod -aG docker $USER
-newgrp docker
-```
+### 2. Erros de conexão com o banco
+Verifique se:
+- As credenciais no `.env` estão corretas
+- O container do banco está saudável:
+  ```bash
+  docker compose logs db
+  ```
 
-## ♻️ Atualização
-Para atualizar quando houver mudanças:
+### 3. Problemas de build
+Se precisar reconstruir as imagens:
 ```bash
-docker compose down
-git pull origin main  # Se aplicável
 docker compose up -d --build
 ```
+
+## 🔄 Atualização do Sistema
+
+Para atualizar para a versão mais recente:
+```bash
+docker compose down
+git pull origin main
+docker compose up -d
+```
+
+## 📊 Estrutura do Projeto
+
+```
+lab-solos/
+├── backend/           # Código fonte do backend
+├── frontend/          # Código fonte do frontend
+├── docker-compose.yml # Configuração dos containers
+├── .env               # Configurações de ambiente (não versionado)
+└── README.md          # Esta documentação
+```
+
+## 📧 Suporte
+Para problemas técnicos, contate:
+- **Equipe de DevOps**: jessicaifpe2019@gmail.com
