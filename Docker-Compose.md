@@ -19,8 +19,8 @@ Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
 
 ```env
 # Configurações do Banco de Dados PostgreSQL
-DB_USER=labsolos_user
-DB_PASSWORD=labsolos_senha!@123
+DB_USER=postgres
+DB_PASSWORD=postgres
 DB_NAME=labsolos
 DB_PORT=5432
 
