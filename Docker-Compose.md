@@ -28,6 +28,23 @@ DB_PORT=5432
 ASPNETCORE_ENVIRONMENT=Production
 FRONTEND_PORT=80
 BACKEND_PORT=5000
+
+# Configurações de E-mail
+EMAIL_SMTP_HOST=smtp.gmail.com
+EMAIL_SMTP_PORT=587
+EMAIL_USUARIO=seu-email@gmail.com
+EMAIL_SENHA=sua-senha-de-aplicativo
+EMAIL_DE=seu-email@gmail.com
+
+# Configurações de JWT
+JWT_KEY=sua-chave-jwt-aqui
+JWT_ISSUER=labsolos-api
+JWT_AUDIENCE=labsolos-frontend
+JWT_EXPIRES_IN_MINUTES=60
+
+# Hosts Permitidos
+ALLOWED_HOSTS=*
+
 ```
 
 ### 2. Credenciais de Acesso Iniciais
