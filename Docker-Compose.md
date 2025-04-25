@@ -45,6 +45,9 @@ JWT_EXPIRES_IN_MINUTES=60
 # Hosts Permitidos
 ALLOWED_HOSTS=*
 
+# URL da API para o Frontend
+VITE_API_URL=http://localhost:5000/api/
+
 ```
 
 ### 2. Credenciais de Acesso Iniciais
