@@ -37,7 +37,7 @@ EMAIL_SENHA=sua-senha-de-aplicativo
 EMAIL_DE=seu-email@gmail.com
 
 # Configurações de JWT
-JWT_KEY=sua-chave-jwt-aqui
+JWT_KEY=sua-chave-jwt-aqui #HS256
 JWT_ISSUER=labsolos-api
 JWT_AUDIENCE=labsolos-frontend
 JWT_EXPIRES_IN_MINUTES=60
@@ -46,7 +46,7 @@ JWT_EXPIRES_IN_MINUTES=60
 ALLOWED_HOSTS=*
 
 # URL da API para o Frontend
-VITE_API_URL=http://localhost:5000/api/
+VITE_API_URL=http://localhost:{BACKEND_PORT}/api/ #Mudar para a porta escolhida anteriormente
 
 ```
 
