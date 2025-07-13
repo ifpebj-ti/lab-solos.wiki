@@ -1,7 +1,7 @@
 # DOCUMENTO DE VISÃO - Laboratório de Solos e Sustentabilidade Ambiental - IFPE BJ
 
 ### Responsáveis:
-- Jéssica Roberta (@discente.ifpe.edu.br)
+- Jéssica Roberta de Souza Santos (@discente.ifpe.edu.br)
 - José Ricardo Espíndola Macena (jrem1@discente.ifpe.edu.br)
 - Tomás Abdias dos Anjos Lima (taal@discente.ifpe.edu.br)
 
