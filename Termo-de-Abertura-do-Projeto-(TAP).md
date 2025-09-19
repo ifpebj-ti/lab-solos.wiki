@@ -20,7 +20,6 @@
 9. [Critérios de Aceitação/Sucesso](#9-critérios-de-aceitação-sucesso)
 10. [Premissas Iniciais](#10-premissas-iniciais)
 11. [Riscos Iniciais](#11-riscos-iniciais)
-12. [Assinaturas de Conformidade](#12-assinaturas-de-conformidade)
 
 ---
 
