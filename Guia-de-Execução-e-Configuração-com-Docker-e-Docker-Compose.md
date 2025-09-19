@@ -144,7 +144,3 @@ lab-solos/
 ├── .env               # Configurações de ambiente (não versionado)
 └── README.md          # Esta documentação
 ```
-
-## 📧 Suporte
-Para problemas técnicos, contate:
-- **Equipe de DevOps**: jessicaifpe2019@gmail.com
