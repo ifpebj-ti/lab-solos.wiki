@@ -1,6 +1,6 @@
 # Olá mundo!👋 Bem-vindo(a) à Wiki do projeto LabOn
 
-**Slide:** [Sprint Report - LabOn](https://www.canva.com/design/DAGyi40E9Z8/mU7bbyc8Bc9V3NEjWKIYBQ/view?utm_content=DAGyi40E9Z8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h53ced86992)
+**Slide Sprint Report:** [Sprint Report - LabOn](https://www.canva.com/design/DAGyi40E9Z8/mU7bbyc8Bc9V3NEjWKIYBQ/view?utm_content=DAGyi40E9Z8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h53ced86992)
 
 ## 👀 Visão Geral
 **LabOn é uma solução moderna e integrada para gerenciar e analisar o estoque de insumos e reagentes em laboratórios. Com um foco especial na sustentabilidade e no controle ambiental, o sistema foi desenvolvido para otimizar o uso dos recursos em laboratórios.**
