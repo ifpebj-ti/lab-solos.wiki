@@ -8,8 +8,8 @@
 3. [Justificativa](#3-justificativa)
 4. [Partes Interessadas (Stakeholders)](#4-partes-interessadas-stakeholders)
 5. [Equipe do Projeto](#5-equipe-do-projeto)
-6. [Marcos do Projeto](#6-marcos-do-projeto)
-7. [Cronograma](#7-cronograma)
+6. [Usuários do Sistema](#6-usuários-do-sistema)
+7. [Escopo](#7-escopo)
 8. [User Stories](#8-user-stories)
 9. [Critérios de Aceitação/Sucesso](#9-critérios-de-aceitaçãosucesso)
 
