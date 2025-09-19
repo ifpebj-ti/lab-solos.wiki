@@ -5,23 +5,32 @@
 ## 👀 Visão Geral
 **LabOn é uma solução moderna e integrada para gerenciar e analisar o estoque de insumos e reagentes em laboratórios. Com um foco especial na sustentabilidade e no controle ambiental, o sistema foi desenvolvido para otimizar o uso dos recursos em laboratórios.**
 
-**O LabOn facilita desde o cadastro e gestão de itens e usuários até o acompanhamento detalhado de empréstimos e devoluções, oferecendo visibilidade completa sobre a validade, disponibilidade e histórico de uso dos produtos. Para administradores, a ferramenta é um suporte essencial ao controle do estoque, além de possibilitar a atualização e monitoramento do inventário com eficiência. Para os demais usuários, o Labon permite o acesso seguro aos materiais necessários para experimentos, respeitando as restrições definidas pelo administrador.**
-
-**Além disso, Labon contribui para práticas laboratoriais seguras ao oferecer notificações sobre a validade dos produtos e eventuais incidentes com equipamentos. Ao centralizar essas operações em um único sistema, buscamos oferecer aos usuários uma experiência fluida e simplificada, promovendo um ambiente de aprendizado e pesquisa bem-sucedido.**
+### 🎯 Funcionalidades Principais:
+- Gerenciar o Estoque de Insumos e Reagentes: Manter um inventário atualizado e centralizado, com todos os itens necessários para as atividades laboratoriais.
+- Controle de Retiradas: Registrar as retiradas de insumos por usuários previamente cadastrados, evitando o uso não autorizado de materiais.
+- Gestão de Usuários e Níveis de Acesso: Garantir que apenas usuários autorizados, como alunos, professores e técnicos, possam acessar e retirar insumos, enquanto os administradores mantêm o controle das permissões e de novas adições ao inventário.
+- Facilidade de Adição e Atualização de Materiais: Permitir que o administrador registre rapidamente novos insumos recebidos e atualize o status dos itens existentes.
+- Histórico de Uso e Relatórios: Prover um histórico detalhado do uso de insumos e reagentes, possibilitando que o laboratório monitore a frequência de consumo e tome decisões informadas sobre a reposição de materiais.
 
 ## 👥 Equipe do Projeto
 
-#### A equipe do LabOn é composta por:
+#### Equipe original do LabOn:
+| Nome             | Função        | Responsabilidades  |
+|----------------|--------------|------------------------------------------------|
+| **Jéssica Santos** | DevSecOps | Implementação de segurança no desenvolvimento, gerenciamento de infraestrutura e implementação de CI/CD. |
+| **Tomás Abdias** | Dev Backend| Desenvolvimento e manutenção da API, integração com o banco de dados. |
+| **Ricardo Espindola** | UI/UX e Dev Frontend | Desenvolvimento da interface do usuário, design responsivo, aprimoramento da experiência do usuário e Desenvolvimento frontend. |
 
-## 1. Jéssica Santos 🐻
-**- Função: DevSecOps**
-## 2. Ricardo Espindola ⚽️
-**- UI/UX e Dev Front-End**
-## 3. Tomás Abdias ☕️
-**- Dev Back-End**
+#### Equipe Colaboradora (2025.2):
+| Nome             | Função        | Responsabilidades  |
+|----------------|--------------|------------------------------------------------|
+| **David Almeida** | PO (Product Owner), Dev Backend e DevSecOps | Desenvolvimento e manutenção da API, integração com o banco de dados, implementação de segurança no desenvolvimento e implementação de CI/CD. |
+| **Eduardo Duarte** | UI/UX e Dev Frontend | Desenvolvimento da interface do usuário, design responsivo, aprimoramento da experiência do usuário e desenvolvimento frontend. |
 
 ## 📚 Documentação
+Aqui você encontrará informações detalhadas sobre a estrutura do projeto, guias de uso e outras documentações relevantes:
+- [Termo de Abertura do Projeto (TAP)](https://github.com/ifpebj-ti/lab-solos/wiki/TAP)
 
 
 ## LICENSE
-GNU General Public License (GPL): (link)
+GNU General Public License (GPL): [acesse aqui](https://github.com/ifpebj-ti/lab-solos/blob/main/LICENSE).
