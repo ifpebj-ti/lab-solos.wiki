@@ -4,11 +4,6 @@
 
 **Versão 1.0**
 
-### Responsáveis
-1. Jéssica Roberta de Souza Santos (jrss1@discente.ifpe.edu.br)
-2. José Ricardo Espíndola Macena (jrem1@discente.ifpe.edu.br)
-3. Tomás Abdias dos Anjos Lima (taal@discente.ifpe.edu.br)
-
 **Belo Jardim, 22 de Outubro de 2024**
 
 ---
@@ -113,11 +108,3 @@ O projeto é essencial para centralizar informações do laboratório, oferecend
 2. Alteração nos requisitos
 3. Mudanças no escopo
 4. Bugs e instabilidade do sistema
-
-## 12. Assinaturas de Conformidade
-
-| Responsável                   | Assinatura                    |
-|-------------------------------|-------------------------------|
-| Cliente                       | _____________________________ |
-| Equipe de Desenvolvimento     | _____________________________ |
-| Responsável dos Professores   | _____________________________ |
