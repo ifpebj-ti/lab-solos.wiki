@@ -1,10 +1,4 @@
-# Documentação Aprimorada para o Projeto LabSolos
-
-Vou ajudar a melhorar sua documentação com base nas observações do professor. Aqui está uma versão completa e melhorada:
-
----
-
-# 🐳 Projeto LabSolos - Documentação Completa
+# 🐳 Guia de Execução e Configuração com Docker e Docker Compose
 
 ## 📋 Pré-requisitos
 - Docker Engine (versão 20.10.0+)
