@@ -11,7 +11,7 @@
 6. [Marcos do Projeto](#6-marcos-do-projeto)
 7. [Cronograma](#7-cronograma)
 8. [User Stories](#8-user-stories)
-9. [Critérios de Aceitação/Sucesso](#9-critérios-de-aceitação-sucesso)
+9. [Critérios de Aceitação/Sucesso](#9-critérios-de-aceitaçãosucesso)
 
 
 ---
