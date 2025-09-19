@@ -5,7 +5,7 @@ Os principais ativos do **Labon** incluem:
 - **Dados de Insumos:** Informações sobre reagentes e materiais disponíveis no laboratório.
 - **Registros de Usuários:** Dados dos administradores e pesquisadores.
 - **Histórico de Retiradas:** Rastreamento de quem retirou insumos e quando.
-- **Infraestrutura de Hospedagem:** Servidores hospedados na Oracle Cloud.
+- **Infraestrutura de Hospedagem:** Servidores hospedados em alguma Cloud.
 
 ## 2. Identificação de Atores
 - **Usuários Autorizados:** Administradores e pesquisadores cadastrados.
