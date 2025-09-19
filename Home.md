@@ -36,7 +36,6 @@ Aqui você encontrará informações detalhadas sobre a estrutura do projeto, gu
 - [Modelagem de Ameaça](https://github.com/ifpebj-ti/lab-solos/wiki/Modelagem-de-Amea%C3%A7a)
 - [Requisitos de Segurança](https://github.com/ifpebj-ti/lab-solos/wiki/Requisitos-de-Seguran%C3%A7a)
 - [Guia de Boas Práticas de Desenvolvimento Seguro](https://github.com/ifpebj-ti/lab-solos/wiki/Guia-de-Boas-Pr%C3%A1ticas-de-Desenvolvimento-Seguro)
-- [Guia DevOpsSec](https://github.com/ifpebj-ti/lab-solos/wiki/Guia-DevOpsSec)
 - [Plano de Testes](https://github.com/ifpebj-ti/lab-solos/wiki/Plano-de-Testes)
 - [Guia de Execução e Configuração com Docker e Docker Compose](https://github.com/ifpebj-ti/lab-solos/wiki/Guia-de-Execu%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-com-Docker-e-Docker-Compose)
 
