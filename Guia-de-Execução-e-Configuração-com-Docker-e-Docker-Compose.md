@@ -46,8 +46,8 @@ VITE_API_URL=http://localhost:{BACKEND_PORT}/api/ #Mudar para a porta escolhida 
 
 ### 2. Credenciais de Acesso Iniciais
 O sistema é provisionado com um usuário admin padrão:
-- **Email**: ricardo.almeida@labs.com
-- **Senha**: SenhaAdmin123
+- **Email**: lab.solos@belojardim.ifpe.edu.br
+- **Senha**: SenhaLab123
 
 ## 🚀 Primeiros Passos
 
