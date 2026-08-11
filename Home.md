@@ -27,6 +27,11 @@
 | **David Almeida** | PO (Product Owner), Dev Backend e DevSecOps | Desenvolvimento e manutenção da API, integração com o banco de dados, implementação de segurança no desenvolvimento e implementação de CI/CD. |
 | **Eduardo Duarte** | UI/UX e Dev Frontend | Desenvolvimento da interface do usuário, design responsivo, aprimoramento da experiência do usuário e desenvolvimento frontend. |
 
+#### Equipe Colaboradora (2026.2):
+| Nome             | Função        | Responsabilidades  |
+|----------------|--------------|------------------------------------------------|
+| **Nathan** | PO (Product Owner), DevSecOps, UI/UX e Dev Fullstack | Desenvolvimento e manutenção da API, integração com o banco de dados, implementação de segurança no desenvolvimento, implementação de CI/CD, desenvolvimento da interface do usuário, design responsivo, aprimoramento da experiência do usuário e desenvolvimento frontend. |
+
 ## 📚 Documentação
 Aqui você encontrará informações detalhadas sobre a estrutura do projeto, guias de uso e outras documentações relevantes:
 - [Termo de Abertura do Projeto (TAP)](https://github.com/ifpebj-ti/lab-solos/wiki/Termo-de-Abertura-do-Projeto-(TAP))
