@@ -146,7 +146,7 @@ Nenhuma bloqueante.
 | Política | 15–64+, sem composição/truncamento | Confirmado | Contrato comum servidor/cliente |
 | Senhas comuns | Lista de bloqueio local | Confirmado | Sem vazamento a terceiro |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/ciclo-vida-autenticacao-credenciais/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/ciclo-vida-autenticacao-credenciais/prd.md).
 ---
 
 <a id="prd-contratos-dados-usuario"></a>
@@ -264,7 +264,7 @@ Nenhuma bloqueante.
 | Cidade legada | Preservar e exibir `Não informado` | Confirmado | Evita inventar dados |
 | DataIngresso | Data civil ISO opcional | Confirmado | Contrato uniforme |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/contratos-dados-usuario/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/contratos-dados-usuario/prd.md).
 ---
 
 <a id="prd-experiencia-erros-frontend"></a>
@@ -375,7 +375,7 @@ Nenhuma bloqueante.
 |---|---|---|---|
 | 401/403 | 401 encerra; 403 preserva sessão | Confirmado | Evita logoff por autorização |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/experiencia-erros-frontend/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/experiencia-erros-frontend/prd.md).
 ---
 
 <a id="prd-frontend-responsivo"></a>
@@ -479,7 +479,7 @@ Nenhuma bloqueante.
 |---|---|---|---|
 | Estratégia mobile | Cards abaixo de `md` | Confirmado | Remove overflow com rótulos explícitos |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/frontend-responsivo/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/frontend-responsivo/prd.md).
 ---
 
 <a id="prd-fundacao-qualidade-testes"></a>
@@ -587,7 +587,7 @@ Nenhuma bloqueante.
 | Pirâmide | xUnit + Vitest/RTL + Playwright essenciais | Confirmado | Exige infraestrutura de testes frontend/E2E |
 | CI | Validar PR para `develop`; entrega em `main` | Confirmado | Separa CI de lançamento |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/fundacao-qualidade-testes/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/fundacao-qualidade-testes/prd.md).
 ---
 
 <a id="prd-manual-usuario"></a>
@@ -691,7 +691,7 @@ Nenhuma bloqueante.
 |---|---|---|---|
 | Fonte | `docs/manual/` + publicação na Wiki | Confirmado | Revisão junto ao produto |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/manual-usuario/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/manual-usuario/prd.md).
 ---
 
 <a id="prd-modernizacao-esteira-conteineres"></a>
@@ -809,7 +809,7 @@ Nenhuma bloqueante.
 | Varredura | Registro + SARIF; bloquear alto/crítico corrigível | Confirmado | Diagnóstico e validação |
 | Eventos | CI em `develop`, lançamento em `main` | Confirmado | Proteção pré-merge |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/modernizacao-esteira-conteineres/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/modernizacao-esteira-conteineres/prd.md).
 ---
 
 <a id="prd-navegacao-pos-autenticacao"></a>
@@ -914,7 +914,7 @@ Nenhuma bloqueante.
 | Home | Remover carrossel e priorizar ações por perfil | Confirmado | UX funcional |
 | Voltar | Rota-pai explícita | Confirmado | Não depende do histórico do navegador |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/navegacao-pos-autenticacao/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/navegacao-pos-autenticacao/prd.md).
 ---
 
 <a id="prd-remediacao-vulnerabilidades-dependencias"></a>
@@ -1019,7 +1019,7 @@ Nenhuma bloqueante.
 |---|---|---|---|
 | Limite inicial | Zerar críticos/altos corrigíveis; lotear demais | Confirmado | Prioriza risco e compatibilidade |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/remediacao-vulnerabilidades-dependencias/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/remediacao-vulnerabilidades-dependencias/prd.md).
 ---
 
 <a id="prd-visibilidade-posicionamento-funcionalidades"></a>
@@ -1123,4 +1123,4 @@ Nenhuma bloqueante.
 |---|---|---|---|
 | Exposição | Remover da produção até entrega completa | Confirmado | Sem sinalizadores de funcionalidade agora |
 
-> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/main/.codex/docs/specs/visibilidade-posicionamento-funcionalidades/prd.md).
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/visibilidade-posicionamento-funcionalidades/prd.md).
