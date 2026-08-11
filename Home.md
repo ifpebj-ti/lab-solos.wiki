@@ -32,6 +32,7 @@ Aqui você encontrará informações detalhadas sobre a estrutura do projeto, gu
 - [Termo de Abertura do Projeto (TAP)](https://github.com/ifpebj-ti/lab-solos/wiki/Termo-de-Abertura-do-Projeto-(TAP))
 - [Análise de Concorrência](https://github.com/ifpebj-ti/lab-solos/wiki/An%C3%A1lise-de-concorr%C3%AAncia)
 - [Documento de Visão e Requisitos](https://github.com/ifpebj-ti/lab-solos/wiki/Documento-de-vis%C3%A3o-e-Requisitos)
+- [Product Requirements Document (PRD)](https://github.com/ifpebj-ti/lab-solos/wiki/Product-Requirements-Document-(PRD))
 - [Modelagem de Risco](https://github.com/ifpebj-ti/lab-solos/wiki/Modelagem-de-risco)
 - [Modelagem de Ameaça](https://github.com/ifpebj-ti/lab-solos/wiki/Modelagem-de-Amea%C3%A7a)
 - [Requisitos de Segurança](https://github.com/ifpebj-ti/lab-solos/wiki/Requisitos-de-Seguran%C3%A7a)
