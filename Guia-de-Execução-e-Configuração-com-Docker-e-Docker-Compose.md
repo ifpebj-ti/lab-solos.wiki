@@ -44,10 +44,16 @@ VITE_API_URL=http://localhost:{BACKEND_PORT}/api/ #Mudar para a porta escolhida 
 
 ```
 
-### 2. Credenciais de Acesso Iniciais
-O sistema é provisionado com um usuário admin padrão:
-- **Email**: lab.solos@belojardim.ifpe.edu.br
-- **Senha**: SenhaLab123
+### 2. Acesso de administrador
+
+No ambiente de produção ([LabOn](https://labon.nmvr.me)), a conta de administrador configurada é:
+
+- **E-mail**: `admin@nmvr.me`
+- **Senha**: solicite ao responsável pelo ambiente por um canal privado. Senhas de produção não devem ser publicadas nesta wiki.
+
+Conta conferida na configuração de produção em 16/09/2026. A conta anteriormente documentada foi substituída nesta orientação.
+
+Para instalações próprias, configure `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` no ambiente do backend antes do primeiro provisionamento. Não presuma que as credenciais de produção se aplicam à instalação local.
 
 ## 🚀 Primeiros Passos
 
