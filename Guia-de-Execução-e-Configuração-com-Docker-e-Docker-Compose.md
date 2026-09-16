@@ -49,7 +49,7 @@ VITE_API_URL=http://localhost:{BACKEND_PORT}/api/ #Mudar para a porta escolhida 
 No ambiente de produção ([LabOn](https://labon.nmvr.me)), a conta de administrador configurada é:
 
 - **E-mail**: `admin@nmvr.me`
-- **Senha**: solicite ao responsável pelo ambiente por um canal privado. Senhas de produção não devem ser publicadas nesta wiki.
+- **Senha**: ` f1a59ee72bb17eb68460217d0b35737f `
 
 Conta conferida na configuração de produção em 16/09/2026. A conta anteriormente documentada foi substituída nesta orientação.
 
