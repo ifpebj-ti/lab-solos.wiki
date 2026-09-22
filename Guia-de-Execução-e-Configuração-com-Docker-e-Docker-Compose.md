@@ -21,6 +21,7 @@ Não existe um `docker-compose.yml` canônico nesta referência. Todo comando de
 
 - Docker Engine com servidor Linux ativo e Docker Compose v2; confirme com `docker info` e `docker compose version`.
 - Bash POSIX para os comandos de operação, backup e restauração abaixo. Os comandos `docker compose config`, `ps` e `logs` também podem ser executados no PowerShell, adaptando a sintaxe de variáveis.
+- No Git Bash do Windows, preserve os caminhos internos do contêiner (`/tmp/...`) acrescentando `MSYS_NO_PATHCONV=1` somente às chamadas `docker compose exec`/`docker exec` que os recebem; deixe a conversão normal no destino local de `docker compose cp`. Em Bash Linux/WSL, execute os comandos sem esse ajuste.
 - Git e acesso ao repositório para desenvolvimento; acesso ao GHCR para imagens privadas, se o responsável pelo ambiente assim configurar.
 - DNS apontando para a VM e portas 80/443 liberadas para produção com Caddy. Um domínio `.invalid` dos exemplos não habilita TLS nem serve como instalação real.
 - Nunca cole arquivos `.env`, tokens, senhas ou logs completos em issues, commits ou evidências. Os segredos reais devem ser fornecidos somente no ambiente do operador.
@@ -229,7 +230,7 @@ mkdir -p "$BACKUP_DIR"
 BACKUP_FILE="$BACKUP_DIR/labsolos-$(date +%Y%m%d-%H%M%S).dump"
 
 docker compose --env-file .env.dev -p labon-dev -f docker-compose-dev.yml \
-  exec -T -e PGPASSWORD=senha-sintetica-descartavel
+  exec -T -e PGPASSWORD=senha-sintetica-descartavel db \
   pg_dump --format=custom --file=/tmp/labsolos-t005.dump \
   --username="$DB_USER" --dbname="$DB_NAME"
 docker compose --env-file .env.dev -p labon-dev -f docker-compose-dev.yml \
@@ -253,15 +254,15 @@ RESTORE_DB=labsolos_restore
 
 docker run --detach --name "$RESTORE_NAME" \
   --env POSTGRES_USER="$RESTORE_USER" \
-  --env POSTGRES_PASSWORD=senha-sintetica-descartavel
+  --env POSTGRES_PASSWORD=senha-sintetica-descartavel \
   --env POSTGRES_DB="$RESTORE_DB" postgres:15
 until docker exec "$RESTORE_NAME" pg_isready -U "$RESTORE_USER" -d "$RESTORE_DB" >/dev/null; do sleep 2; done
 docker cp "$BACKUP_FILE" "$RESTORE_NAME:/tmp/labsolos-t005.dump"
 docker exec "$RESTORE_NAME" pg_restore --list /tmp/labsolos-t005.dump
-docker exec -e PGPASSWORD=senha-sintetica-descartavel
+docker exec -e PGPASSWORD=senha-sintetica-descartavel "$RESTORE_NAME" \
   pg_restore --exit-on-error --clean --if-exists --no-owner \
   --username "$RESTORE_USER" --dbname "$RESTORE_DB" /tmp/labsolos-t005.dump
-docker exec -e PGPASSWORD=senha-sintetica-descartavel
+docker exec -e PGPASSWORD=senha-sintetica-descartavel "$RESTORE_NAME" \
   psql --username "$RESTORE_USER" --dbname "$RESTORE_DB" \
   --command 'SELECT COUNT(*) FROM "Usuarios";'
 ```
