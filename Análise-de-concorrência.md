@@ -1,55 +1,64 @@
-# Análise de Concorrência do Sistema Labon
+# Análise de concorrência do LabOn
 
-## 1. Visão Geral
-Labon é uma solução de gerenciamento de estoque focada no controle de insumos e reagentes de laboratórios, com um diferencial em suporte à organização, monitoramento e segurança no uso de recursos. O sistema possui um foco educacional e ambiental, , o que o diferencia de muitos concorrentes de soluções mais gerais de gestão de laboratórios.
+Atualizado em: 2026-09-22
+Responsavel: equipe LabOn
+Commit da aplicacao: 790ee6bd8a1a32ff7e5519d591b73931f537657b
 
-## 2. Concorrentes Diretos
+> **Revisão editorial:** 2026-09-22
+> **Responsável pela revisão:** execução da T006
+> **Referência do LabOn:** [`790ee6bd8a1a32ff7e5519d591b73931f537657b`](https://github.com/ifpebj-ti/lab-solos/tree/790ee6bd8a1a32ff7e5519d591b73931f537657b)
+> **Método:** leitura do código da referência e consulta de páginas oficiais dos fornecedores em 2026-09-22
 
-### LabWare  
-Um sistema de LIMS (Laboratory Information Management System) robusto e voltado para grandes laboratórios. LabWare oferece gestão de amostras, rastreamento de processos e controle de qualidade, mas é direcionado a laboratórios comerciais e de pesquisa de grande porte, sendo menos focado em simplicidade e controle de insumos como Labon. Sua complexidade pode dificultar a adoção em ambientes menores e de ensino.
+Esta comparação descreve somente o que as fontes citadas permitem afirmar. A presença de uma capacidade na página oficial de um fornecedor não é uma validação independente de sua operação; a ausência de uma capacidade na fonte consultada também não é prova de que o produto não a possua.
 
-### LabCollector  
-Voltado para gestão de inventário e armazenamento de amostras, o LabCollector possui funcionalidades similares ao Labon, incluindo rastreamento de insumos. No entanto, ele é mais focado em laboratórios de ciências biológicas e química geral, com um custo relativamente elevado, o que pode torná-lo menos acessível para instituições de ensino que precisam de soluções específicas e econômicas.
+## 1. Escopo do LabOn usado na comparação
 
-### Quartzy  
-Quartzy é um sistema popular entre laboratórios de ensino e pesquisa, oferecendo pedidos, rastreamento de inventário e gerenciamento de solicitações de insumos. Embora tenha funcionalidades úteis para educação, é mais voltado para laboratórios de pesquisa de médio e grande porte, com ênfase em produtos de biologia molecular e ciências biomédicas, não abrangendo as particularidades dos laboratórios de solos.
+O LabOn foi comparado como a referência de aplicação indicada no cabeçalho, não como uma promessa de produto futuro. O código confirma:
 
-## 3. Concorrentes Indiretos
+- produtos, lotes, quantidades, validade e alertas administrativos;
+- solicitação, aprovação, rejeição e devolução de empréstimos;
+- usuários com estados e políticas de autorização;
+- notificações internas, histórico de saída, auditoria e fluxos de credenciais.
 
-### Planilhas e Gerenciamento Manual (Google Sheets, Excel)  
-Muitos laboratórios menores, especialmente em ambientes educacionais, ainda utilizam planilhas para controlar estoques e insumos. Embora sejam flexíveis e de baixo custo, as planilhas oferecem limitações em automação, rastreamento histórico, controle de usuários e gerenciamento de permissões, além de serem propensas a erros manuais.
+As evidências são [`ProdutosController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/ProdutosController.cs#L72-L238), [`EmprestimosController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/EmprestimosController.cs#L135-L454), [`NotificacoesController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/NotificacoesController.cs#L30-L151), [`AuditoriaController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/AuditoriaController.cs#L14-L145) e [`AuthController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/AuthController.cs#L31-L103).
 
-### Sistemas de ERP Adaptados (como SAP, Oracle)  
-Alguns institutos utilizam módulos de ERP para controlar o estoque e os insumos do laboratório. Esses sistemas oferecem um controle amplo e seguro, mas não foram projetados especificamente para gestão de laboratórios, tornando-se complexos e com custo elevado. As customizações necessárias podem ser demoradas e muitas vezes não são práticas para instituições educacionais menores.
+## 2. Matriz comparativa sustentada
 
-## 4. Análise Comparativa
+**Legenda dos estados:** `Atual` significa confirmado no commit do LabOn; `Fonte oficial` significa que a página do fornecedor declara a capacidade; `Não localizado` significa que a capacidade não apareceu na fonte consultada, sem provar inexistência; `Não comparado` significa que não há base segura para uma comparação factual.
 
-| Recurso                            | Labon                         | LabWare                     | LabCollector                  | Quartzy                        | Planilhas Manuais            |
-|------------------------------------|-------------------------------|-----------------------------|-------------------------------|--------------------------------|-------------------------------|
-| Controle de Estoque de Insumos     | **Sim**                       | Sim                         | Sim                           | Sim                            | Limitado                      |
-| Notificações de Validade           | **Sim**                       | Sim                         | Sim                           | Sim                            | Não                           |
-| Rastreio de Histórico de Uso       | **Sim**                       | Sim                         | Sim                           | Sim                            | Limitado                      |
-| Acesso Multiusuário                | **Sim**                       | Sim                         | Sim                           | Sim                            | Limitado                      |
-| Colaboração entre Instituições de Ensino | **Sim, direcionado**        | Não                         | Não                           | Limitado                       | Sim, mas sem automação        |
-| Custo/Complexidade                 | **Acessível e Simples**       | Alto                        | Alto                          | Médio                          | Baixo                         |
-| Empréstimos de insumos e equipamentos       | **Sim**                       | Não                         | Não                             | Não                             | Não                       |
+| Capacidade observada | LabOn na referência | LabWare | LabCollector | Quartzy |
+|---|---|---|---|---|
+| Inventário com quantidade, localização ou validade | **Atual:** produtos, lotes, quantidade, validade e endpoint de alerta estão no código. | **Fonte oficial:** o Inventory Manager informa quantidade, localização, validade e fornecedor. | **Fonte oficial:** o módulo Reagents & Supplies informa repositório de reagentes/consumíveis, busca, lotes e FEFO/FIFO. | **Fonte oficial:** inventário informa quantidade, localização e datas de validade; o suporte também documenta lote, localização e validade por instância. |
+| Solicitação e decisão sobre itens | **Atual:** empréstimos podem ser solicitados, aprovados ou rejeitados por políticas administrativas. | **Fonte consultada:** descreve alocação de inventário para atender solicitações, mas não foi usada para afirmar o mesmo fluxo de aprovação do LabOn. | **Não localizado na fonte consultada:** não comparar como ausência. | **Fonte oficial:** membros solicitam suprimentos e gestores aprovam/respondem em um fluxo central. |
+| Devolução e rastreio de empréstimo | **Atual:** devolução restaura quantidade e atualiza o empréstimo; há histórico de saída. | **Não localizado na fonte consultada:** não comparar. | **Não localizado na fonte consultada:** não comparar. | **Não localizado na fonte consultada:** não comparar. |
+| Alertas e notificações | **Atual:** alerta de estoque/validade e geração/verificação de notificações estão no código. | A página consultada informa rastreio de validade, mas não foi usada para afirmar alerta equivalente. | A página consultada informa alertas de manutenção de equipamentos e FEFO/FIFO, não uma política de alerta de validade equivalente. | A página consultada informa notificações de status de pedidos e inventário; não foi usada para afirmar a mesma regra de validade do LabOn. |
+| Auditoria ou rastreabilidade | **Atual:** endpoints administrativos de auditoria, relatório e atividade suspeita; empréstimos mantêm solicitante/aprovador. | **Fonte oficial:** apresenta registro central auditável, cadeia de custódia e rastreio do ciclo da amostra. | **Fonte oficial:** associa processos e amostras ao operador; isso não foi tratado como equivalente à auditoria administrativa do LabOn. | **Não localizado na fonte consultada:** não comparar. |
+| Compras, catálogo comercial e integrações | **Não confirmado no código desta referência:** não apresentar como capacidade atual. | A página consultada menciona interfaces com instrumentos, relatórios e fluxos de LIMS; não inferir compras. | A página consultada menciona integração de fornecedores; não inferir um catálogo de compras. | A página oficial apresenta Shop, pedidos e integrações; são capacidades do Quartzy, não do LabOn atual. |
+| Preço, gratuidade, desempenho e escala | **Não comparado:** o repositório não fornece base para afirmar gratuidade, preço, desempenho ou escala. | Não comparado: nenhuma métrica de preço foi usada. | Não comparado: nenhuma métrica de preço foi usada. | Não comparado: números de marketing e planos podem mudar e não são métrica do LabOn. |
 
-## 5. Vantagens Competitivas do Labon
+## 3. Fontes oficiais e afirmações sustentadas
 
-- **Foco em Laboratórios de Ensino e Sustentabilidade Ambiental**: Labon é uma solução específica para laboratórios educacionais e ambientais, com funcionalidades direcionadas ao controle de insumos que atendem às particularidades do IFPE e de instituições similares.
-  
-- **Simplicidade de Uso**: Com uma interface amigável e funcionalidades intuitivas, Labon é acessível para usuários de diferentes níveis de habilidade, facilitando a integração e o treinamento de novos usuários.
-  
-- **Custo-Efetividade**: Labon oferece uma alternativa acessível frente a sistemas mais robustos e caros, sendo ideal para instituições com orçamentos limitados, como escolas e faculdades.
+| Produto | Fonte oficial consultada | Afirmações que a fonte sustenta | Data de consulta |
+|---|---|---|---|
+| LabWare | [LabWare LIMS](https://www.labware.com/lims) | LIMS para fluxo operacional, rastreio de amostras, agendamento de testes, resultados, lotes, conformidade e registro auditável; a própria página posiciona o produto para laboratórios empresariais. | 2026-09-22 |
+| LabWare | [LabWare SaaS LIMS para QA/QC](https://www.labware.com/lims/saas/qaqc) | Gestão de inventário com quantidade, localização, validade e fornecedor; criação, alocação e ajustes de itens; cadeia de custódia, lotes, dashboards e códigos de barras são descritos nessa página. | 2026-09-22 |
+| LabCollector | [Módulos do LabCollector LIMS](https://labcollector.com/labcollector-lims/features/modules/) | Reagents & Supplies, busca, gerenciamento de lotes, FEFO/FIFO, integração de fornecedores, segurança e módulos customizáveis; também descreve equipamentos, manutenção e reservas. | 2026-09-22 |
+| Quartzy | [Quartzy — plataforma](https://www.quartzy.com/) | Inventário com quantidade, localização, validade e dados customizáveis; solicitações com aprovação de gestores; loja, integrações e acesso móvel são apresentados pelo fornecedor. | 2026-09-22 |
+| Quartzy | [Quartzy Support — adicionar itens ao inventário](https://support.quartzy.com/hc/en-us/articles/234440408-Add-items-to-the-Inventory) | Inventário de químicos e vidraria; instâncias com localização, lote, validade e quantidade; entrada manual ou por busca e anexos de documentos são descritos no suporte. | 2026-09-22 |
 
-- **Controle de Validade e Segurança**: Com alertas sobre validade e segurança no uso dos materiais, Labon assegura uma gestão eficiente e minimiza desperdícios, o que é essencial para laboratórios sustentáveis.
+## 4. Diferenciação, sem afirmações não sustentadas
 
-## 6. Pontos a Considerar para Diferenciação
+É possível observar uma diferença de escopo: a referência do LabOn combina catálogo de produtos/lotes, empréstimos com decisão e devolução e perfis de usuários; as páginas oficiais consultadas descrevem, conforme o produto, LIMS completo, módulos de reagentes, compras ou solicitações. Isso é uma comparação de capacidades documentadas, não uma conclusão de superioridade.
 
-- **Expansão das Funcionalidades de Relatório e Análise de Uso**: Incluir relatórios de uso detalhados pode adicionar valor para instituições que precisam justificar o consumo de insumos.
-  
-- **Aprimoramento de Segurança e Rastreabilidade**: Adicionar logs mais detalhados de atividades e recursos para auditoria pode tornar o sistema ainda mais confiável, garantindo segurança e transparência.
+Não são mantidas como fatos as afirmações antigas de que o LabOn seria “único”, “gratuito”, necessariamente “mais acessível”, “mais simples”, voltado a múltiplas instituições ou dotado de colaboração entre instituições. O código e as fontes consultadas não sustentam essas conclusões.
 
-- **Customização para Outras Áreas de Ensino**: Expandir a usabilidade de Labon para outros tipos de laboratórios educacionais (como química e biologia) pode abrir novas oportunidades de mercado.
+As seguintes ideias ficam explicitamente como propostas do produto, caso sejam priorizadas:
 
-Labon se apresenta como uma solução única e vantajosa para instituições educacionais com laboratórios que demandam um sistema acessível, seguro e fácil de gerenciar. Além do mais, É GRATUITO!
+- ampliar relatórios e análises de consumo;
+- atender outros domínios laboratoriais ou colaboração entre instituições;
+- incorporar indicadores ambientais e de sustentabilidade;
+- definir política de preço/licença e métricas de adoção, se isso fizer parte de uma decisão de produto.
+
+## 5. Limites e manutenção
+
+- Fontes de fornecedores são páginas comerciais e podem mudar; a data de consulta deve ser atualizada em uma nova revisão.

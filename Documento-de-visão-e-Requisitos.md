@@ -1,145 +1,95 @@
-# DOCUMENTO DE VISÃO - Laboratório de Solos e Sustentabilidade Ambiental - IFPE BJ
+# Documento de Visão e Requisitos — LabOn
 
-**Belo Jardim, 22 de Outubro de 2024**
+Atualizado em: 2026-09-22
+Responsavel: equipe LabOn
+Commit da aplicacao: 790ee6bd8a1a32ff7e5519d591b73931f537657b
 
-## Índice
-1. [Introdução](#1-introdução) 
-2. [Descrição](#2-descrição)
-3. [Justificativa](#3-justificativa)
-4. [Partes Interessadas (Stakeholders)](#4-partes-interessadas-stakeholders)
-5. [Equipe do Projeto](#5-equipe-do-projeto)
-6. [Usuários do Sistema](#6-usuários-do-sistema)
-7. [Escopo](#7-escopo)
-8. [User Stories](#8-user-stories)
-9. [Critérios de Aceitação/Sucesso](#9-critérios-de-aceitaçãosucesso)
+> **Revisão editorial:** 2026-09-22
+> **Responsável pela revisão:** execução da T006
+> **Referência da aplicação:** [`790ee6bd8a1a32ff7e5519d591b73931f537657b`](https://github.com/ifpebj-ti/lab-solos/tree/790ee6bd8a1a32ff7e5519d591b73931f537657b)
+> **Fonte da equipe registrada na Wiki:** [`Home.md`](https://github.com/ifpebj-ti/lab-solos.wiki/blob/e0f8ba291ea0d0ee74e33a1c9ce23a6c53d658f4/Home.md)
 
+Este documento separa três camadas que antes apareciam misturadas: o contexto histórico do produto, o que foi conferido no código da referência indicada e a visão de evolução. Uma intenção ou uma user story histórica não é apresentada como funcionalidade implementada.
 
----
+## 1. Contexto e propósito
 
-## 1. Introdução
-Este documento de visão descreve de forma clara e detalhada os objetivos, funcionalidades e o valor que o projeto pretende entregar para a organização e seus usuários. Ele serve como um guia para alinhar expectativas entre todas as partes envolvidas, fornecendo uma visão abrangente do que será desenvolvido e do impacto esperado. Além disso, o documento define o escopo, os principais requisitos e as necessidades das partes interessadas, ajudando a garantir que o produto final atenda às expectativas e resolva os problemas identificados.
+O LabOn foi concebido para apoiar o controle de materiais usados no Laboratório de Solos e Sustentabilidade Ambiental do IFPE — Campus Belo Jardim. O propósito desta visão é orientar o gerenciamento de usuários, produtos, lotes e empréstimos em um laboratório de ensino. A referência institucional e o contexto do laboratório são parte da visão do produto; este arquivo não constitui prova de uma implantação ativa no IFPE.
 
-## 2. Descrição
-Desenvolvimento e implantação de um sistema para gerenciamento e análise de estoque e uso do laboratório, direcionado ao Laboratório de Solos e Sustentabilidade Ambiental do Instituto Federal de Pernambuco - Campus Belo Jardim. O objetivo é simplificar o uso do sistema, facilitar o acompanhamento e a verificação do estoque de produtos, além de melhorar a rastreabilidade das atividades realizadas pelos usuários.
+Na referência de aplicação analisada, o backend expõe recursos para usuários, produtos, lotes, empréstimos, notificações, auditoria, e-mail e verificação de saúde. A matriz da seção 4 identifica as afirmações que foram conferidas nas fontes de código.
 
-## 3. Justificativa
-A problemática identificada no Laboratório de Solos e Sustentabilidade Ambiental do Instituto Federal de Pernambuco – Campus Belo Jardim, gerido pelo Professor Rosemberg Vasconcelos, idealizador do projeto, reflete o grande desafio enfrentado no gerenciamento de estoque e uso de produtos.
+## 2. Equipe e histórico da revisão
 
-## 4. Partes Interessadas (Stakeholders)
+### 2.1 Equipe atual registrada
 
-| ID  | Parte Interessada | Interesse   | Grau de Importância |
-|-----|-------------------|-------------|---------------------|
-| 01  | Rosemberg Bezerra  | Cliente     | Alto                |
-| 02  | João Almeida / Guilherme Carvalho / Elton Torres | Mentor / Orientador / Patrocinador | Alto |
-| 03  | Equipe do projeto  | Entrega de valor | Alto |
+A seção **Equipe Colaboradora (2026.2)** do índice local da Wiki registra a seguinte pessoa:
 
-## 5. Equipe do Projeto
+| Nome | Função registrada | Responsabilidades registradas |
+|---|---|---|
+| Nathan Maciel | PO (Product Owner), DevSecOps, UI/UX e Dev Fullstack | API e banco, segurança, CI/CD, interface, design responsivo e desenvolvimento frontend |
 
-| ID  | Nome               | Responsabilidade                             |
-|-----|--------------------|----------------------------------------------|
-| 01  | Jéssica Roberta     | DevOps / PO / Documentação                   |
-| 02  | Ricardo Espíndola   | UX/UI / Frontend / Documentação / PO         |
-| 03  | Tomás Abdias        | Backend / Documentação / PO                  |
+Essa tabela reproduz o registro atual encontrado em `Home.md` na referência local da Wiki. Ela não afirma que não existam outras contribuições fora desse registro.
 
-## 6. Usuários do Sistema
+### 2.2 Histórico preservado
 
-| ID  | Usuário        | Descrição                                                                 |
-|-----|----------------|--------------------------------------------------------------------------|
-| 01  | Administrador  | Inserção, atualização e monitoramento de produtos; Gerir usuários do sistema |
-| 02  | Mentor         | Realizar cadastro; Gerir turma; Realizar empréstimo e visualizar histórico |
-| 03  | Mentorado      | Realizar cadastro; Visualizar disponibilidade de produto e histórico       |
+O documento anterior tinha a data **22 de outubro de 2024** e registrava, como equipe original, **Jéssica Roberta** (DevOps / PO / Documentação), **Ricardo Espíndola** (UX/UI / Frontend / Documentação / PO) e **Tomás Abdias** (Backend / Documentação / PO). A grafia e as funções são mantidas aqui como registro histórico do documento anterior, não como a composição atual.
 
-## 7. Escopo
+O índice da Wiki também preserva a equipe colaboradora de **2025.2**, formada por **David Almeida** e **Eduardo Duarte**, com as funções e responsabilidades descritas naquele índice. Nenhum desses registros históricos é substituído pela equipe de 2026.2.
 
-### 7.1 Todos os Usuários
-| Nº  | Requisito                  |
-|-----|----------------------------|
-| 1   | Realizar login             |
-| 2   | Realizar logout            |
-| 3   | Recuperar senha            |
-| 4   | Visualizar perfil          |
+### 2.3 Histórico do produto
 
-### 7.2 Usuário Admin
-| Nº  | Requisito                                           |
-|-----|-----------------------------------------------------|
-| 1   | Cadastrar produto                                   |
-| 2   | Realizar lançamento de produto                      |
-| 3   | Atualizar produto                                   |
-| 4   | Privar produto de uso a usuários externos           |
-| 5   | Acompanhar histórico de empréstimo de produto       |
-| 6   | Visualizar dados de produto                         |
-| 7   | Realizar pesquisa de produto                        |
-| 8   | Aceitar/rejeitar ingresso de mentor na plataforma   |
-| 9   | Acompanhar turmas de mentores                       |
-| 10  | Visualizar notificações do sistema                  |
-| 11  | Tornar mentor à admin                               |
-| 12  | Excluir mentor                                      |
-| 13  | Receber notificações sobre estoque/validade de produto |
-| 14  | Receber notificação de produto não devolvido        |
-| 15  | Realizar pesquisa de mentor/turma                   |
+O documento de 2024 descrevia 31 user stories sobre login, perfil, produtos, lotes, empréstimos, usuários, mentores e mentorados. Esse conjunto continua sendo referência histórica de descoberta. A implementação atual é delimitada pela matriz de código abaixo; a existência de uma user story antiga não prova que seu fluxo esteja completo ou publicado.
 
-### 7.3 Usuário Mentor
-| Nº  | Requisito                                           |
-|-----|-----------------------------------------------------|
-| 1   | Realizar cadastro                                   |
-| 2   | Realizar solicitação de cadastro                    |
-| 3   | Verificar disponibilidade de produto                |
-| 4   | Realizar empréstimo                                 |
-| 5   | Verificar histórico de realização de empréstimo     |
-| 6   | Aprovar solicitação de cadastro de mentorado        |
-| 7   | Excluir mentorado                                   |
-| 8   | Realizar devolução/aviso de produto                 |
+## 3. Visão do produto
 
-### 7.4 Usuário Mentorado
-| Nº  | Requisito                                           |
-|-----|-----------------------------------------------------|
-| 1   | Realizar cadastro                                   |
-| 2   | Realizar solicitação de cadastro                    |
-| 3   | Verificar disponibilidade de produto                |
-| 4   | Verificar histórico de realização de empréstimo individual |
+### 3.1 Usuários e responsabilidades observadas
 
-## 8. User Stories
+| Contexto | Responsabilidade documentada | Estado da referência |
+|---|---|---|
+| Usuário autenticado | Consultar seus dados, empréstimos e notificações; marcar notificações como lidas; trocar a própria senha | Atual, confirmado por endpoints protegidos e pelo fluxo de credenciais |
+| Mentor ou responsável | Administrar dependentes e decidir solicitações de dependentes, conforme as políticas do backend | Atual, confirmado por `ApenasResponsaveis` |
+| Administrador | Administrar usuários, produtos, empréstimos, notificações automáticas e auditoria | Atual, confirmado por políticas `ApenasAdministradores` |
 
-| ID  | User Storie |
-|-----|-------------|
-| 01  | Como usuário, eu quero fazer login no sistema para acessar minhas funcionalidades e dados. |
-| 02  | Como usuário, eu quero fazer logout para encerrar minha sessão de forma segura. |
-| 03  | Como usuário, eu quero poder recuperar minha senha para recuperar o acesso caso eu a esqueça. |
-| 04  | Como usuário, eu quero visualizar meu perfil para ver e editar minhas informações pessoais. |
-| 05  | Como administrador, eu quero cadastrar novos produtos no sistema para gerenciar o inventário de materiais do laboratório. |
-| 06  | Como administrador, eu quero lançar novos lotes de produtos no estoque para manter o controle de quantidade disponível. |
-| 07  | Como administrador, eu quero atualizar as informações dos produtos para refletir alterações em suas características. |
-| 08  | Como administrador, eu quero restringir o uso de certos produtos para usuários externos para garantir que materiais críticos ou em falta sejam geridos. |
-| 09  | Como administrador, eu quero acompanhar o histórico de empréstimos de cada produto para saber seu uso, devoluções, e eventuais problemas. |
-| 10  | Como administrador, eu quero visualizar os detalhes dos produtos para monitorar o estoque, validade, e outras informações. |
-| 11  | Como administrador, eu quero pesquisar produtos no sistema para encontrar rapidamente itens no inventário. |
-| 12  | Como administrador, eu quero aprovar ou rejeitar a solicitação de cadastro de mentores para controlar quem tem acesso às funcionalidades de mentor. |
-| 13  | Como administrador, eu quero acompanhar as turmas dos mentores e seus mentorandos para ter visibilidade sobre quem está usando o laboratório. |
-| 14  | Como administrador, eu quero visualizar notificações sobre o status de produtos ou pedidos de cadastro para tomar ações rápidas e adequadas. |
-| 15  | Como administrador, eu quero promover um mentor a administrador para delegar responsabilidades de gerenciamento do laboratório. |
-| 16  | Como administrador, eu quero excluir mentores do sistema para revogar seus acessos e ações, removendo também suas turmas e mentorandos associados. |
-| 17  | Como administrador, eu quero ser notificado quando um produto estiver perto da validade/estoque para garantir que ele seja utilizado ou descartado adequadamente. |
-| 18  | Como administrador, eu quero receber notificações de equipamentos não devolvidos ou dados como quebrados para tomar providências e manter o controle de perdas. |
-| 19  | Como administrador, eu quero pesquisar mentor/turma no sistema para encontrar rapidamente e ter maior acompanhamento dos usuários do mesmo. |
-| 20  | Como mentor, eu quero me cadastrar no sistema para poder solicitar acesso ao laboratório. |
-| 21  | Como mentor, eu quero submeter minha solicitação de cadastro para aprovação do administrador para obter permissão de uso do sistema. |
-| 22  | Como mentor, eu quero verificar a disponibilidade de produtos no laboratório para garantir que posso usá-los ou emprestá-los. |
-| 23  | Como mentor, eu quero realizar o empréstimo de produtos para usá-los em experimentos e, se necessário, vincular a um mentorado. |
-| 24  | Como mentor, eu quero verificar o histórico de empréstimos realizados para acompanhar o uso dos produtos e devoluções. |
-| 25  | Como mentor, eu quero aprovar solicitações de cadastro de mentorados para adicioná-los à minha turma e permitir que usem o laboratório. |
-| 26  | Como mentor, eu quero excluir mentorandos da minha turma para remover a responsabilidade sobre suas ações no laboratório. |
-| 27  | Como mentor, eu quero realizar devolução ou aviso de quebra de produtos do sistema para ter maior transparência e controle de estoque. |
-| 28  | Como mentorado, eu quero me cadastrar no sistema para solicitar acesso ao laboratório. |
-| 29  | Como mentorado, eu quero enviar minha solicitação de cadastro para aprovação do meu mentor para poder usar o laboratório. |
-| 30  | Como mentorado, eu quero verificar a disponibilidade de produtos no laboratório para confirmar se os materiais estão disponíveis para o meu uso. |
-| 31  | Como mentorado, eu quero visualizar o histórico dos empréstimos que foram vinculados a mim para acompanhar os produtos que utilizei. |
+Os nomes de perfis, níveis e tipos são os contratos da aplicação. A nomenclatura histórica “mentor” e “mentorado” não autoriza afirmar que todos os cenários descritos em documentos antigos estejam disponíveis em todas as combinações de perfil.
 
+### 3.2 Escopo atual confirmado no código
 
-## 9. Critérios de Aceitação/Sucesso
-Critérios de aceitação incluem:
-- Implantação do projeto nos ambientes IFPE.
-- Satisfação dos requisitos funcionais e não funcionais.
-- Validação e verificação dos requisitos.
-- Cobertura de testes no projeto.
-- Entrega no prazo estipulado.
+| Área | O que a referência implementa | Evidência rastreável |
+|---|---|---|
+| Autenticação e credenciais | Login; troca de senha autenticada; solicitação e redefinição de senha por e-mail/token | [`AuthController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/AuthController.cs#L31-L103), [`EmailController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/EmailController.cs#L54-L160) |
+| Usuários | Cadastro pendente, consulta, aprovação/rejeição por administrador ou responsável, atualização e remoção administrativa | [`UsuariosController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/UsuariosController.cs#L56-L92), [aprovação e rejeição](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/UsuariosController.cs#L188-L511) |
+| Produtos e lotes | Consulta por tipo, cadastro/edição/remoção administrativa, lotes e histórico de saída | [`ProdutosController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/ProdutosController.cs#L45-L238), [`LotesController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/LotesController.cs#L28-L80) |
+| Empréstimos | Solicitação, consulta por usuário, consulta administrativa, aprovação, rejeição e devolução | [`EmprestimosController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/EmprestimosController.cs#L40-L188), [decisões e devolução](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/EmprestimosController.cs#L215-L454) |
+| Alertas e notificações | Produtos em alerta por quantidade mínima ou validade próxima; notificações próprias, geração automática e verificação de empréstimos vencidos | [`ProdutosController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/ProdutosController.cs#L80-L86), [`NotificacoesController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/NotificacoesController.cs#L30-L151) |
+| Auditoria | Registro, consulta, relatório e marcação de atividade suspeita para administradores | [`AuditoriaController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/AuditoriaController.cs#L14-L145) |
 
+O endpoint `/api/System/health` retorna um status literal da aplicação. Isso comprova a existência do endpoint, não disponibilidade, integridade do banco, entrega de e-mail ou sucesso de uma implantação operacional. Esses pontos ficam fora da conclusão desta página.
+
+### 3.3 Propostas e limites
+
+As ideias abaixo permanecem como evolução ou posicionamento, não como capacidades atuais comprovadas:
+
+- ampliar relatórios de consumo e análises além dos relatórios de auditoria existentes;
+- adaptar o produto a outros tipos de laboratório e a cenários entre instituições;
+- incorporar indicadores ambientais ou de sustentabilidade;
+- comprovar implantação, satisfação, desempenho, custo, gratuidade ou cobertura de todos os ambientes do IFPE.
+
+Não há, nesta revisão, métrica de desempenho, contagem de usuários, economia, preço ou disponibilidade que autorize uma afirmação quantitativa. A análise de concorrência registra o mesmo limite para as empresas comparadas.
+
+## 4. Requisitos rastreáveis
+
+### Requisitos atuais da referência
+
+- **RV-001 — Acesso:** usuários habilitados autenticam-se e podem usar os fluxos protegidos por autorização; recuperação e troca de senha são fluxos distintos.
+- **RV-002 — Catálogo:** administradores mantêm produtos e lotes; usuários autenticados consultam materiais segundo as regras da API.
+- **RV-003 — Rastreabilidade de uso:** empréstimos têm solicitante, itens, status, aprovação/rejeição e devolução; o produto possui histórico de saída e a aplicação possui auditoria administrativa.
+- **RV-004 — Comunicação operacional:** a aplicação possui notificações internas e integração de e-mail para recuperação de credenciais.
+
+### Requisitos de evolução
+
+- **RV-P-001:** definir, implementar e validar relatórios de consumo que não sejam apenas o relatório de auditoria atual.
+- **RV-P-002:** decidir se haverá suporte explícito a múltiplas instituições, outros domínios laboratoriais ou indicadores ambientais.
+- **RV-P-003:** comprovar implantação e operação em ambiente escolhido antes de apresentá-las como resultado entregue.
+
+## 5. Critérios de leitura
+
+1. A referência de commit acima deve ser usada ao conferir afirmações sobre implementação.

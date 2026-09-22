@@ -425,7 +425,7 @@ Quando clico em "Novo Fornecedor"
 E preencho a razão social "Química Moderna Ltda"
 E preencho o CNPJ "12.345.678/0001-90"
 E adiciono contato "João Silva - (81) 98765-4321"
-E adiciono e-mail "vendas@quimicamoderna.com.br"
+E adiciono e-mail "usuario.teste@example.invalid"
 E adiciono endereço completo
 E seleciono os produtos fornecidos:
   | Reagentes Químicos |
@@ -590,7 +590,7 @@ Dado que estou autenticado como administrador
 E estou na página "Usuários"
 Quando clico em "Novo Usuário"
 E preencho o nome "Maria Oliveira"
-E preencho o e-mail "maria.oliveira@ifpe.edu.br"
+E preencho o e-mail "usuario.teste@example.invalid"
 E preencho a matrícula "20241234"
 E seleciono o perfil "Técnico de Laboratório"
 E defino as permissões:
