@@ -44,6 +44,7 @@ Aqui você encontrará informações detalhadas sobre a estrutura do projeto, gu
 - [Product Requirements Document (PRD)](https://github.com/ifpebj-ti/lab-solos/wiki/Product-Requirements-Document-(PRD))
 - [Modelagem de Risco](https://github.com/ifpebj-ti/lab-solos/wiki/Modelagem-de-risco)
 - [Modelagem de Ameaça](https://github.com/ifpebj-ti/lab-solos/wiki/Modelagem-de-Amea%C3%A7a)
+- [Modelo de Ameaças no Threat Dragon](https://github.com/ifpebj-ti/lab-solos/wiki/Modelo-de-Ameacas-Threat-Dragon)
 - [Requisitos de Segurança](https://github.com/ifpebj-ti/lab-solos/wiki/Requisitos-de-Seguran%C3%A7a)
 - [Guia de Boas Práticas de Desenvolvimento Seguro](https://github.com/ifpebj-ti/lab-solos/wiki/Guia-de-Boas-Pr%C3%A1ticas-de-Desenvolvimento-Seguro)
 - [Arquitetura e Modelagem de Dados](https://github.com/ifpebj-ti/lab-solos/wiki/Arquitetura-e-Modelagem-de-Dados)

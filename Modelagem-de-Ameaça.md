@@ -91,3 +91,5 @@ O modelo usa como fontes a arquitetura consolidada, os dois Compose, o `Caddyfil
 
 - [Arquitetura e Modelagem de Dados](Arquitetura-e-Modelagem-de-Dados.md), incluindo componentes e fronteiras.
 - [`Program.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Program.cs), [`AuthController.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Controllers/AuthController.cs), [`JwtService.cs`](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Services/JwtService.cs) e serviços de segurança.
+> A versão estruturada e importável no OWASP Threat Dragon está em [Modelo de Ameaças do LabOn no Threat Dragon](Modelo-de-Ameacas-Threat-Dragon.md). Consulte essa página para o resumo atualizado, limites da análise e acesso ao JSON.
+
