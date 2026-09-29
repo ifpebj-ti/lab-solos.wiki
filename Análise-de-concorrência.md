@@ -17,9 +17,9 @@ Logos consultados em 29/09/2026, preservados sem alteração para identificar os
 
 | Produto | Logo | Origem |
 |---|---|---|
-| LabWare | <img src="imagens/concorrencia/labware.png" alt="Logo do LabWare" width="180"> | [Fonte oficial](https://www.labware.com/lims) |
-| LabCollector | <img src="imagens/concorrencia/labcollector.png" alt="Logo do LabCollector" width="180"> | [Fonte oficial](https://labcollector.statuspage.io/) |
-| Quartzy | <img src="imagens/concorrencia/quartzy.svg" alt="Logo do Quartzy" width="180"> | [Fonte oficial](https://www.quartzy.com/) |
+| LabWare | <img src="https://raw.githubusercontent.com/wiki/ifpebj-ti/lab-solos/imagens/concorrencia/labware.png" alt="Logo do LabWare" width="180"> | [Fonte oficial](https://www.labware.com/lims) |
+| LabCollector | <img src="https://raw.githubusercontent.com/wiki/ifpebj-ti/lab-solos/imagens/concorrencia/labcollector.png" alt="Logo do LabCollector" width="180"> | [Fonte oficial](https://labcollector.statuspage.io/) |
+| Quartzy | <img src="https://raw.githubusercontent.com/wiki/ifpebj-ti/lab-solos/imagens/concorrencia/quartzy.svg" alt="Logo do Quartzy" width="180"> | [Fonte oficial](https://www.quartzy.com/) |
 
 ## 1. Escopo do LabOn usado na comparação
 
