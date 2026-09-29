@@ -59,7 +59,7 @@ Os procedimentos canônicos de infraestrutura e migração permanecem no reposit
 - [Operação OCI e atualização por release](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/infra/oci/README.md)
 - [Migrações e recuperação do banco](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/backend/LabSolos-Server-DotNet8/Data/Migrations/README.md)
 
-A referência da aplicação acima identifica a revisão analisada. O checkout local da Wiki usado nesta integração é apenas uma referência-base; o commit candidato definitivo e a verificação remota ficam para T015.
+A referência da aplicação acima identifica a revisão analisada. A revisão documental da primeira entrega foi concluída; a verificação complementar de 29/09/2026 está rastreada na issue #425.
 
 ## LICENSE
-GNU General Public License (GPL): [acesse aqui](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/LICENSE).
+Apache License 2.0: [acesse aqui](https://github.com/ifpebj-ti/lab-solos/blob/790ee6bd8a1a32ff7e5519d591b73931f537657b/LICENSE).

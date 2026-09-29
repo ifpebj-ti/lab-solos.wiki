@@ -2,7 +2,7 @@
 
 **Revisão:** 29/09/2026  
 **Issue:** [#422 — Documentar modelo de ameaças do LabOn no Threat Dragon](https://github.com/ifpebj-ti/lab-solos/issues/422)  
-**Arquivo importável:** [labon-threat-model.json](https://github.com/ifpebj-ti/lab-solos/blob/docs/threat-model/security/threat-models/labon-threat-model.json)
+**Arquivo importável:** [labon-threat-model.json](https://github.com/ifpebj-ti/lab-solos/blob/3e2be2dbe0fbd43b5c42f59c7533b5506b503672/security/threat-models/labon-threat-model.json)
 
 Esta página documenta a versão estruturada do modelo de ameaças do LabOn. O JSON contém os elementos, fluxos e ameaças para abrir e revisar no OWASP Threat Dragon.
 
@@ -41,7 +41,7 @@ O modelo marca como mitigados, entre outros itens, a exposição direta do Postg
 ## Abrir no Threat Dragon
 
 1. Abra o OWASP Threat Dragon e, na tela inicial, selecione **Import JSON**.
-2. Abra o [arquivo do modelo](https://github.com/ifpebj-ti/lab-solos/blob/docs/threat-model/security/threat-models/labon-threat-model.json), copie todo o conteúdo JSON e cole na área de importação.
+2. Abra o [arquivo do modelo](https://github.com/ifpebj-ti/lab-solos/blob/3e2be2dbe0fbd43b5c42f59c7533b5506b503672/security/threat-models/labon-threat-model.json), copie todo o conteúdo JSON e cole na área de importação.
 3. Confirme a importação e abra os diagramas **Runtime** ou **Build e implantação** para explorar os componentes, fluxos e ameaças.
 
 ## Manutenção

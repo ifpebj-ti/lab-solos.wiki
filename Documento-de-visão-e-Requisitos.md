@@ -90,6 +90,27 @@ Não há, nesta revisão, métrica de desempenho, contagem de usuários, economi
 - **RV-P-002:** decidir se haverá suporte explícito a múltiplas instituições, outros domínios laboratoriais ou indicadores ambientais.
 - **RV-P-003:** comprovar implantação e operação em ambiente escolhido antes de apresentá-las como resultado entregue.
 
+## Stakeholders, objetivos e restrições
+
+Os stakeholders são os responsáveis pelo Laboratório de Solos e Sustentabilidade Ambiental do IFPE — Campus Belo Jardim, administradores, mentores e mentorados que participam dos fluxos do sistema. O [TAP](Termo-de-Abertura-do-Projeto-%28TAP%29.md) preserva as partes interessadas e o contexto da descoberta original. A composição nominal atual do cliente e sua aprovação precisam ser confirmadas em review.
+
+Os objetivos são centralizar o inventário, restringir operações por perfil, registrar decisões e devoluções e permitir rastrear o uso dos materiais. O escopo atual e as propostas permanecem delimitados nas seções 3 e 4.
+
+Restrições da entrega: prazo de 30/09/2026 para o marco da primeira unidade; documentação e backlog no GitHub; frontend, API e banco conteinerizados; imagens amd64/arm64; exemplos sem segredos; evidência de testes e segurança na pipeline. Integrações de e-mail dependem de SMTP configurado e a implantação depende de domínio, infraestrutura e configuração pelo operador.
+
+## Riscos iniciais e critérios de sucesso
+
+| Risco | Tratamento previsto |
+|---|---|
+| Não aceitação pelo cliente ou mudança de prioridade | Registrar review e critérios de aceite antes de ampliar o escopo. |
+| Mudanças de requisitos e de escopo | Priorizar no Project e preservar vínculo entre requisitos, issues e PRs. |
+| Bugs, instabilidade e perda de dados | Executar testes, scans e verificação de release; validar backup e recuperação pelo operador. |
+| Dependência de configuração SMTP, DNS ou infraestrutura | Documentar pré-requisitos e verificar a operação antes da demonstração. |
+
+O [TAP](Termo-de-Abertura-do-Projeto-%28TAP%29.md) registra os riscos iniciais históricos e a intenção de implantação no IFPE. Para a entrega atual, o sucesso será verificado por: fluxos principais demonstráveis conforme o perfil; critérios de aceite vinculados a issues e PRs; pipeline aprovada com relatórios de segurança; configuração reproduzível pelo guia; e validação registrada pelo representante do cliente. A existência de código ou de um endpoint de saúde não comprova que todos esses critérios tenham sido atingidos.
+
+Revisão complementar: 29/09/2026 · [issue #425](https://github.com/ifpebj-ti/lab-solos/issues/425).
+
 ## 5. Critérios de leitura
 
 1. A referência de commit acima deve ser usada ao conferir afirmações sobre implementação.

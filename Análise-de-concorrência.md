@@ -11,6 +11,16 @@ Commit da aplicacao: 790ee6bd8a1a32ff7e5519d591b73931f537657b
 
 Esta comparação descreve somente o que as fontes citadas permitem afirmar. A presença de uma capacidade na página oficial de um fornecedor não é uma validação independente de sua operação; a ausência de uma capacidade na fonte consultada também não é prova de que o produto não a possua.
 
+## Produtos e identidade visual
+
+Logos consultados em 29/09/2026, preservados sem alteração para identificar os produtos comparados. As marcas pertencem aos respectivos titulares. A identificação visual não altera a comparação de capacidades de 22/09/2026.
+
+| Produto | Logo | Origem |
+|---|---|---|
+| LabWare | <img src="imagens/concorrencia/labware.png" alt="Logo do LabWare" width="180"> | [Fonte oficial](https://www.labware.com/lims) |
+| LabCollector | <img src="imagens/concorrencia/labcollector.png" alt="Logo do LabCollector" width="180"> | [Fonte oficial](https://labcollector.statuspage.io/) |
+| Quartzy | <img src="imagens/concorrencia/quartzy.svg" alt="Logo do Quartzy" width="180"> | [Fonte oficial](https://www.quartzy.com/) |
+
 ## 1. Escopo do LabOn usado na comparação
 
 O LabOn foi comparado como a referência de aplicação indicada no cabeçalho, não como uma promessa de produto futuro. O código confirma:
