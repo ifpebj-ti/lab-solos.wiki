@@ -1,12 +1,14 @@
 # Guia de Execução e Configuração com Docker e Docker Compose
 
-Atualizado em: 2026-09-22
+Atualizado em: 2026-10-13
 Responsavel: equipe LabOn
 Commit da aplicacao: 790ee6bd8a1a32ff7e5519d591b73931f537657b
 
 > Revisão: 2026-09-22 · Responsável: equipe LabOn · Referência da aplicação: [`790ee6bd8a1a32ff7e5519d591b73931f537657b`](https://github.com/ifpebj-ti/lab-solos/tree/790ee6bd8a1a32ff7e5519d591b73931f537657b)
 
 Este guia descreve a execução reproduzível do LabOn em desenvolvimento e a operação da implantação de produção. Os valores nos blocos `.env` são sintéticos, destinam-se somente à validação estrutural ou a um ambiente de teste descartável e não podem ser reutilizados em produção.
+
+Complemento operacional de 2026-10-13: os exemplos Compose incorporam a proteção de autenticação da [PR #441](https://github.com/ifpebj-ti/lab-solos/pull/441), revisada no candidato `e4418aa22519df3b1dcd8fa5006144a032bbf4bb`. A referência editorial acima identifica a entrega documental de base; o complemento não comprova publicação nem aceite do candidato. Antes de iniciar os serviços, siga o [runbook de chaves, migração e validação](https://github.com/ifpebj-ti/lab-solos/blob/e4418aa22519df3b1dcd8fa5006144a032bbf4bb/.codex/docs/specs/protecao-acesso-autenticacao/operacao.md).
 
 ## Escolha do ambiente
 
@@ -56,6 +58,10 @@ As variáveis são interpoladas pelos Compose e encaminhadas ao backend com os n
 | `LABON_IMAGE_VERSION` | Tag SemVer das imagens do frontend/backend | Produção | Obrigatória; substituir o valor sintético por uma release existente | NÃO |
 | `LABON_FRONTEND_IMAGE` | Repositório opcional da imagem frontend | Produção | O padrão é o GHCR oficial | NÃO |
 | `LABON_BACKEND_IMAGE` | Repositório opcional da imagem backend | Produção | O padrão é o GHCR oficial | NÃO |
+| `AUTHENTICATION_THROTTLE_KEY_FILE` | Caminho no host do arquivo da chave HMAC das cotas | Ambos | Arquivo provisionado fora do Git e montado somente para leitura; conteúdo é segredo | Caminho NÃO; conteúdo SIM |
+| `RECOVERY_ENCRYPTION_KEYS_FILE` | Caminho no host do mapa versionado de chaves da recuperação | Ambos | Arquivo provisionado fora do Git; preservar chaves usadas por trabalhos pendentes | Caminho NÃO; conteúdo SIM |
+| `PUBLIC_NETWORK_SUBNET` | Sub-rede da rede do proxy | Produção | Confirmar ausência de colisão com redes do host | NÃO |
+| `CADDY_PROXY_IP` | IP fixo do proxy confiável | Produção | Endereço pertencente à sub-rede; mesmo valor encaminhado à configuração da API | NÃO |
 
 ### Bloco `.env` canônico de desenvolvimento
 
@@ -82,6 +88,8 @@ JWT_AUDIENCE=labsolos-dev-web
 JWT_EXPIRES_IN_MINUTES=60
 SEED_ADMIN_EMAIL=admin.dev@example.invalid
 SEED_ADMIN_PASSWORD=SenhaSinteticaAdminDevT005
+AUTHENTICATION_THROTTLE_KEY_FILE=./secrets/dev-authentication-throttle-key
+RECOVERY_ENCRYPTION_KEYS_FILE=./secrets/dev-recovery-encryption-keys.json
 ```
 
 ### Bloco `.env` canônico de produção
@@ -110,9 +118,15 @@ JWT_EXPIRES_IN_MINUTES=60
 SEED_ADMIN_EMAIL=admin.prod@example.invalid
 SEED_ADMIN_PASSWORD=SenhaSinteticaAdminProdT005
 ALLOWED_HOSTS=labon.example.invalid
+PUBLIC_NETWORK_SUBNET=172.29.240.0/24
+CADDY_PROXY_IP=172.29.240.2
+AUTHENTICATION_THROTTLE_KEY_FILE=./secrets/authentication-throttle-key
+RECOVERY_ENCRYPTION_KEYS_FILE=./secrets/recovery-encryption-keys.json
 ```
 
 `LABON_FRONTEND_IMAGE` e `LABON_BACKEND_IMAGE` são opcionais porque os Compose têm os repositórios oficiais como padrão. A ausência de `LABON_IMAGE_VERSION` é intencionalmente um erro: o Compose deve rejeitar a configuração de produção antes de baixar imagens. `config --quiet` valida somente a interpolação e a estrutura; não comprova política de senha, DNS/TLS, existência da tag, conexão SMTP ou funcionamento do backend.
+
+Os caminhos de chaves são exemplos sem conteúdo de segredo. Antes de executar `up`, provisione os arquivos conforme o runbook: chave HMAC aleatória de 32 bytes codificada em Base64 e mapa JSON com `activeKeyId` e chaves AES de 32 bytes codificadas em Base64. Restrinja as permissões e preserve as chaves necessárias ao estado persistido. A aplicação recusa configuração ausente ou inválida; a validação estrutural do Compose não garante a validade dos arquivos. A sub-rede e o IP ilustrativos também precisam ser ajustados ao host.
 
 ## Validação estrutural isolada
 
@@ -127,7 +141,7 @@ Para confirmar a regra de versão, copie `.env.prod` para um arquivo temporário
 
 ## Execução em desenvolvimento
 
-1. Revise as portas livres e o bloco `.env.dev`. Os nomes fixos `frontend`, `backend` e `database` impedem dois ambientes de desenvolvimento simultâneos com esses arquivos; não pare contêineres de outros projetos para liberar uma porta.
+1. Revise as portas livres e o bloco `.env.dev` e provisione os dois arquivos de chaves. Os nomes fixos `frontend`, `backend` e `database` impedem dois ambientes de desenvolvimento simultâneos com esses arquivos; não pare contêineres de outros projetos para liberar uma porta.
 2. Valide e inicie o projeto:
 
    ```bash
@@ -141,7 +155,7 @@ Para confirmar a regra de versão, copie `.env.prod` para um arquivo temporário
 
 ## Execução em produção
 
-1. Prepare o `.env` da VM com valores reais fornecidos pelo responsável, incluindo `APP_DOMAIN`, `LABON_IMAGE_VERSION`, `JWT_KEY`, credenciais SMTP e credenciais do banco. Mantenha permissões restritas e não o versione.
+1. Prepare o `.env` da VM com valores reais fornecidos pelo responsável, incluindo `APP_DOMAIN`, `LABON_IMAGE_VERSION`, `JWT_KEY`, credenciais SMTP e credenciais do banco. Provisione os dois arquivos de chaves e confira a sub-rede e o IP do proxy. Mantenha permissões restritas e não versione os segredos.
 2. Confira DNS, firewall, disponibilidade das imagens e a configuração sem iniciar uma release incorreta:
 
    ```bash
