@@ -126,7 +126,7 @@ RECOVERY_ENCRYPTION_KEYS_FILE=./secrets/recovery-encryption-keys.json
 
 `LABON_FRONTEND_IMAGE` e `LABON_BACKEND_IMAGE` são opcionais porque os Compose têm os repositórios oficiais como padrão. A ausência de `LABON_IMAGE_VERSION` é intencionalmente um erro: o Compose deve rejeitar a configuração de produção antes de baixar imagens. `config --quiet` valida somente a interpolação e a estrutura; não comprova política de senha, DNS/TLS, existência da tag, conexão SMTP ou funcionamento do backend.
 
-Os caminhos de chaves são exemplos sem conteúdo de segredo. Antes de executar `up`, provisione os arquivos conforme o runbook: chave HMAC aleatória de 32 bytes codificada em Base64 e mapa JSON com `activeKeyId` e chaves AES de 32 bytes codificadas em Base64. Restrinja as permissões e preserve as chaves necessárias ao estado persistido. A aplicação recusa configuração ausente ou inválida; a validação estrutural do Compose não garante a validade dos arquivos. A sub-rede e o IP ilustrativos também precisam ser ajustados ao host.
+Os caminhos de chaves são exemplos sem conteúdo de segredo. Antes de executar `up`, provisione os arquivos conforme o runbook: arquivo binário com no mínimo 32 bytes aleatórios para HMAC e mapa JSON com `activeKeyId` e chaves AES de 32 bytes codificadas em Base64. Restrinja as permissões e preserve as chaves necessárias ao estado persistido. A aplicação recusa configuração ausente ou inválida; a validação estrutural do Compose não garante a validade dos arquivos. A sub-rede e o IP ilustrativos também precisam ser ajustados ao host.
 
 ## Validação estrutural isolada
 
