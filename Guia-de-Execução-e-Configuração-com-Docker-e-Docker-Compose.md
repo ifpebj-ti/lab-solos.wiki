@@ -61,6 +61,7 @@ As variáveis são interpoladas pelos Compose e encaminhadas ao backend com os n
 | `AUTHENTICATION_THROTTLE_KEY_FILE` | Caminho no host do arquivo da chave HMAC das cotas | Ambos | Arquivo provisionado fora do Git e montado somente para leitura; conteúdo é segredo | Caminho NÃO; conteúdo SIM |
 | `RECOVERY_ENCRYPTION_KEYS_FILE` | Caminho no host do mapa versionado de chaves da recuperação | Ambos | Arquivo provisionado fora do Git; preservar chaves usadas por trabalhos pendentes | Caminho NÃO; conteúdo SIM |
 | `PUBLIC_NETWORK_SUBNET` | Sub-rede da rede do proxy | Produção | Confirmar ausência de colisão com redes do host | NÃO |
+| `PUBLIC_NETWORK_DYNAMIC_RANGE` | Faixa de alocação dinâmica da rede do proxy | Produção | Deve estar dentro da sub-rede e excluir o IP fixo do Caddy | NÃO |
 | `CADDY_PROXY_IP` | IP fixo do proxy confiável | Produção | Endereço pertencente à sub-rede; mesmo valor encaminhado à configuração da API | NÃO |
 
 ### Bloco `.env` canônico de desenvolvimento
@@ -119,6 +120,7 @@ SEED_ADMIN_EMAIL=admin.prod@example.invalid
 SEED_ADMIN_PASSWORD=SenhaSinteticaAdminProdT005
 ALLOWED_HOSTS=labon.example.invalid
 PUBLIC_NETWORK_SUBNET=172.29.240.0/24
+PUBLIC_NETWORK_DYNAMIC_RANGE=172.29.240.128/25
 CADDY_PROXY_IP=172.29.240.2
 AUTHENTICATION_THROTTLE_KEY_FILE=./secrets/authentication-throttle-key
 RECOVERY_ENCRYPTION_KEYS_FILE=./secrets/recovery-encryption-keys.json
@@ -126,7 +128,9 @@ RECOVERY_ENCRYPTION_KEYS_FILE=./secrets/recovery-encryption-keys.json
 
 `LABON_FRONTEND_IMAGE` e `LABON_BACKEND_IMAGE` são opcionais porque os Compose têm os repositórios oficiais como padrão. A ausência de `LABON_IMAGE_VERSION` é intencionalmente um erro: o Compose deve rejeitar a configuração de produção antes de baixar imagens. `config --quiet` valida somente a interpolação e a estrutura; não comprova política de senha, DNS/TLS, existência da tag, conexão SMTP ou funcionamento do backend.
 
-Os caminhos de chaves são exemplos sem conteúdo de segredo. Antes de executar `up`, provisione os arquivos conforme o runbook: arquivo binário com no mínimo 32 bytes aleatórios para HMAC e mapa JSON com `activeKeyId` e chaves AES de 32 bytes codificadas em Base64. Restrinja as permissões e preserve as chaves necessárias ao estado persistido. A aplicação recusa configuração ausente ou inválida; a validação estrutural do Compose não garante a validade dos arquivos. A sub-rede e o IP ilustrativos também precisam ser ajustados ao host.
+Os caminhos de chaves são exemplos sem conteúdo de segredo. Antes de executar `up`, provisione os arquivos conforme o runbook: arquivo binário com no mínimo 32 bytes aleatórios para HMAC e mapa JSON com `activeKeyId` e chaves AES de 32 bytes codificadas em Base64. Restrinja as permissões e preserve as chaves necessárias ao estado persistido. A aplicação recusa configuração ausente ou inválida; a validação estrutural do Compose não garante a validade dos arquivos. A sub-rede, a faixa dinâmica e o IP ilustrativos também precisam ser ajustados ao host. A faixa dinâmica deve excluir o IP fixo do Caddy para impedir colisão durante a inicialização. Alterar o IPAM de uma rede existente exige recriar os contêineres ligados a ela e a própria rede, preservando os volumes.
+
+Copie também `infra/proxy/security-headers.caddy` para a implantação: o Compose monta esse snippet somente para leitura no caminho importado pelo Caddyfile.
 
 ## Validação estrutural isolada
 
