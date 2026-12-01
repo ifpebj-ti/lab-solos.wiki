@@ -25,13 +25,17 @@ Esta página reúne os documentos de requisitos do produto do LabOn. As seções
 | [Modernização da esteira de contêineres](#prd-modernizacao-esteira-conteineres) | pronto | 2026-08-04 |
 | [Navegação e experiência pós-autenticação](#prd-navegacao-pos-autenticacao) | pronto | 2026-08-04 |
 | [Notificações e auditoria](#prd-notificacoes-e-auditoria) | rascunho | 2026-11-15 |
+| [Observabilidade e teste de carga](#prd-observabilidade-e-carga) | planejado | 2026-11-30 |
 | [Proteção de acesso, autenticação e frontend](#prd-protecao-acesso-autenticacao) | pronto para especificação técnica | 2026-10-13 |
 | [Proteção da API e do proxy](#prd-protecao-de-api-e-proxy) | rascunho | 2026-11-15 |
+| [Cobertura crítica e acessibilidade](#prd-qualidade-critica-e-acessibilidade) | planejado | 2026-11-30 |
 | [Rastreabilidade de releases](#prd-rastreabilidade-de-releases) | — | — |
 | [Reformulação integral do design do LabOn](#prd-reformulacao-design) | pronto para iniciar o plano de descoberta e design; implementação condicionada às aprovações abaixo | 2026-09-22 |
 | [Remediação de vulnerabilidades de dependências](#prd-remediacao-vulnerabilidades-dependencias) | pronto | 2026-08-04 |
+| [Preparação e retomada de releases](#prd-retomada-de-release) | pronto para planejamento | 2026-11-30 |
 | [Segurança de contas e sessões](#prd-seguranca-de-contas-e-sessoes) | rascunho | 2026-11-15 |
 | [Padronizar a seleção de datas civis no site](#prd-selecao-datas-site) | rascunho | 2026-11-25 |
+| [Evidências e operação da Unidade 2](#prd-validacao-unidade-dois) | planejado | 2026-11-30 |
 | [Visibilidade e posicionamento de funcionalidades](#prd-visibilidade-posicionamento-funcionalidades) | pronto | 2026-08-04 |
 
 <!-- Página gerada automaticamente. Edite os PRDs no repositório principal. -->
@@ -3719,6 +3723,96 @@ As escolhas desta etapa constam no [registro local de decisões](../decisoes-de-
 > Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/notificacoes-e-auditoria/prd.md).
 ---
 
+<a id="prd-observabilidade-e-carga"></a>
+
+## PRD: Observabilidade e teste de carga
+
+- Status: planejado
+- Responsável: não definido
+- Atualizado em: 2026-11-30
+- Validação de descoberta: dispensada pelo usuário, que autorizou decisões e pediu que não fossem feitas perguntas.
+- Issues: [#519](https://github.com/ifpebj-ti/lab-solos/issues/519), [#520](https://github.com/ifpebj-ti/lab-solos/issues/520).
+
+**Contexto e problema**
+
+O health check e o identificador de correlação existentes não oferecem ao operador séries de volume, duração e erros, nem uma consulta de traces. Também não há referência medida de carga e saturação. As issues solicitam diagnóstico verificável sem exposição de dados pessoais.
+
+**Objetivo e métricas de sucesso**
+
+O operador consegue consultar métricas e um trace de requisição correlacionado aos logs e repetir cenários de carga controlados. O relatório identifica versão, intervalo, volume, p95, erros e recursos para cada cenário. Não se estabelece SLO de negócio nem se presume a capacidade da VM sem medição.
+
+**Usuários e jornadas**
+
+Operador autorizado consulta sinais de uma requisição sintética e verifica recursos do ambiente; equipe de qualidade executa uma carga limitada e registra evidências e conclusões. Uma pessoa não autorizada não pode consultar os dados operacionais.
+
+**Escopo**
+
+**Incluído**
+
+Métricas de requisições e recursos; trace com etapas e correlação; acesso restrito, retenção e guia operacional; cenários k6 reproduzíveis com dados sintéticos, interrupção, medições e relatório de gargalos.
+
+**Fora de escopo**
+
+Capacidade garantida para produção, testes destrutivos, publicação de dados pessoais, monitoramento de usuários individuais e alterar regras de negócio.
+
+**Requisitos funcionais**
+
+- **RF-001:** consultar volume, latência e erros por intervalo e recursos relevantes de VM e serviços.
+- **RF-002:** consultar trace de requisição sintética com duração e etapas identificáveis, correlacionável com logs disponíveis.
+- **RF-003:** restringir consulta operacional e documentar acesso, retenção, exclusões e diagnóstico.
+- **RF-004:** executar cenários representativos reproduzíveis de carga controlada com dados sintéticos, volume, duração, pré-condições e limites de interrupção registrados.
+- **RF-005:** registrar por cenário volume, p95, erro, recursos, versão e intervalo; identificar gargalos observados ou ausência no perfil testado e fundamentar sugestões.
+
+**Requisitos não funcionais**
+
+- **RNF-001:** a coleta e as evidências excluem segredos, credenciais, corpos de requisição e dados pessoais; consulta exige autenticação e autorização.
+- **RNF-002:** a execução limita carga e é interrompível; indisponibilidade da coleta deve ser explícita, sem alterar o resultado funcional da requisição.
+
+**Critérios de aceitação**
+
+**CA-001 — sinais (RF-001)**
+- Dado cenário controlado, quando o operador compara intervalos antes e durante a carga, então vê volume, latência, erros e recursos com intervalos identificados.
+
+**CA-002 — trace e correlação (RF-002)**
+- Dado uma requisição sintética, quando o operador pesquisa seu identificador, então encontra trace com duração e etapas e a correlação com logs disponíveis.
+
+**CA-003 — acesso e retenção (RF-003, RNF-001)**
+- Dado operador não autorizado, quando tenta consultar os sinais, então o acesso é negado; o guia descreve acesso autorizado, retenção e dados excluídos.
+
+**CA-004 — execução controlada (RF-004, RNF-002)**
+- Dado ambiente identificado e dados sintéticos, quando o operador executa os comandos versionados, então os limites de volume, duração e interrupção são aplicáveis e reproduzíveis.
+
+**CA-005 — análise (RF-005)**
+- Dado uma execução concluída, quando consulta o relatório, então encontra por cenário versão, intervalo, volume, p95, erros, recursos, critérios, evidências e conclusões limitadas ao perfil testado.
+
+**CA-006 — falha e privacidade (RNF-001, RNF-002)**
+- Dado coleta indisponível, quando a aplicação atende uma requisição, então a falha de coleta é observável e não altera o contrato funcional; evidências não contêm credenciais, corpos ou dados pessoais.
+
+**Estratégia de validação**
+
+Testes automatizados cobrem instrumentação, rejeição de acesso, sanitização e limites de cenários. Execução controlada fornece evidências sanitizadas dos sinais, trace, correlação e resumo k6. Não substituir uma observação real por resultado simulado.
+
+**Dependências e riscos**
+
+Acesso operacional à VM e ambiente com dados sintéticos; recursos finitos e impacto sobre usuários reais. Uma implantação ou carga só se realiza após confirmar isolamento, capacidade e interrupção segura. Repositório e release implantada podem divergir; registrar SHA e versão.
+
+**Suposições**
+
+Existe operador com acesso administrativo à VM e é possível criar ambiente controlado. A confirmação ocorrerá antes da execução; caso contrário, registrar bloqueio sem alegar cumprimento.
+
+**Perguntas abertas**
+
+Nenhuma decisão de produto pendente; capacidade, ambiente e sinais existentes devem ser constatados na execução, não presumidos.
+
+**Decisões da validação de descoberta**
+
+| Decisão | Recomendação | Resposta | Impacto |
+|---|---|---|---|
+| Descoberta interativa | Examinar ambiente e limites antes da implantação | Dispensada por solicitação explícita | Hipóteses e evidências reais permanecem obrigatórias. |
+
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/observabilidade-e-carga/prd.md).
+---
+
 <a id="prd-protecao-acesso-autenticacao"></a>
 
 ## PRD: Proteção de acesso, autenticação e frontend
@@ -4345,6 +4439,114 @@ As escolhas desta etapa constam no [registro local de decisões](../decisoes-de-
 | Dispensa do grilling | Consolidar os contratos solicitados pelas issues e as referências existentes | Dispensada pelo usuário | O inventário e os parâmetros ainda dependem de confirmação |
 
 > Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/protecao-de-api-e-proxy/prd.md).
+---
+
+<a id="prd-qualidade-critica-e-acessibilidade"></a>
+
+## PRD: Cobertura crítica e acessibilidade
+
+- Status: planejado
+- Responsável: não definido
+- Atualizado em: 2026-11-30
+- Validação de descoberta: dispensada-pelo-usuário, que aprovou decisões e pediu para não receber perguntas.
+- Fontes: [issue #518](https://github.com/ifpebj-ti/lab-solos/issues/518), [issue #522](https://github.com/ifpebj-ti/lab-solos/issues/522).
+
+**Contexto e problema**
+
+Os percentuais agregados de branches não demonstram o exercício dos fluxos críticos. Achados históricos Axe de contraste e nome acessível também não reprovam a suíte de design atual. Isso prejudica a avaliação de qualidade e a utilização das jornadas por pessoas com deficiência.
+
+**Objetivo e métricas de sucesso**
+
+Documentar e medir os componentes das seis jornadas principais, com pelo menos 90% de branches cobertos no recorte crítico de cada módulo, e demonstrar a situação dos achados históricos de acessibilidade nas jornadas avaliadas. Publicar contagens, origem da execução e resultados por componente; relatar separadamente o gate agregado já existente.
+
+**Usuários e jornadas**
+
+Equipe e avaliadores precisam acompanhar resultados reproduzíveis; pessoas nos perfis Administrador, Mentor e Mentorado utilizam acesso e cadastro, empréstimo e devolução, materiais e estoque, consulta e acompanhamento, equipe e turma, e conta e credenciais.
+
+**Escopo**
+
+**Incluído**
+
+Inventariar arquivos de produção e testes relevantes aos seis fluxos, medir linha de base e resultado final, ampliar testes de comportamento, automatizar a detecção de regressões de contraste e nome acessível e documentar execução assistiva em móvel e desktop.
+
+**Fora de escopo**
+
+Garantir acessibilidade universal ou 90% em todo o repositório; substituir testes assistivos por verificação automatizada; alterar políticas de acesso ou dados de produção.
+
+**Requisitos funcionais**
+
+**RF-001 — Inventário rastreável**
+
+Cada fluxo deve ligar componentes de frontend e backend, arquivos, testes e justificativa de inclusão ao relatório.
+
+**RF-002 — Medição verificável**
+
+Apresentar cobertura de branches e contagens por componente e módulo, com identidade da execução e linha de base, sem misturar o indicador com o gate agregado.
+
+**RF-003 — Tratamento dos achados históricos**
+
+Reproduzir os diagnósticos históricos de contraste e nome, registrar resultados, corrigir os problemas confirmados e detectar regressões automaticamente.
+
+**RF-004 — Navegação assistiva**
+
+Registrar telas, perfis, larguras, ordem de foco, diálogos e navegação por teclado e leitor de tela, distinguindo execução real de lacunas.
+
+**Requisitos não funcionais**
+
+**RNF-001 — Meta e integridade**
+
+O recorte crítico de cada módulo deve alcançar 90% de branches, calculados pelas contagens exatas; medição ausente, vazia ou sem identidade não comprova a meta.
+
+**RNF-002 — Segurança e transparência**
+
+As evidências usam dados sintéticos e registram achados pendentes e sua gravidade, sem afirmar que passaram verificações não executadas.
+
+**Critérios de aceitação**
+
+**CA-001 — Inventário (RF-001)**
+
+- Dado um dos seis fluxos, quando o avaliador consultar o inventário, então encontrará componentes, arquivos, testes e justificativas para ambos os módulos ou uma ausência justificada.
+
+**CA-002 — Relatório (RF-002, RNF-001)**
+
+- Dado um relatório de execução completa identificado por revisão e execução, quando consultar os componentes críticos, então verá branches cobertos e totais, resultado por componente e módulo, linha de base e resultado mínimo de 90% por módulo, além do gate agregado separado.
+
+**CA-003 — Medição incompleta (RF-002, RNF-001)**
+
+- Dado que falta uma medição, contagem válida ou identidade, quando o relatório for avaliado, então a meta não será declarada comprovada.
+
+**CA-004 — Achados (RF-003, RNF-002)**
+
+- Dado cada achado histórico de contraste ou nome, quando a superfície e estado correspondentes forem auditados em móvel e desktop, então haverá resultado reproduzível e correção ou evidência de resolução anterior; a regressão dos casos corrigidos falhará automaticamente.
+
+**CA-005 — Acesso assistivo e limitações (RF-004, RNF-002)**
+
+- Dado o relatório de jornadas, quando examinado, então identificará perfil, tela, tamanho, testes reais de teclado e leitor de tela, resultados e achados com gravidade; qualquer execução ausente aparecerá como pendente, não como aprovada.
+
+**Estratégia de validação**
+
+Testes automatizados de medição cobrem arquivos faltantes, contagens inválidas e resultados abaixo do limite; testes de comportamento cobrem decisões, falhas e permissões. Auditorias Axe e regressões executam nos estados e tamanhos documentados. Leitor de tela e teclado requerem observação real, com evidências sanitizadas.
+
+**Dependências e riscos**
+
+Dependência de navegador, ambiente de testes e leitor de tela funcional. Percentuais isolados não demonstram qualidade dos testes. Uma execução remota de CI e verificação humana não podem ser presumidas.
+
+**Suposições**
+
+Os seis fluxos indicados na issue #521 são referência inicial; o inventário deve justificar arquivos de responsabilidade compartilhada e exclusões. Os 90% aplicam-se separadamente a cada módulo, com contagens agregadas dos arquivos críticos distintos; esta interpretação evita que um módulo compense o outro.
+
+**Perguntas abertas**
+
+Nenhuma decisão de produto bloqueante identificada. A disponibilidade efetiva de leitor de tela e da CI será verificada durante a execução.
+
+**Decisões da validação de descoberta**
+
+| Decisão | Recomendação | Resposta confirmada | Impacto |
+|---|---|---|---|
+| Descoberta interativa | Perguntar antes da especificação | Dispensada pelo pedido explícito de não perguntar; decisões aprovadas | Registrar hipóteses e evidências verificáveis. |
+| Métrica | Branches por módulo, sem compensação | Autonomia delegada | Os totais críticos são reportados separados do gate de 70%. |
+
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/qualidade-critica-e-acessibilidade/prd.md).
 ---
 
 <a id="prd-rastreabilidade-de-releases"></a>
@@ -4986,6 +5188,122 @@ Nenhuma bloqueante.
 > Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/remediacao-vulnerabilidades-dependencias/prd.md).
 ---
 
+<a id="prd-retomada-de-release"></a>
+
+## PRD: Preparação e retomada de releases
+
+- Status: pronto para planejamento
+- Responsável: não definido
+- Atualizado em: 2026-11-30
+- Validação de descoberta: dispensada pelo usuário, que autorizou decisões e pediu que não fossem feitas perguntas.
+- Origem: [issue #523](https://github.com/ifpebj-ti/lab-solos/issues/523)
+
+**Contexto e problema**
+
+A release 2.8.1 e sua tag estão publicadas, mas a execução [46497768142](https://github.com/ifpebj-ti/lab-solos/actions/runs/46497768142) falhou na finalização e sua retomada não encontrou a intenção esperada. Preparar manualmente a seção versionada pode provocar divergências e deixa a recuperação sem comprovação.
+
+**Objetivo e métricas de sucesso**
+
+Comprovar uma publicação completa em que changelog, tag, release e imagens pertençam à mesma revisão e demonstrar uma retomada após falha sem duplicação ou regravação de tags. Sucesso exige evidência de uma execução de publicação e de uma retomada controlada, além dos testes de contrato verdes. Não se presume uma execução bem-sucedida antes de observá-la.
+
+**Usuários e jornadas**
+
+A pessoa responsável pela release prepara conteúdo revisável, executa a publicação e consulta seu resultado; em falha, consulta a causa e retoma somente com identidade e evidências consistentes.
+
+**Escopo**
+
+**Incluído**
+
+Diagnóstico das duas tentativas, preparação automatizada e revisável da seção de changelog, retomada segura, testes e instruções operacionais. Comprovação de identidade entre os canais e registro das evidências.
+
+**Fora de escopo**
+
+Reescrever histórico, movimentar tags existentes, reconstruir releases históricas ou mudar as regras de versionamento. Criar conteúdo de negócio ou declarar revisão humana sem que tenha ocorrido.
+
+**Requisitos funcionais**
+
+**RF-001 — Preparar conteúdo**
+
+Preparar a seção da versão a partir do conteúdo não publicado, preservando texto e ligações para issues e PRs e permitindo revisão humana antes de integrar a revisão destinada à publicação.
+
+**RF-002 — Publicar coerentemente**
+
+A publicação só pode concluir quando versão e revisão do changelog, tag, release e imagens forem verificáveis e coerentes.
+
+**RF-003 — Retomar com segurança**
+
+Após interrupção, recuperar a intenção e provas correspondentes; reutilizar o que já estiver consistente e interromper diante de ausência, conflito ou identidade não verificável, sem regravar tags.
+
+**RF-004 — Diagnóstico e operação**
+
+Registrar causas observáveis, passos de primeira execução e retomada, e evidências sanitizadas para que a pessoa operadora possa identificar e resolver falhas.
+
+**Requisitos não funcionais**
+
+**RNF-001 — Integridade e autorização**
+
+Não publicar quando identidade, prova ou autorização necessárias não forem verificáveis; não divulgar segredos nos registros.
+
+**RNF-002 — Reprodutibilidade**
+
+Os contratos relevantes devem ter testes automatizados executáveis antes do merge e documentação dos comandos e cenários.
+
+**Critérios de aceitação**
+
+**CA-001 — Preparação revisável (RF-001)**
+
+- Dado conteúdo não publicado com referências a issues e PRs, quando a seção de uma versão válida é preparada, então o conteúdo e suas referências são preservados, a versão e data ficam identificadas e o resultado pode ser revisado antes da integração.
+
+**CA-002 — Entrada inválida (RF-001, RNF-001)**
+
+- Dado conteúdo ausente, versão inválida ou seção conflitante, quando a preparação é solicitada, então ela falha com diagnóstico e sem sobrescrever conteúdo.
+
+**CA-003 — Publicação rastreável (RF-002, RNF-001)**
+
+- Dada uma revisão aprovada e autorização válida, quando a publicação termina, então a evidência identifica versão, revisão, changelog, tag, release e imagens coerentes.
+
+**CA-004 — Retomada idempotente (RF-003, RNF-001)**
+
+- Dada falha após publicação parcial, quando a execução é retomada com prova correspondente, então apenas operações faltantes e seguras são realizadas e nenhuma tag existente é regravada.
+
+**CA-005 — Retomada insegura (RF-003, RNF-001)**
+
+- Dada prova ausente, conflitante, expirada ou autorização insuficiente, quando há tentativa de retomada, então ela termina com diagnóstico, sem publicação não verificável.
+
+**CA-006 — Diagnóstico reproduzível (RF-004, RNF-002)**
+
+- Dadas as tentativas de 2.8.1 e os cenários controlados, quando a pessoa operadora consulta o registro, então encontra os resultados observados, suas limitações e instruções testáveis para primeira execução e retomada sem segredos.
+
+**CA-007 — Proteção pré-merge (RNF-002)**
+
+- Dada uma alteração nos contratos de release, quando a CI de PR executa, então os testes de preparação e recuperação são executados e reportados.
+
+**Estratégia de validação**
+
+Testes automatizados verificam entradas inválidas, preservação, conflitos, retomada parcial e repetida. Uma execução controlada em ambiente autorizado fornece identificadores, versão, SHA, digests e resultado de retomada. Evidência simulada é identificada como tal e não substitui a execução real.
+
+**Dependências e riscos**
+
+GitHub Actions, permissões de publicação, GHCR e conteúdo revisado são necessários. Estados externos podem mudar entre observação e escrita; provas e verificações devem ser mantidas até o encerramento. Dados de produção não são necessários.
+
+**Suposições**
+
+A seção “Não publicado” contém entradas preparadas por contribuidores e sua revisão ocorre no PR de preparação; a seção de versão deve fazer parte do commit efetivamente publicado. A release real de validação depende de uma versão apropriada e do fluxo de integração para main.
+
+**Perguntas abertas**
+
+Nenhuma decisão de produto bloqueante. Disponibilidade de ambiente isolado e execução real devem ser verificadas; sua ausência bloqueia somente o aceite que exige evidência real.
+
+**Decisões da validação de descoberta**
+
+| Decisão | Recomendação | Resposta confirmada | Impacto |
+|---|---|---|---|
+| Consulta interativa | Registrar alternativas e hipóteses | Dispensada pelo usuário | Decisões práticas tomadas autonomamente, sem atribuir validação humana inexistente. |
+| Conteúdo | Preparar em PR revisável antes do commit publicado | Autorização geral do usuário | Sem alterar o SHA após publicação ou simular revisão. |
+
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/retomada-de-release/prd.md).
+---
+
 <a id="prd-seguranca-de-contas-e-sessoes"></a>
 
 ## PRD: Segurança de contas e sessões
@@ -5376,6 +5694,92 @@ Nenhuma decisão de produto bloqueante identificada. Contratos de validação, c
 | Regras de negócio de datas | Reavaliar permissões de datas passadas e futuras em cada fluxo | Preservar as regras atuais dos campos | A entrega padroniza interação e formato sem alterar regras de validade ou filtros |
 
 > Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/selecao-datas-site/prd.md).
+---
+
+<a id="prd-validacao-unidade-dois"></a>
+
+## PRD: Evidências e operação da Unidade 2
+
+- Status: planejado
+- Responsável: não definido
+- Atualizado em: 2026-11-30
+- Validação de descoberta: dispensada-pelo-usuário (instrução expressa de decidir sem perguntas)
+- Issues: #521, #524, #525, #526, #527
+
+**Contexto e problema**
+As evidências estão dispersas; a versão do manual e a operação precisam de conferência. O cadastro menciona política de privacidade sem acesso identificado. A avaliação precisa navegar de critérios a resultados verificáveis.
+
+**Objetivo e métricas de sucesso**
+Rastrear seis fluxos, onze jornadas e itens da checklist, com versão e resultados explícitos; comprovar operação e publicar aviso institucional aprovado. Contar resultados e pendências, sem declarar sucesso por ausência de evidência.
+
+**Usuários e jornadas**
+Avaliador percorre índice e demos; operador ensaia procedimentos; usuários consultam manual e aviso; responsável institucional aprova informações de tratamento.
+
+**Escopo**
+Inclui issues enumeradas e validações sanitizadas. Exclui inventar aprovação institucional, realização de sessões humanas ou promover alterações de produção sem ensaio adequado.
+
+**Requisitos funcionais**
+- RF-001 (#521): rastrear seis fluxos de seus requisitos a testes, pipeline e demos integradas, e registrar review da semana de 25/11 ou lacuna e recuperação.
+- RF-002 (#524): apresentar aviso público aprovado sobre tratamento, retenção, responsáveis e canal; descrever atendimento protegido.
+- RF-003 (#525): revisar onze jornadas e três perfis contra versão identificada, sincronizar Wiki e registrar sessões humanas ou dispensa aplicável.
+- RF-004 (#526): oferecer roteiro reproduzível e evidenciar ensaio, versão, serviços, health, logs e ferramenta de gerenciamento.
+- RF-005 (#527): fornecer índice datado da checklist, acesso do avaliador e estado de bugs e vulnerabilidades críticas com CI da versão.
+
+**Requisitos não funcionais**
+- RNF-001: evidências e exemplos devem usar dados sintéticos e omitir segredos e dados pessoais.
+- RNF-002: aviso deve ser público, acessível por teclado e independente de autenticação.
+- RNF-003: registrar versão, data, fonte e limitações; não transformar pendência em aceite.
+
+**Critérios de aceitação**
+
+**CA-001 — Rastreabilidade dos fluxos (RF-001, RNF-003)**
+
+- Dado cada fluxo principal
+- Quando o avaliador percorrer a matriz
+- Então encontra requisito, resultado, issue, PR, teste, pipeline e demo integrada identificada; review ausente é sinalizada com recuperação datada.
+
+**CA-002 — Aviso acessível (RF-002, RNF-001, RNF-002)**
+
+- Dado acesso anônimo ao cadastro
+- Quando navegar por teclado ao aviso aprovado
+- Então abre conteúdo com categorias, finalidades, retenção, responsável e canal; o procedimento protege solicitações.
+
+**CA-003 — Revisão do manual (RF-003, RNF-001, RNF-003)**
+
+- Dado o produto versionado
+- Quando as onze jornadas forem revisadas
+- Então o resultado por jornada, a sincronização da Wiki e as sessões ou dispensa aplicável são registrados com dados sintéticos.
+
+**CA-004 — Ensaio de operação (RF-004, RNF-001, RNF-003)**
+
+- Dado um ambiente preparado
+- Quando o operador executar o roteiro
+- Então registra versão, serviços, health, demo e acesso sanitizado aos logs e gerenciamento.
+
+**CA-005 — Checklist avaliável (RF-005, RNF-003)**
+
+- Dado o perfil de avaliação
+- Quando percorrer o índice
+- Então encontra cada critério, evidência ou pendência, resultado de acesso e estado datado de problemas críticos e CI.
+
+**Estratégia de validação**
+Validadores documentais e checagens de links; testes de comportamento do link público por teclado; ensaios integrados com dados sintéticos e comprovação humana quando exigida.
+
+**Dependências e riscos**
+Revisão institucional de privacidade e canal oficial não podem ser inferidos. Acesso de avaliador, demonstração integrada e sessões humanas dependem de ambiente e perfis reais. A aplicação da dispensa anterior à Unidade 2 não está comprovada.
+
+**Suposições**
+A autorização ampla do usuário cobre decisões técnicas e dispensa descoberta interativa, mas não substitui confirmação factual de terceiro nem evidências de execução.
+
+**Perguntas abertas**
+Qual canal e responsável institucional estão aprovados? Qual critério de painel e dispensa de autonomia se aplica? Até encontrar fonte autoritativa, registrar bloqueio e não afirmar aprovação.
+
+**Decisões da validação de descoberta**
+| Decisão | Recomendação | Resposta confirmada | Impacto |
+|---|---|---|---|
+| Descoberta interativa | Perguntar decisões | Dispensada pelo usuário | Registrar hipóteses e lacunas verificáveis |
+
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/validacao-unidade-dois/prd.md).
 ---
 
 <a id="prd-visibilidade-posicionamento-funcionalidades"></a>
