@@ -1,10 +1,10 @@
 # Solução de problemas
 
-Versão do manual: `2026-09-14.2`
+Versão do manual: `2026-11-30.1`
 
-Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
+Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
 
-Atualizado em: `2026-09-14`
+Atualizado em: `2026-11-30`
 
 Responsável pela revisão: `nathannmvr`
 
@@ -26,7 +26,7 @@ Responsável pela revisão: `nathannmvr`
 
 **Saída segura:** use `Voltar`, `Tentar novamente`, `Conta > Sair` ou o canal de suporte, conforme o contexto.
 
-![Tela de acesso negado para uma sessão de Mentor tentando abrir uma área administrativa](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j11-mentor-acesso-negado.png)
+![Tela de acesso negado para uma sessão de Mentor tentando abrir uma área administrativa](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j11-mentor-acesso-negado.png)
 
 Esta jornada vale para **Administrador**, **Mentor** e **Mentorado**. A mensagem e os controles que aparecem na tela orientam o próximo passo; não use uma ausência de registros, uma tela vazia ou uma rota conhecida como prova de que a operação foi concluída.
 
@@ -97,6 +97,21 @@ Use **Tentar novamente** quando esse controle aparecer para uma falha de rede, d
 
 Se não houver o botão **Tentar novamente**, use **Voltar** para retornar ao contexto anterior. A ausência do botão não autoriza repetir a ação por outro endereço.
 
+<a id="limitacao-temporaria"></a>
+
+## Limitação temporária de tentativas
+
+Uma mensagem para aguardar antes de tentar novamente indica que uma cota de segurança foi atingida. Para login, o padrão é 5 falhas por identificador ou 30 por IP em 15 minutos; para validar código de recuperação, os limites são os mesmos. As cotas de recuperação são separadas das cotas de login. Os valores podem ser ajustados pelo operador e um IP compartilhado por NAT pode incluir tentativas de outras pessoas da mesma rede.
+
+1. Leia o tempo apresentado pela tela ou o cabeçalho `Retry-After`, quando estiver visível ao suporte.
+2. Aguarde o prazo integral. A interface não repete login automaticamente e a janela não é renovada por tentativas recusadas.
+3. Tente novamente uma vez após a espera, usando o email cadastrado e a senha ou o código atual.
+4. Se a espera continuar ou várias pessoas forem afetadas pela mesma rede, preserve a mensagem sem dados pessoais e contate o suporte da instituição.
+
+Uma solicitação de recuperação de senha continua usando resposta neutra, mesmo quando não há conta elegível, o pedido é repetido ou a fila não consegue admiti-lo. A resposta não confirma que o email existe ou que a mensagem foi entregue. Aguarde o email e não tente contornar a espera alternando endereços equivalentes.
+
+Se a tela informar indisponibilidade temporária do serviço (503) em login, redefinição ou troca de email, pare de repetir a operação e contate o suporte. Essa resposta pode indicar que a proteção ou uma dependência não está disponível; não é uma autorização para tentar uma rota alternativa.
+
 <a id="acesso-negado"></a>
 
 ## Acesso negado ou acesso indisponível
@@ -149,11 +164,11 @@ Se uma inconsistência da interface impedir a jornada — por exemplo, uma lista
 
 ## Metadados da publicação
 
-- Versão do manual: `2026-09-14.2`
-- Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
-- Atualizado em: `2026-09-14`
+- Versão do manual: `2026-11-30.1`
+- Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
+- Atualizado em: `2026-11-30`
 - Responsável pela revisão: `nathannmvr`
-- Commit da fonte: `f615dff5af6e5a9cc931f976b2c263e7034c7d0e`
-- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/solucao-de-problemas.md)
+- Commit da fonte: `af48cea07677a459d776f3355f17864fde359cbe`
+- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/solucao-de-problemas.md)
 
 Correções devem ser feitas no repositório principal, na fonte versionada do manual.

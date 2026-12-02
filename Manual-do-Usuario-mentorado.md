@@ -5,11 +5,11 @@ Este guia descreve as ações disponíveis ao perfil `Mentorado`: consultar mate
 Para entrar ou resolver problemas de credencial, consulte [Acesso e conta](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j04-primeiro-acesso). Para encerrar a sessão, use [senha e saída](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j05-senha-saida).
 Volte ao [índice do manual](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario#visao-geral) para escolher outra jornada ou perfil.
 
-Versão do manual: `2026-09-14.2`
+Versão do manual: `2026-11-30.1`
 
-Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
+Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
 
-Atualizado em: `2026-09-14`
+Atualizado em: `2026-11-30`
 
 Responsável pela revisão: `nathannmvr`
 
@@ -54,7 +54,7 @@ No detalhe, use **Voltar** para retornar a **Pesquisar Material**. Use **Conta >
 <a id="j08-acompanhamento-mentorado"></a>
 ## J08 — Acompanhar empréstimos pessoais
 
-![Histórico pessoal do Mentorado sem empréstimos registrados](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j08-mentorado-historico.png)
+![Histórico pessoal do Mentorado sem empréstimos registrados](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j08-mentorado-historico.png)
 
 ### Quem pode executar
 
@@ -97,7 +97,7 @@ Use **Voltar** para o **Histórico Pessoal** ou para a área do Mentorado. Se a 
 <a id="j10-perfil-mentorado"></a>
 ## J10 — Consultar o próprio perfil e vínculo
 
-![Perfil do Mentorado com dados sintéticos e vínculo habilitado](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j10-mentorado-perfil.png)
+![Perfil do Mentorado com dados sintéticos e vínculo habilitado](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j10-mentorado-perfil.png)
 
 ### Quem pode executar
 
@@ -139,11 +139,11 @@ Use **Conta > Sair** para encerrar a sessão. Para voltar ao acompanhamento, abr
 
 ## Metadados da publicação
 
-- Versão do manual: `2026-09-14.2`
-- Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
-- Atualizado em: `2026-09-14`
+- Versão do manual: `2026-11-30.1`
+- Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
+- Atualizado em: `2026-11-30`
 - Responsável pela revisão: `nathannmvr`
-- Commit da fonte: `f615dff5af6e5a9cc931f976b2c263e7034c7d0e`
-- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/mentorado.md)
+- Commit da fonte: `af48cea07677a459d776f3355f17864fde359cbe`
+- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/mentorado.md)
 
 Correções devem ser feitas no repositório principal, na fonte versionada do manual.

@@ -4,11 +4,11 @@ Esta página cobre as variantes administrativas das jornadas J03, J06, J07, J09 
 
 Para entrar no sistema e cumprir a troca obrigatória de senha, consulte [Acesso e conta](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j04-primeiro-acesso). Para situações de sessão expirada, acesso negado, erro de serviço ou registro ausente, consulte [Solução de problemas](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-solucao-de-problemas#j11-falhas). O [índice do manual](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario#j01-acesso) reúne o percurso dos três perfis.
 
-Versão do manual: `2026-09-14.2`
+Versão do manual: `2026-11-30.1`
 
-Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
+Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
 
-Atualizado em: `2026-09-14`
+Atualizado em: `2026-11-30`
 
 Responsável pela revisão: `nathannmvr`
 
@@ -16,7 +16,7 @@ Responsável pela revisão: `nathannmvr`
 
 As instruções desta página são para o perfil **Administrador**. A aplicação e o servidor restringem ao Administrador as listas administrativas, a alteração de status de usuários, o cadastro e a edição de materiais, a consulta global de empréstimos e as decisões de aprovação ou reprovação.
 
-O menu administrativo apresenta **Início**, **Produtos** (com **Meus Produtos**, **Adicionar** e **Alertas**), **Usuários** (com **Ver todos** e **Aprovar/Reprovar**) e **Empréstimos** (com **Solicitações** e **Histórico**). Use esses nomes para começar; não digite endereços internos como forma de contornar uma permissão.
+O menu administrativo apresenta **Início**, **Produtos** (com **Meus Produtos**, **Adicionar** e **Alertas**), **Usuários** (com **Ver todos** e **Solicitações de cadastro**) e **Empréstimos** (com **Pedidos de empréstimo** e **Histórico**). Use esses nomes para começar; não digite endereços internos como forma de contornar uma permissão.
 
 Preparação e configuração operacional nesta página significam conferir o ambiente e organizar registros pela interface. Não incluem instalação, configuração técnica do servidor, variáveis de ambiente, banco de dados ou qualquer procedimento de implantação.
 
@@ -38,9 +38,9 @@ Preparação e configuração operacional nesta página significam conferir o am
 
 **Saída segura:** pare sem repetir credenciais, use `Conta > Sair` ou o retorno visível e procure a instituição.
 
-![Área inicial do Administrador com atalhos de usuários, produtos e empréstimos](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j06-administrador-home.png)
+![Área inicial do Administrador com atalhos de usuários, produtos e empréstimos](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j06-administrador-home.png)
 
-![Formulário de Adicionar Bens do Administrador com campos vazios](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j06-administrador-adicionar-bens.png)
+![Formulário de Adicionar Bens do Administrador com campos vazios](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j06-administrador-adicionar-bens.png)
 
 ### Ação: confirmar o ambiente disponibilizado
 
@@ -103,7 +103,7 @@ Comece em **Início** e use os atalhos do menu **Usuários** e **Produtos**.
 2. Pesquise alguns nomes conhecidos e confira, para cada registro necessário, o tipo de usuário e o status visível.
 3. Abra **Produtos > Meus Produtos** e confirme se o catálogo inicial aparece.
 4. Confira os tipos exibidos no filtro: **Todos**, **Vidrarias**, **Químicos** e **Outros**.
-5. Separe os cadastros que ainda dependem de decisão em **Usuários > Aprovar/Reprovar** e os empréstimos pendentes em **Empréstimos > Solicitações**.
+5. Separe os cadastros que ainda dependem de decisão em **Usuários > Solicitações de cadastro** e os empréstimos pendentes em **Empréstimos > Pedidos de empréstimo**.
 6. Se houver material necessário que não exista, cadastre-o pela ação **Adicionar**, descrita em [cadastrar material](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-administrador#j07-materiais-admin).
 
 **Resultado esperado**
@@ -124,7 +124,7 @@ Não altere status, cadastre material ou decida uma solicitação para “testar
 
 ## J03 — Avaliar solicitações de cadastro
 
-![Tela administrativa de solicitações de cadastro com colunas de data, nome, email e instituição](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j03-administrador-solicitacoes.png)
+![Tela administrativa de solicitações de cadastro com colunas de data, nome, email e instituição](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j03-administrador-solicitacoes.png)
 
 ### Ação: aprovar ou reprovar uma solicitação
 
@@ -140,7 +140,7 @@ Administrador. O servidor exige essa permissão para aprovar ou reprovar o cadas
 
 **Onde começar**
 
-Abra **Usuários > Aprovar/Reprovar**. A página se chama **Solicitações de Cadastro**.
+Abra **Usuários > Solicitações de cadastro**. A página se chama **Solicitações de Cadastro**.
 
 **Passos**
 
@@ -335,17 +335,19 @@ Abra **Produtos > Meus Produtos**, na página de pesquisa do Administrador.
 **Passos**
 
 1. Use a busca pelo nome e o seletor **Todos**, **Vidrarias**, **Químicos** ou **Outros**.
-2. Se necessário, alterne a ordenação e localize a linha do material.
-3. Abra a linha para consultar **Verificação - Administrador**.
-4. Leia as informações exibidas antes de editar, incluindo item, fornecedor, grupo e situação.
-5. Acione **Editar Produto**.
-6. Altere somente os campos necessários: **CATMAT**, **Nome do Produto**, **Quantidade**, **Quantidade Mínima**, **Fornecedor**, **Localização**, datas ou **Status**.
-7. Selecione o status exibido pela tela, como **Disponível**, **Em Uso**, **Danificado**, **Emprestado**, **Esgotado**, **Vencido** ou **Perdido**.
-8. Revise a alteração e acione **Salvar Alterações**.
+2. Consulte a coluna **Alertas**. A indicação visual é permanente: o triângulo com exclamação e o rótulo **Alertas de produtos** ficam visíveis mesmo quando não há produtos com alerta. Em cada linha, leia **Sem alerta**, **Estoque abaixo do mínimo**, **Validade** ou os dois motivos quando ambos se aplicarem.
+3. Para vidrarias, confira a quantidade em **unidade**/**unidades** (por exemplo, `1 unidade` ou `4 unidades`) e a capacidade junto ao nome em ml, quando cadastrada (por exemplo, `Béquer 250 ml`). Sem capacidade cadastrada, o nome aparece sem esse sufixo. Os demais tipos conservam suas unidades.
+4. Se necessário, alterne a ordenação e localize a linha do material.
+5. Abra a linha para consultar **Verificação - Administrador**.
+6. Leia as informações exibidas antes de editar, incluindo item, fornecedor, grupo e situação.
+7. Acione **Editar Produto**.
+8. Altere somente os campos necessários: **CATMAT**, **Nome do Produto**, **Quantidade**, **Quantidade Mínima**, **Fornecedor**, **Localização**, datas ou **Status**.
+9. Selecione o status exibido pela tela, como **Disponível**, **Em Uso**, **Danificado**, **Emprestado**, **Esgotado**, **Vencido** ou **Perdido**.
+10. Revise a alteração e acione **Salvar Alterações**.
 
 **Resultado esperado**
 
-O sistema informa **Produto atualizado**, fecha a edição e recarrega os dados do material. Se nenhum campo mudou, informa **Nenhuma alteração detectada** e não envia uma atualização.
+A lista permite identificar os motivos de cada produto sem depender de haver algum alerta. Vidrarias são distinguidas pela capacidade em ml e exibem a quantidade em unidades. Ao salvar, o sistema informa **Produto atualizado**, fecha a edição e recarrega os dados do material. Se nenhum campo mudou, informa **Nenhuma alteração detectada** e não envia uma atualização.
 
 **Erros comuns**
 
@@ -375,16 +377,16 @@ Abra **Produtos > Alertas**. A página se chama **Acompanhamento**.
 
 **Passos**
 
-1. Leia os cartões **Produtos com Alertas**, **Produtos com Alerta de Validade** e **Produtos com Alerta de Estoque**.
+1. Leia os cartões **Produtos com Alertas**, **Produtos com Alerta de Validade** e **Produtos com Alerta de Estoque**. Cada cartão conta produtos distintos: no total geral, cada produto aparece uma vez; nos cartões por motivo, um produto com os dois motivos contribui uma vez para cada cartão correspondente.
 2. Confira, na tabela, **Nome**, **Quantidade Atual**, **Quantidade Mínima**, **Data de Validade** e **Status**.
 3. Use o campo de busca para localizar um material pelo nome.
-4. Use o filtro **Todos**, **Validade** ou **Estoque** para restringir a lista.
+4. Use o filtro **Todos**, **Validade** ou **Estoque** para restringir a lista. **Todos** reúne cada produto elegível uma única vez; os filtros específicos incluem somente produtos que tenham o motivo indicado. Um produto com os dois motivos aparece em cada filtro específico.
 5. Se necessário, alterne a ordenação.
 6. Abra a linha do material para conferir seus dados antes de decidir uma reposição ou outra providência operacional.
 
 **Resultado esperado**
 
-São exibidos materiais retornados como alerta por quantidade igual ou inferior ao mínimo ou por proximidade do vencimento. A tela mostra os valores que justificam a conferência; ela não executa reposição automaticamente.
+São exibidos somente produtos com pelo menos um motivo de alerta. **Estoque** aplica-se quando a quantidade atual é estritamente menor que a quantidade mínima; quantidade igual ao mínimo não gera esse motivo. **Validade** aplica-se a produtos vencidos, com vencimento hoje ou nos próximos 10 dias, incluindo o décimo dia. Produto sem data de validade não recebe motivo de validade. Os motivos são avaliados independentemente, então o mesmo produto pode ter ambos. A tela mostra os valores que justificam a conferência; ela não executa reposição automaticamente.
 
 **Erros comuns**
 
@@ -446,7 +448,7 @@ Use **Voltar** para a pesquisa. Não altere um produto para corrigir uma data ex
 
 **Pré-requisitos:** solicitação ou empréstimo retornado pela lista, status conferido e itens do registro disponíveis para consulta.
 
-**Onde começar:** **Empréstimos > Solicitações** para decidir ou **Empréstimos > Histórico** para acompanhar e registrar uma devolução.
+**Onde começar:** **Empréstimos > Pedidos de empréstimo** para decidir ou **Empréstimos > Histórico** para acompanhar e registrar uma devolução.
 
 **Passos:**
 
@@ -474,7 +476,7 @@ Administrador. O servidor restringe as decisões de empréstimo a esse perfil.
 
 **Onde começar**
 
-Abra **Empréstimos > Solicitações**. A página se chama **Solicitações de Empréstimos**.
+Abra **Empréstimos > Pedidos de empréstimo**. A página se chama **Solicitações de Empréstimos**.
 
 **Passos**
 
@@ -521,12 +523,15 @@ Abra **Empréstimos > Histórico**. A página se chama **Histórico de Emprésti
 2. Use o filtro **Todos**, **Aprovado**, **Pendente** ou **Rejeitado**.
 3. Use o campo de busca e a ordenação disponíveis na tela para localizar ou organizar os registros.
 4. Abra uma linha para consultar o solicitante, o responsável, os itens e o status do empréstimo.
-5. Se a linha estiver pendente e precisar de decisão, retorne a **Empréstimos > Solicitações** para aprovar ou reprovar.
+5. Se a linha estiver pendente e precisar de decisão, retorne a **Empréstimos > Pedidos de empréstimo** para aprovar ou reprovar.
 6. Se o empréstimo aprovado ainda não tiver devolução, siga [registrar devolução](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-administrador#j09-registrar-devolucao).
+7. Quando o controle estiver disponível, use **Exportar PDF** ou **Exportar Excel** para gerar uma cópia dos registros exibidos; aguarde o download terminar antes de sair da tela.
 
 **Resultado esperado**
 
 O histórico apresenta os empréstimos do escopo administrativo e permite consultar seus status e detalhes. Uma lista vazia é um resultado de consulta somente quando a resposta do serviço foi carregada com sucesso.
+
+O PDF é a saída documental equivalente de impressão validada para esta versão. A planilha mantém as colunas e os tipos dos dados apresentados; não há uma ação separada de impressão no runtime atual.
 
 **Erros comuns**
 
@@ -593,11 +598,11 @@ As instruções acima descrevem somente ações visíveis nas telas administrati
 
 ## Metadados da publicação
 
-- Versão do manual: `2026-09-14.2`
-- Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
-- Atualizado em: `2026-09-14`
+- Versão do manual: `2026-11-30.1`
+- Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
+- Atualizado em: `2026-11-30`
 - Responsável pela revisão: `nathannmvr`
-- Commit da fonte: `f615dff5af6e5a9cc931f976b2c263e7034c7d0e`
-- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/administrador.md)
+- Commit da fonte: `af48cea07677a459d776f3355f17864fde359cbe`
+- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/administrador.md)
 
 Correções devem ser feitas no repositório principal, na fonte versionada do manual.

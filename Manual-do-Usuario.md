@@ -8,13 +8,15 @@ Este manual explica como usar o LabOn nas áreas de **Administrador**, **Mentor*
 
 O endereço da aplicação é fornecido pela instituição. Para entrar, use uma conta habilitada e uma credencial recebida por canal autorizado. Uma solicitação de cadastro ainda pendente não libera o acesso imediatamente.
 
+As telas podem pedir espera quando há tentativas demais de login ou de validação de código. Aguarde o tempo indicado e confira as orientações de [Acesso e conta](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j04-primeiro-acesso) e [Solução de problemas](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-solucao-de-problemas#limitacao-temporaria); não repita a submissão por atualização automática.
+
 ### Metadados deste manual
 
-Versão do manual: `2026-09-14.2`
+Versão do manual: `2026-11-30.1`
 
-Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
+Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
 
-Atualizado em: `2026-09-14`
+Atualizado em: `2026-11-30`
 
 Responsável pela revisão: `nathannmvr`
 
@@ -130,6 +132,10 @@ As seções abaixo são pontos de partida. As opções podem depender do estado 
 
 O Mentorado consulta e acompanha seus registros. Este manual não apresenta uma ação de criação, aprovação, recusa ou devolução de empréstimo para esse perfil.
 
+As consultas protegidas seguem o perfil e os vínculos registrados no sistema. O identificador de uma pessoa, sozinho, não autoriza a consulta; veja a [matriz de perfis e permissões](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-perfis-e-permissoes#matriz-de-acesso-aos-dados).
+
+As exportações documentais de usuários e empréstimos ficam disponíveis nos controles **Exportar Excel** e **Exportar PDF** das telas que os exibem. O PDF é a saída equivalente de impressão validada para o produto; não existe uma ação separada de impressão no runtime atual.
+
 ## Jornadas comuns
 
 - [Acesso, cadastro, primeiro acesso, senha e saída](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j02-cadastro).
@@ -147,17 +153,17 @@ Use os links abaixo para retornar ao índice ou trocar de contexto:
 - [Perfis e permissões](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-perfis-e-permissoes#perfis)
 - [Solução de problemas](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-solucao-de-problemas#j11-falhas)
 
-![Tela inicial de login do LabOn com os campos de email e senha vazios](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j01-acesso-login.png)
+![Tela inicial de login do LabOn com os campos de email e senha vazios](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j01-acesso-login.png)
 
 ---
 
 ## Metadados da publicação
 
-- Versão do manual: `2026-09-14.2`
-- Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
-- Atualizado em: `2026-09-14`
+- Versão do manual: `2026-11-30.1`
+- Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
+- Atualizado em: `2026-11-30`
 - Responsável pela revisão: `nathannmvr`
-- Commit da fonte: `f615dff5af6e5a9cc931f976b2c263e7034c7d0e`
-- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/README.md)
+- Commit da fonte: `af48cea07677a459d776f3355f17864fde359cbe`
+- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/README.md)
 
 Correções devem ser feitas no repositório principal, na fonte versionada do manual.

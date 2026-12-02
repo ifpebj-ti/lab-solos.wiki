@@ -4,11 +4,11 @@ Esta página resume as áreas e opções que aparecem para cada perfil. O menu �
 
 Volte ao [índice do manual](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario#visao-geral), consulte [Acesso e conta](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j04-primeiro-acesso) ou abra [Solução de problemas](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-solucao-de-problemas#j11-falhas) quando uma opção não puder ser usada.
 
-Versão do manual: `2026-09-14.2`
+Versão do manual: `2026-11-30.1`
 
-Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
+Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
 
-Atualizado em: `2026-09-14`
+Atualizado em: `2026-11-30`
 
 Responsável pela revisão: `nathannmvr`
 
@@ -31,8 +31,8 @@ As linhas abaixo consolidam o que cada perfil pode encontrar no menu e nas telas
 | Perfil | Entrada visível | Opções ou ações que podem aparecer | Limite para o leitor |
 | --- | --- | --- | --- |
 | Administrador | **Produtos** | **Meus Produtos**, **Adicionar**, **Alertas**; consultar material, adicionar e editar quando o controle estiver disponível | O histórico do material pode ser consultado, mas este manual não promete gráficos ou filtros que ainda não foram confirmados. Veja [gerenciar materiais](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-administrador#j07-materiais-admin). |
-| Administrador | **Usuários** | **Ver todos**, **Aprovar/Reprovar**; pesquisar, ordenar, filtrar e usar **Habilitar** ou **Desabilitar** para outro usuário quando a tela oferecer o controle | O alcance exato das solicitações retornadas pela tela de aprovação ainda depende de exercício. Não trate essa tela como garantia de que todos os cadastros pendentes aparecerão. Veja [aprovar cadastros](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-administrador#j03-aprovacao-admin). |
-| Administrador | **Empréstimos** | **Solicitações**, **Histórico**; **Aprovar**, **Recusar** e **Registrar Devolução** quando a situação do registro permitir | A decisão e a devolução são ações administrativas. Confira o status antes de confirmar e veja [decidir empréstimos](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-administrador#j09-emprestimos-admin). |
+| Administrador | **Usuários** | **Ver todos**, **Solicitações de cadastro**; pesquisar, ordenar, filtrar e usar **Habilitar** ou **Desabilitar** para outro usuário quando a tela oferecer o controle | O alcance exato das solicitações retornadas pela tela de aprovação ainda depende de exercício. Não trate essa tela como garantia de que todos os cadastros pendentes aparecerão. Veja [aprovar cadastros](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-administrador#j03-aprovacao-admin). |
+| Administrador | **Empréstimos** | **Pedidos de empréstimo**, **Histórico**; **Aprovar**, **Recusar** e **Registrar Devolução** quando a situação do registro permitir | A decisão e a devolução são ações administrativas. Confira o status antes de confirmar e veja [decidir empréstimos](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-administrador#j09-emprestimos-admin). |
 | Administrador | **Auditoria** | A opção pode aparecer no menu | O escopo desta opção não está definido para as jornadas J01–J11. Ela fica registrada como pendência e não recebe instrução operacional neste manual. |
 | Administrador | **Conta** | Consultar a conta e selecionar **Sair** | **Sair** encerra a sessão; para primeiro acesso e credenciais, veja [Acesso e conta](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j04-primeiro-acesso). |
 | Mentor | **Minha turma** | Consultar dependentes e vínculos; **Desativar Mentorado** quando o controle estiver disponível; abrir histórico ou perfil relacionado | A tela destinada a desativados apresenta uma incompatibilidade conhecida e não deve ser tratada como garantia de que a lista correta será exibida. Veja [turma e vínculos](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-mentor#j10-turma-mentor). |
@@ -45,6 +45,20 @@ As linhas abaixo consolidam o que cada perfil pode encontrar no menu e nas telas
 | Mentorado | **Histórico Pessoal** | Consultar o próprio histórico e acompanhar registros associados | O título exibido pode usar uma descrição diferente, mas o acesso é pessoal. Veja [acompanhar empréstimos](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-mentorado#j08-acompanhamento-mentorado). |
 | Mentorado | **Meu perfil** ou **Conta** | Consultar os próprios dados e o vínculo disponível; selecionar **Sair** | O perfil não oferece **Aprovar**, **Recusar**, **Aceitar**, **Rejeitar** ou **Registrar Devolução** para empréstimos. Veja [perfil do Mentorado](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-mentorado#j10-perfil-mentorado). |
 
+<a id="matriz-de-acesso-aos-dados"></a>
+
+## Matriz de acesso aos dados protegidos
+
+O servidor verifica a sessão, o perfil e o vínculo em cada consulta protegida. Uma rota ou um identificador de outra pessoa não amplia o alcance da conta.
+
+| Perfil autenticado | Perfil de usuário consultável | Empréstimos consultáveis | Limites adicionais |
+| --- | --- | --- | --- |
+| Administrador | Todos os perfis | Todos os empréstimos | Ações administrativas continuam disponíveis somente nos controles e estados autorizados. |
+| Mentor | O próprio perfil e os Mentorados ligados a ele | Registros em que é solicitante/aprovador e registros dos seus Mentorados vinculados | A projeção do Mentorado contém apenas dados necessários ao acompanhamento; não inclui credenciais ou estado de sessão. |
+| Mentorado | O próprio perfil | Registros em que é solicitante/aprovador | O resumo de vínculo que aparece no próprio perfil não concede acesso ao perfil completo do responsável. |
+
+Sem sessão válida, os recursos protegidos exigem novo login. Em consultas individuais, um identificador inexistente e um registro fora do alcance podem apresentar o mesmo resultado. Isso evita revelar se o recurso de outra pessoa existe. Para uma recusa, use o retorno visível em vez de tentar outros identificadores.
+
 <a id="j03-aprovacao"></a>
 
 ## J03 — Aprovação e alcance de cada perfil
@@ -53,7 +67,7 @@ As linhas abaixo consolidam o que cada perfil pode encontrar no menu e nas telas
 
 **Pré-requisitos:** sessão habilitada e solicitação pendente no conjunto retornado pela tela; para o Mentor, o pedido deve pertencer ao vínculo sob sua responsabilidade.
 
-**Onde começar:** Administrador em **Usuários > Aprovar/Reprovar**; Mentor em **Solicitações**.
+**Onde começar:** Administrador em **Usuários > Solicitações de cadastro**; Mentor em **Solicitações**.
 
 **Passos:**
 
@@ -73,7 +87,7 @@ As linhas abaixo consolidam o que cada perfil pode encontrar no menu e nas telas
 
 **Pré-requisitos:** haver uma solicitação dentro do conjunto retornado pela tela de aprovação.
 
-**Onde começar:** **Usuários > Aprovar/Reprovar**.
+**Onde começar:** **Usuários > Solicitações de cadastro**.
 
 **Ação visível:** revisar a linha e selecionar **Aprovar** ou **Recusar**.
 
@@ -150,11 +164,11 @@ Para executar uma operação, siga a página do seu perfil: [Administrador](http
 
 ## Metadados da publicação
 
-- Versão do manual: `2026-09-14.2`
-- Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
-- Atualizado em: `2026-09-14`
+- Versão do manual: `2026-11-30.1`
+- Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
+- Atualizado em: `2026-11-30`
 - Responsável pela revisão: `nathannmvr`
-- Commit da fonte: `f615dff5af6e5a9cc931f976b2c263e7034c7d0e`
-- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/perfis-e-permissoes.md)
+- Commit da fonte: `af48cea07677a459d776f3355f17864fde359cbe`
+- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/perfis-e-permissoes.md)
 
 Correções devem ser feitas no repositório principal, na fonte versionada do manual.

@@ -5,11 +5,11 @@ Este guia descreve as ações disponíveis ao perfil `Mentor`: acompanhar a turm
 Para entrar ou resolver problemas de credencial, consulte [Acesso e conta](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j04-primeiro-acesso). Para encerrar a sessão, use [senha e saída](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario-acesso-e-conta#j05-senha-saida).
 Volte ao [índice do manual](https://github.com/ifpebj-ti/lab-solos/wiki/Manual-do-Usuario#visao-geral) para escolher outra jornada ou perfil.
 
-Versão do manual: `2026-09-14.2`
+Versão do manual: `2026-11-30.1`
 
-Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
+Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
 
-Atualizado em: `2026-09-14`
+Atualizado em: `2026-11-30`
 
 Responsável pela revisão: `nathannmvr`
 
@@ -58,7 +58,7 @@ Use **Voltar** para retornar à **Minha Turma**. Se não puder continuar com a s
 <a id="j07-consulta-materiais-mentor"></a>
 ## J07 — Consultar materiais
 
-![Área inicial do Mentor com atalhos de turma, empréstimo e pesquisa de material](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j07-mentor-home.png)
+![Área inicial do Mentor com atalhos de turma, empréstimo e pesquisa de material](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j07-mentor-home.png)
 
 ### Quem pode executar
 
@@ -116,7 +116,7 @@ No detalhe, use **Voltar** para retornar a **Pesquisar Material**. Para sair com
 
 **Saída segura:** use **Voltar** para a área ou histórico do perfil e **Conta > Sair** para encerrar; não tente aprovar ou criar uma operação por uma tela não oferecida.
 
-![Tela de criação de empréstimo do Mentor com seleção de usuário, produtos e envio desabilitado sem itens](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j08-mentor-criacao-emprestimo.png)
+![Tela de criação de empréstimo do Mentor com seleção de usuário, produtos e envio desabilitado sem itens](https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j08-mentor-criacao-emprestimo.png)
 
 ### Solicitar um empréstimo
 
@@ -283,11 +283,11 @@ Use **Voltar** para retornar à **Minha Turma**. Registre a divergência para re
 
 ## Metadados da publicação
 
-- Versão do manual: `2026-09-14.2`
-- Produto validado: `2c78dbe1c3ec41f4004f53c42be8fed556080192`
-- Atualizado em: `2026-09-14`
+- Versão do manual: `2026-11-30.1`
+- Produto validado: `8c2a8bd173723b8b154aad03da2f511499fbb83b`
+- Atualizado em: `2026-11-30`
 - Responsável pela revisão: `nathannmvr`
-- Commit da fonte: `f615dff5af6e5a9cc931f976b2c263e7034c7d0e`
-- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/mentor.md)
+- Commit da fonte: `af48cea07677a459d776f3355f17864fde359cbe`
+- Origem: [ver esta página no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/mentor.md)
 
 Correções devem ser feitas no repositório principal, na fonte versionada do manual.

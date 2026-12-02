@@ -9,101 +9,101 @@
     "Manual-do-Usuario.md",
     "manual-publicacao.json"
   ],
-  "commitFonte": "f615dff5af6e5a9cc931f976b2c263e7034c7d0e",
+  "commitFonte": "af48cea07677a459d776f3355f17864fde359cbe",
   "imagens": [
     {
       "arquivo": "imagens/j01-acesso-login.png",
       "sha256": "c62441466e09513ee59ba74ab9f1323a7135a2cfbebe5fd9536eccf4525fb2d5",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j01-acesso-login.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j01-acesso-login.png"
     },
     {
       "arquivo": "imagens/j03-administrador-solicitacoes.png",
       "sha256": "90143116c4bca8c26c432b6230a581c04658556d5c87d33bbb43e9eedd95690d",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j03-administrador-solicitacoes.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j03-administrador-solicitacoes.png"
     },
     {
       "arquivo": "imagens/j06-administrador-adicionar-bens.png",
       "sha256": "1687c9e347fc7995b86cec00f616da56419607de192d9e08acd81edc3ffc3bcc",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j06-administrador-adicionar-bens.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j06-administrador-adicionar-bens.png"
     },
     {
       "arquivo": "imagens/j06-administrador-home.png",
       "sha256": "9ca95785ffe1b7830b10a207170ac3b40ecb36d178c758957aef38bceef717c3",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j06-administrador-home.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j06-administrador-home.png"
     },
     {
       "arquivo": "imagens/j07-mentor-home.png",
       "sha256": "ed8ce421f697c94cd309032569da5858ce0f5aa0ef06919c40b860dc3d3e7dc4",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j07-mentor-home.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j07-mentor-home.png"
     },
     {
       "arquivo": "imagens/j08-mentor-criacao-emprestimo.png",
       "sha256": "a165674e88ddc6383e4ac3e6f029065aaad3007cb0c0e0540eabc50281042593",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j08-mentor-criacao-emprestimo.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j08-mentor-criacao-emprestimo.png"
     },
     {
       "arquivo": "imagens/j08-mentorado-historico.png",
       "sha256": "abb1b5b581dcb896b81857d2b69950970263061cba1f8f5fb564977931ac1373",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j08-mentorado-historico.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j08-mentorado-historico.png"
     },
     {
       "arquivo": "imagens/j10-mentorado-perfil.png",
       "sha256": "142f5bee55ec7b5a30f57f23e8cb77825365437acd48c0eb76fa8dcfd734e961",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j10-mentorado-perfil.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j10-mentorado-perfil.png"
     },
     {
       "arquivo": "imagens/j11-mentor-acesso-negado.png",
       "sha256": "9c8e062ce06584a79905ab269611ce10b628cc3acc6f76047ea859d8a51395c6",
-      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/f615dff5af6e5a9cc931f976b2c263e7034c7d0e/docs/manual/imagens/j11-mentor-acesso-negado.png"
+      "url": "https://raw.githubusercontent.com/ifpebj-ti/lab-solos/af48cea07677a459d776f3355f17864fde359cbe/docs/manual/imagens/j11-mentor-acesso-negado.png"
     }
   ],
   "metadados": {
-    "atualizadoEm": "2026-09-14",
-    "produtoValidado": "2c78dbe1c3ec41f4004f53c42be8fed556080192",
+    "atualizadoEm": "2026-11-30",
+    "produtoValidado": "8c2a8bd173723b8b154aad03da2f511499fbb83b",
     "responsavelRevisao": "nathannmvr",
-    "versaoManual": "2026-09-14.2"
+    "versaoManual": "2026-11-30.1"
   },
   "paginas": [
     {
       "destinoWiki": "Manual-do-Usuario.md",
       "origem": "README.md",
-      "sha256": "0d7efb3e7151249a1b72bb5ebe7f208906b78e711a409b7f999727fab894d583",
+      "sha256": "ea21418a9db1868f86f60bc51f04c37a6019be2fcbd367f56a64dd2d84c8cdd4",
       "titulo": "Manual de uso do LabOn"
     },
     {
       "destinoWiki": "Manual-do-Usuario-perfis-e-permissoes.md",
       "origem": "perfis-e-permissoes.md",
-      "sha256": "add777ac1e530e51c6c995e70d771943e2c83d54fb7a7b32b56d8658fbca8d09",
+      "sha256": "4b44a17ce2339b1058e260bbcc90caa68f82842ba8a83192fccda0ec61cb7e06",
       "titulo": "Perfis e permissões"
     },
     {
       "destinoWiki": "Manual-do-Usuario-acesso-e-conta.md",
       "origem": "acesso-e-conta.md",
-      "sha256": "a1c416250197cf8711b8c969bb8f735f3e43c660e09167ff67491e660d2f9d99",
+      "sha256": "ab200ec7bd33f179b0baa79832dc3f620c4d43242c40c65660731d3eed716f92",
       "titulo": "Acesso e conta"
     },
     {
       "destinoWiki": "Manual-do-Usuario-administrador.md",
       "origem": "administrador.md",
-      "sha256": "740501e0a3599e1cbbfb83f004cd294efed3321c70f2d2a5f3ed299ed386e426",
+      "sha256": "5c7b1a01d32b419b4976c1d0db508d7d048f0218d5824f1ca542a7ca95f41201",
       "titulo": "Manual do Administrador"
     },
     {
       "destinoWiki": "Manual-do-Usuario-mentor.md",
       "origem": "mentor.md",
-      "sha256": "abaa83ee0e03225ace0fc394c7991f044a6b253efa13942a0569c01bd196209f",
+      "sha256": "8ce675dced9d5c757bacd2bd50822732db0cbedd9c40e8b59855a53fbb3f81ce",
       "titulo": "Manual do Mentor"
     },
     {
       "destinoWiki": "Manual-do-Usuario-mentorado.md",
       "origem": "mentorado.md",
-      "sha256": "6ba643b65af634a2b74e65a71da4055845a205357cf41138da3d568774a108ff",
+      "sha256": "43a81703ecb9dfd06cb521918e6f21751ce70dcb2fd9217d6c162a670b48b79c",
       "titulo": "Manual do Mentorado"
     },
     {
       "destinoWiki": "Manual-do-Usuario-solucao-de-problemas.md",
       "origem": "solucao-de-problemas.md",
-      "sha256": "d671ab94c22e2ef0c456310eaa0f2c1bf038145f43fd8d6465309b170d5d297c",
+      "sha256": "0bfa3e160801a9ac2ad72339f20206d5a1f96e4726fe79409e6dce93a7e84e39",
       "titulo": "Solução de problemas"
     }
   ],
