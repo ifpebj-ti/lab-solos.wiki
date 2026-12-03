@@ -25,7 +25,7 @@ Esta página reúne os documentos de requisitos do produto do LabOn. As seções
 | [Modernização da esteira de contêineres](#prd-modernizacao-esteira-conteineres) | pronto | 2026-08-04 |
 | [Navegação e experiência pós-autenticação](#prd-navegacao-pos-autenticacao) | pronto | 2026-08-04 |
 | [Notificações e auditoria](#prd-notificacoes-e-auditoria) | rascunho | 2026-11-15 |
-| [Observabilidade e teste de carga](#prd-observabilidade-e-carga) | parcial — instrumentação e laboratório sintético entregues; a validação persistente no ambiente público está pendente. | 2026-12-02 |
+| [Observabilidade e teste de carga](#prd-observabilidade-e-carga) | parcial — instrumentação e laboratório sintético entregues; a validação persistente no ambiente público está pendente. | 2026-12-03 |
 | [Proteção de acesso, autenticação e frontend](#prd-protecao-acesso-autenticacao) | pronto para especificação técnica | 2026-10-13 |
 | [Proteção da API e do proxy](#prd-protecao-de-api-e-proxy) | rascunho | 2026-11-15 |
 | [Cobertura crítica e acessibilidade](#prd-qualidade-critica-e-acessibilidade) | planejado | 2026-11-30 |
@@ -3729,7 +3729,7 @@ As escolhas desta etapa constam no [registro local de decisões](../decisoes-de-
 
 - Status: parcial — instrumentação e laboratório sintético entregues; a validação persistente no ambiente público está pendente.
 - Responsável: não definido
-- Atualizado em: 2026-12-02
+- Atualizado em: 2026-12-03
 - Validação de descoberta: dispensada pelo usuário, que autorizou decisões e pediu que não fossem feitas perguntas.
 - Issues: [#519](https://github.com/ifpebj-ti/lab-solos/issues/519), [#520](https://github.com/ifpebj-ti/lab-solos/issues/520).
 
@@ -3767,6 +3767,7 @@ Capacidade garantida para produção, testes destrutivos, publicação de dados 
 
 - **RNF-001:** a coleta e as evidências excluem segredos, credenciais, corpos de requisição e dados pessoais; consulta exige autenticação e autorização.
 - **RNF-002:** a execução limita carga e é interrompível; indisponibilidade da coleta deve ser explícita, sem alterar o resultado funcional da requisição.
+- **RNF-003:** uma atualização ou reversão normal da aplicação não remove nem interrompe a stack de observabilidade já implantada e seus volumes persistentes.
 
 **Critérios de aceitação**
 
@@ -3787,6 +3788,9 @@ Capacidade garantida para produção, testes destrutivos, publicação de dados 
 
 **CA-006 — falha e privacidade (RNF-001, RNF-002)**
 - Dado coleta indisponível, quando a aplicação atende uma requisição, então a falha de coleta é observável e não altera o contrato funcional; evidências não contêm credenciais, corpos ou dados pessoais.
+
+**CA-007 — persistência entre releases (RNF-003)**
+- Dada a stack de observabilidade ativa, quando o timer implanta uma release da aplicação ou executa seu rollback, então serviços e volumes de observabilidade permanecem intactos e consultáveis.
 
 **Estratégia de validação**
 
