@@ -25,7 +25,7 @@ Esta página reúne os documentos de requisitos do produto do LabOn. As seções
 | [Modernização da esteira de contêineres](#prd-modernizacao-esteira-conteineres) | pronto | 2026-08-04 |
 | [Navegação e experiência pós-autenticação](#prd-navegacao-pos-autenticacao) | pronto | 2026-08-04 |
 | [Notificações e auditoria](#prd-notificacoes-e-auditoria) | rascunho | 2026-11-15 |
-| [Observabilidade e teste de carga](#prd-observabilidade-e-carga) | parcial — instrumentação e laboratório sintético entregues; a validação persistente no ambiente público está pendente. | 2026-12-03 |
+| [Observabilidade e teste de carga](#prd-observabilidade-e-carga) | parcial — #519 concluída após validação persistente no host público e promoção a main em 2026-12-04; #520 permanece parcial, com evidência sintética limitada. | 2026-12-04 |
 | [Proteção de acesso, autenticação e frontend](#prd-protecao-acesso-autenticacao) | pronto para especificação técnica | 2026-10-13 |
 | [Proteção da API e do proxy](#prd-protecao-de-api-e-proxy) | rascunho | 2026-11-15 |
 | [Cobertura crítica e acessibilidade](#prd-qualidade-critica-e-acessibilidade) | planejado | 2026-11-30 |
@@ -3727,9 +3727,9 @@ As escolhas desta etapa constam no [registro local de decisões](../decisoes-de-
 
 ## PRD: Observabilidade e teste de carga
 
-- Status: parcial — instrumentação e laboratório sintético entregues; a validação persistente no ambiente público está pendente.
+- Status: parcial — #519 concluída após validação persistente no host público e promoção a main em 2026-12-04; #520 permanece parcial, com evidência sintética limitada.
 - Responsável: não definido
-- Atualizado em: 2026-12-03
+- Atualizado em: 2026-12-04
 - Validação de descoberta: dispensada pelo usuário, que autorizou decisões e pediu que não fossem feitas perguntas.
 - Issues: [#519](https://github.com/ifpebj-ti/lab-solos/issues/519), [#520](https://github.com/ifpebj-ti/lab-solos/issues/520).
 
