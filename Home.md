@@ -51,6 +51,7 @@ Aqui você encontrará informações detalhadas sobre a estrutura do projeto, gu
 - [Plano de Testes](https://github.com/ifpebj-ti/lab-solos/wiki/Plano-de-Testes)
 - [Guia de Execução e Configuração com Docker e Docker Compose](https://github.com/ifpebj-ti/lab-solos/wiki/Guia-de-Execu%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-com-Docker-e-Docker-Compose)
 - [Guia de Testes de Usuário](https://github.com/ifpebj-ti/lab-solos/wiki/Guia-de-Testes-de-Usu%C3%A1rio)
+- [Releases e Exceções Históricas](https://github.com/ifpebj-ti/lab-solos/wiki/Releases-e-Exce%C3%A7%C3%B5es-Hist%C3%B3ricas)
 
 ### Procedimentos operacionais da primeira entrega
 
