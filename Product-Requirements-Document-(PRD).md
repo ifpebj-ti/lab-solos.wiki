@@ -26,9 +26,9 @@ Esta página reúne os documentos de requisitos do produto do LabOn. As seções
 | [Navegação e experiência pós-autenticação](#prd-navegacao-pos-autenticacao) | pronto | 2026-08-04 |
 | [Notificações e auditoria](#prd-notificacoes-e-auditoria) | rascunho | 2026-11-15 |
 | [Observabilidade e teste de carga](#prd-observabilidade-e-carga) | parcial — #519 concluída após validação persistente no host público e promoção a main em 2026-12-04; #520 permanece parcial, com evidência sintética limitada. | 2026-12-04 |
-| [Gestão de contêineres, logs, alertas e carga no ambiente publicado](#prd-operacao-e-observabilidade-da-vm) | aprovado | 2026-12-10 |
+| [Gestão de contêineres, logs, alertas e carga no ambiente publicado](#prd-operacao-e-observabilidade-da-vm) | aprovado | 2026-12-12 |
 | [Importação e exportação de planilhas de materiais](#prd-planilhas-materiais) | aprovado para especificação | 2026-12-03 |
-| [Privacidade e tratamento de dados pessoais conforme a LGPD](#prd-privacidade-e-lgpd) | aprovado | 2026-12-10 |
+| [Privacidade e tratamento de dados pessoais conforme a LGPD](#prd-privacidade-e-lgpd) | aprovado | 2026-12-12 |
 | [Proteção de acesso, autenticação e frontend](#prd-protecao-acesso-autenticacao) | pronto para especificação técnica | 2026-10-13 |
 | [Proteção da API e do proxy](#prd-protecao-de-api-e-proxy) | rascunho | 2026-11-15 |
 | [Cobertura crítica e acessibilidade](#prd-qualidade-critica-e-acessibilidade) | planejado | 2026-11-30 |
@@ -3828,7 +3828,7 @@ Nenhuma decisão de produto pendente; capacidade, ambiente e sinais existentes d
 - Status: aprovado
 - Issue: #559
 - Responsável: Nathan
-- Atualizado em: 2026-12-10
+- Atualizado em: 2026-12-12
 - Validação de descoberta: confirmada
 
 **Contexto e problema**
@@ -3865,7 +3865,7 @@ Faltam três itens da avaliação de infraestrutura:
 - Pipeline de logs no Collector, com sanitização.
 - Exportação OTLP de logs no backend.
 - Datasource Loki no Grafana, com correlação trace ↔ log.
-- Regras de alerta do Grafana provisionadas por arquivo, sem notificação externa: API indisponível, taxa de 5xx e latência p95.
+- Regras de alerta do Grafana provisionadas por arquivo, sem notificação externa: API indisponível, taxa de 5xx, latência p95 e memória do host.
 - Rotação de logs nos serviços do overlay.
 - Roteiro de acesso por túnel aberto pelo OCI CLI, documentado.
 - Teste k6 controlado no ambiente publicado (cenários `health` e `products`) com conta sintética, rampa de até 5 VUs e até 120 s, mais a análise.
@@ -3886,7 +3886,7 @@ O Portainer CE roda no host publicado, lista os contêineres do LabOn e exige lo
 
 **RF-002 — Acesso administrativo por túnel**
 
-Portainer e Grafana são acessados apenas por túnel aberto pelo OCI CLI (sessão de Bastion ou SSH) a partir da máquina do operador. O roteiro está documentado.
+Portainer e Grafana são acessados apenas por túnel: sessão SSH aberta a partir da máquina do operador (Bastion gerenciado pelo OCI CLI ou SSH direto) com encaminhamento local até o IP interno do contêiner. O roteiro está documentado.
 
 **RF-003 — Agregação de logs do backend**
 
@@ -3894,7 +3894,7 @@ Os logs do backend são exportados por OTLP ao Collector, que os sanitiza e envi
 
 **RF-004 — Alertas provisionados**
 
-Regras de alerta versionadas cobrem: health da API indisponível, taxa de respostas 5xx acima do limite e latência p95 acima do limite. O estado delas aparece no Grafana.
+Regras de alerta versionadas cobrem: health da API indisponível (verificado periodicamente, mesmo sem tráfego), taxa de respostas 5xx acima do limite, latência p95 acima do limite e memória do host acima do limite (apoio ao RNF-002). O estado delas aparece no Grafana.
 
 **RF-005 — Teste de carga no ambiente publicado**
 
@@ -3920,7 +3920,7 @@ O Loki retém logs por no máximo 7 dias, como o Prometheus e o Tempo. Todos os 
 
 **RNF-005 — Carga segura**
 
-O teste de carga aborta automaticamente acima de 5% de erro, não passa de 5 VUs nem de 120 s, e a conta sintética é removida ao final.
+O teste de carga aborta automaticamente acima de 5% de erro, não passa de 5 VUs nem de 120 s por execução (limites aplicados pelo próprio script quando o alvo é remoto), e a conta sintética é removida ao final.
 
 **RNF-006 — Deploy preserva o overlay**
 
@@ -3952,7 +3952,7 @@ Deploys e rollbacks automáticos não removem nem recriam Portainer, Loki ou seu
 **CA-004 — Alertas disparam (RF-004)**
 
 - Dadas as regras provisionadas
-- Quando o health da API fica indisponível num teste controlado (backend parado por até 2 minutos em janela combinada, ou regra testada com o limiar rebaixado no laboratório da CI)
+- Quando o health da API fica indisponível num teste controlado (backend parado por até 5 minutos em janela combinada no host publicado)
 - Então o alerta correspondente muda para `Firing` no Grafana e volta a `Normal` após a recuperação
 - Falha observável: alerta não provisionado ou sem mudança de estado
 
@@ -3995,8 +3995,8 @@ Deploys e rollbacks automáticos não removem nem recriam Portainer, Loki ou seu
 
 **Suposições**
 
-- O OCI Bastion pode ser usado na subnet do host publicado. Se não puder, o túnel é SSH direto com a chave do operador, aberto a partir do mesmo ambiente do OCI CLI.
-- O Grafana 13 suporta alert rules provisionadas por arquivo sem contact point externo, mostrando o estado só no painel.
+- O OCI Bastion gerenciado (sessão SSH) pode ser usado na subnet do host publicado. Se não puder, o túnel é SSH direto com a chave do operador. Em ambos os casos o encaminhamento é feito com `ssh -L`, porque Grafana e Portainer não publicam portas no host.
+- O Grafana 13 suporta alert rules e política de notificação provisionadas por arquivo, com um contact point sem destino real, mostrando o estado só no painel.
 
 **Perguntas abertas**
 
@@ -4137,7 +4137,7 @@ Nenhuma.
 - Status: aprovado
 - Issue: #555
 - Responsável: Nathan
-- Atualizado em: 2026-12-10
+- Atualizado em: 2026-12-12
 - Validação de descoberta: confirmada
 
 **Contexto e problema**
@@ -4146,7 +4146,7 @@ O LabOn trata dados pessoais de Administradores, Mentores e Mentorados: nome, e-
 
 Hoje:
 
-- nenhuma das 22 páginas da wiki menciona LGPD;
+- nenhuma página de conteúdo da wiki menciona LGPD;
 - o cadastro (`CreateAccount.tsx`) diz "conforme nossa [Política de Privacidade]" em texto puro, sem link;
 - não existe rota pública de privacidade;
 - não existe procedimento documentado para solicitações de titulares;
@@ -4245,7 +4245,7 @@ A nova rota pública entra na allowlist do proxy do frontend sem abrir outras ro
 
 - Dado o cadastro ou o login
 - Quando a pessoa navega com Tab até o link de privacidade e pressiona Enter
-- Então a página `/privacidade` abre com foco no título, sem perder o cadastro em andamento (nova aba ou retorno preservado)
+- Então a página `/privacidade` abre com foco no título; no login, na mesma aba; no cadastro, em nova aba anunciada no nome do link, sem perder o formulário em andamento
 - Falha observável: o link não recebe foco, não abre o aviso ou o texto "[Política de Privacidade]" continua sem link
 
 **CA-004 — Acessibilidade da página (RNF-001)**
@@ -4266,7 +4266,7 @@ A nova rota pública entra na allowlist do proxy do frontend sem abrir outras ro
 
 - Dado o procedimento documentado
 - Quando a equipe ensaia uma solicitação fictícia de acesso e outra de correção
-- Então o registro mostra recebimento, identificação proporcional, encaminhamento, resposta dentro do prazo definido e encerramento, sem dados reais
+- Então o registro mostra recebimento, identificação proporcional, encaminhamento, resposta dentro do prazo definido no procedimento para aquele tipo de pedido e encerramento, sem dados reais
 - Falha observável: etapa sem responsável ou ensaio com dado pessoal real
 
 **CA-007 — Bloqueio sem aprovação (RNF-002)**
@@ -4279,7 +4279,7 @@ A nova rota pública entra na allowlist do proxy do frontend sem abrir outras ro
 **Estratégia de validação**
 
 - Testes de componente (Vitest + Testing Library) para os links e a página.
-- Teste de rotas públicas (`routes.test.tsx`, `intendedRoute.test.ts`).
+- Teste de rotas públicas (`routes.test.tsx`) e validador de cobertura de design (`check_design_coverage.py`).
 - Teste de contrato do nginx (`test_browser_security_policy.py`).
 - E2E Playwright do acesso anônimo e da navegação por teclado, com Axe.
 - Revisão documental do aviso contra o inventário.
@@ -4294,11 +4294,12 @@ A nova rota pública entra na allowlist do proxy do frontend sem abrir outras ro
 **Suposições**
 
 - O IFPE é o controlador e o canal da Controladoria aceita solicitações sobre o LabOn. Isso precisa ser confirmado pela aprovação (RF-001).
+- Prazos de resposta: a LGPD (Art. 19) prevê confirmação e acesso em formato simplificado imediatamente, ou declaração completa em até 15 dias do requerimento; para os demais direitos, o Art. 18, §5º, remete os prazos a regulamento, ainda sem prazo geral fixado. Como o IFPE é órgão público, o Art. 23, §3º, determina que prazos e procedimentos observem a legislação específica (Habeas Data, Lei 9.784/1999 e Lei de Acesso à Informação, usada pelo Fala.BR), que pode prevalecer sobre os 15 dias do Art. 19. O procedimento propõe um prazo por tipo de pedido, e a Controladoria confirma os prazos aplicáveis na aprovação.
 - Os prazos de retenção atuais no código (auditoria 365 dias, diagnóstico 30 dias, logs 10 MB × 3) serão aceitos como critérios iniciais e revistos pelo controlador.
 
 **Perguntas abertas**
 
-- Quem, nominalmente, aprova o aviso pelo IFPE (bloqueia T004 do plano, não o PRD).
+- Quem, nominalmente, aprova o aviso pelo IFPE (bloqueia a T002 do plano e, por consequência, a T004 e a T006; não bloqueia o PRD).
 
 **Decisões da validação de descoberta**
 
