@@ -26,10 +26,13 @@ Esta página reúne os documentos de requisitos do produto do LabOn. As seções
 | [Navegação e experiência pós-autenticação](#prd-navegacao-pos-autenticacao) | pronto | 2026-08-04 |
 | [Notificações e auditoria](#prd-notificacoes-e-auditoria) | rascunho | 2026-11-15 |
 | [Observabilidade e teste de carga](#prd-observabilidade-e-carga) | parcial — #519 concluída após validação persistente no host público e promoção a main em 2026-12-04; #520 permanece parcial, com evidência sintética limitada. | 2026-12-04 |
+| [Gestão de contêineres, logs, alertas e carga no ambiente publicado](#prd-operacao-e-observabilidade-da-vm) | aprovado | 2026-12-10 |
 | [Importação e exportação de planilhas de materiais](#prd-planilhas-materiais) | aprovado para especificação | 2026-12-03 |
+| [Privacidade e tratamento de dados pessoais conforme a LGPD](#prd-privacidade-e-lgpd) | aprovado | 2026-12-10 |
 | [Proteção de acesso, autenticação e frontend](#prd-protecao-acesso-autenticacao) | pronto para especificação técnica | 2026-10-13 |
 | [Proteção da API e do proxy](#prd-protecao-de-api-e-proxy) | rascunho | 2026-11-15 |
 | [Cobertura crítica e acessibilidade](#prd-qualidade-critica-e-acessibilidade) | planejado | 2026-11-30 |
+| [Qualidade verificável, cobertura de 90% e higiene de releases](#prd-qualidade-e-releases-unidade-2) | aprovado | 2026-12-10 |
 | [Rastreabilidade de releases](#prd-rastreabilidade-de-releases) | — | — |
 | [Reformulação integral do design do LabOn](#prd-reformulacao-design) | pronto para iniciar o plano de descoberta e design; implementação condicionada às aprovações abaixo | 2026-09-22 |
 | [Remediação de vulnerabilidades de dependências](#prd-remediacao-vulnerabilidades-dependencias) | pronto | 2026-08-04 |
@@ -3818,6 +3821,204 @@ Nenhuma decisão de produto pendente; capacidade, ambiente e sinais existentes d
 > Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/observabilidade-e-carga/prd.md).
 ---
 
+<a id="prd-operacao-e-observabilidade-da-vm"></a>
+
+## PRD: Gestão de contêineres, logs, alertas e carga no ambiente publicado
+
+- Status: aprovado
+- Issue: #559
+- Responsável: Nathan
+- Atualizado em: 2026-12-10
+- Validação de descoberta: confirmada
+
+**Contexto e problema**
+
+O `labon.nmvr.me` (167.234.229.133) é servido pela VM `labon-recovery-20261014`, que roda a pilha de produção e o overlay de observabilidade (`infra/observability/compose.yml`: OpenTelemetry Collector, Prometheus, Tempo, Grafana e node-exporter). A VM `labon-prod`, gerida pelo Terraform, não atende o domínio.
+
+Faltam três itens da avaliação de infraestrutura:
+
+- **Gestão de contêineres (#558):** não há painel de gerenciamento; a operação é feita por SSH e Docker Compose.
+- **Logs e alertas (#559):**
+  - O Collector tem pipelines apenas de métricas e traces.
+  - O backend não exporta logs por OTLP, e os logs ficam só no `json-file` do Docker.
+  - O diretório de alertas do Grafana é um esboço, e os serviços de observabilidade não têm rotação de logs.
+- **Carga no ambiente publicado (#560):** os cenários k6 rodaram só no runner da CI e numa pilha isolada, nunca contra o ambiente publicado.
+
+**Objetivo e métricas de sucesso**
+
+- Painel de gerenciamento em operação no host publicado, sem novas portas públicas.
+- Logs do backend consultáveis no Grafana e correlacionados por `trace_id`.
+- Regras de alerta mínimas provisionadas por arquivo e testadas.
+- Um teste de carga controlado contra `labon.nmvr.me`, com p95, p99 e taxa de erro registrados e análise de gargalos.
+
+**Usuários e jornadas**
+
+- **Operador (equipe):** abre um túnel pelo OCI CLI, acessa o Portainer e o Grafana, consulta contêineres, logs e alertas.
+- **Avaliador:** confere as evidências (capturas datadas, configuração versionada, resultados de carga) sem acesso privilegiado.
+
+**Escopo**
+
+**Incluído**
+
+- Portainer CE com versão fixada no host `labon-recovery-20261014`, acessível só por túnel.
+- Loki no overlay de observabilidade.
+- Pipeline de logs no Collector, com sanitização.
+- Exportação OTLP de logs no backend.
+- Datasource Loki no Grafana, com correlação trace ↔ log.
+- Regras de alerta do Grafana provisionadas por arquivo, sem notificação externa: API indisponível, taxa de 5xx e latência p95.
+- Rotação de logs nos serviços do overlay.
+- Roteiro de acesso por túnel aberto pelo OCI CLI, documentado.
+- Teste k6 controlado no ambiente publicado (cenários `health` e `products`) com conta sintética, rampa de até 5 VUs e até 120 s, mais a análise.
+
+**Fora de escopo**
+
+- Corrigir a VM `labon-prod` ou a divergência entre o Terraform e o host publicado (registrada como risco).
+- Notificação de alertas por e-mail, Discord ou outros canais.
+- Coleta de logs do Caddy e do PostgreSQL por agente com acesso ao `docker.sock`.
+- Testes de estresse, de capacidade máxima ou destrutivos.
+- Expor Portainer ou Grafana publicamente.
+
+**Requisitos funcionais**
+
+**RF-001 — Plataforma de gerenciamento de contêineres**
+
+O Portainer CE roda no host publicado, lista os contêineres do LabOn e exige login de administrador.
+
+**RF-002 — Acesso administrativo por túnel**
+
+Portainer e Grafana são acessados apenas por túnel aberto pelo OCI CLI (sessão de Bastion ou SSH) a partir da máquina do operador. O roteiro está documentado.
+
+**RF-003 — Agregação de logs do backend**
+
+Os logs do backend são exportados por OTLP ao Collector, que os sanitiza e envia ao Loki. O Grafana permite consultá-los e filtrá-los por `trace_id`.
+
+**RF-004 — Alertas provisionados**
+
+Regras de alerta versionadas cobrem: health da API indisponível, taxa de respostas 5xx acima do limite e latência p95 acima do limite. O estado delas aparece no Grafana.
+
+**RF-005 — Teste de carga no ambiente publicado**
+
+Os cenários `health` e `products` rodam contra `https://labon.nmvr.me` em janela combinada, com conta sintética. O resultado registra data, versão, VUs, duração, p95, p99 e taxa de erro, e a análise compara com a pilha isolada.
+
+**Requisitos não funcionais**
+
+**RNF-001 — Nenhuma porta pública nova**
+
+A lista de segurança da VM e os serviços publicados continuam expondo apenas 22 (restrita), 80 e 443.
+
+**RNF-002 — Orçamento de recursos**
+
+Os serviços novos (Portainer e Loki) somam no máximo 512 MiB de limite de memória, e o host mantém pelo menos 15% de memória livre em operação normal.
+
+**RNF-003 — Logs sem dados sensíveis**
+
+Os logs agregados não contêm senhas, tokens, corpo de requisição, e-mail nem IP do cliente.
+
+**RNF-004 — Retenção limitada**
+
+O Loki retém logs por no máximo 7 dias, como o Prometheus e o Tempo. Todos os serviços do overlay têm rotação de logs do Docker.
+
+**RNF-005 — Carga segura**
+
+O teste de carga aborta automaticamente acima de 5% de erro, não passa de 5 VUs nem de 120 s, e a conta sintética é removida ao final.
+
+**RNF-006 — Deploy preserva o overlay**
+
+Deploys e rollbacks automáticos não removem nem recriam Portainer, Loki ou seus volumes. Isso mantém o comportamento já garantido para o overlay de observabilidade (#519).
+
+**Critérios de aceitação**
+
+**CA-001 — Portainer em operação (RF-001, RNF-002)**
+
+- Dado o host publicado após a implantação
+- Quando o operador acessa o Portainer pelo túnel e faz login
+- Então vê os contêineres `proxy`, `frontend`, `backend`, `db` e os do overlay, e o Portainer roda com limite de memória definido
+- Falha observável: Portainer inacessível pelo túnel, sem login ou sem os contêineres do LabOn
+
+**CA-002 — Sem exposição pública (RF-002, RNF-001)**
+
+- Dado um cliente externo sem túnel
+- Quando tenta acessar o Portainer e o Grafana pelo IP público ou pelo domínio
+- Então a conexão é recusada ou dá 404, e a varredura das portas do host mostra apenas 22, 80 e 443
+- Falha observável: qualquer painel respondendo fora do túnel
+
+**CA-003 — Logs correlacionados (RF-003, RNF-003)**
+
+- Dada uma requisição sintética com `trace_id` conhecido
+- Quando o operador filtra o Loki por esse `trace_id` no Grafana
+- Então vê a linha de log da requisição e navega até o trace no Tempo; amostras de logs não têm e-mail, token, IP nem corpo de requisição
+- Falha observável: log ausente, sem `trace_id` ou com dado sensível
+
+**CA-004 — Alertas disparam (RF-004)**
+
+- Dadas as regras provisionadas
+- Quando o health da API fica indisponível num teste controlado (backend parado por até 2 minutos em janela combinada, ou regra testada com o limiar rebaixado no laboratório da CI)
+- Então o alerta correspondente muda para `Firing` no Grafana e volta a `Normal` após a recuperação
+- Falha observável: alerta não provisionado ou sem mudança de estado
+
+**CA-005 — Retenção e rotação (RNF-004)**
+
+- Dada a configuração versionada
+- Quando os testes de contrato da observabilidade rodam
+- Então o Loki tem retenção ≤ 7 dias e todos os serviços do overlay têm rotação `json-file` limitada
+- Falha observável: serviço sem `logging` limitado ou retenção maior
+
+**CA-006 — Deploy preserva serviços (RNF-006)**
+
+- Dado um deploy automático de nova versão no host
+- Quando o `deploy-release.sh` conclui
+- Então Portainer e Loki continuam em execução, com os mesmos volumes
+- Falha observável: serviço removido ou recriado sem volume
+
+**CA-007 — Carga controlada registrada (RF-005, RNF-005)**
+
+- Dada a janela combinada e a conta sintética
+- Quando os cenários rodam com `ALLOW_REMOTE=yes` contra `https://labon.nmvr.me`
+- Então a evidência registra data, versão, VUs, duração, p95, p99 e taxa de erro de cada cenário, a análise de gargalos com métricas e traces do Grafana, e a remoção da conta sintética
+- Falha observável: execução sem registro, acima dos limites ou com a conta sintética ainda ativa
+
+**Estratégia de validação**
+
+- Testes de contrato em Python (`.github/scripts/tests/test_observability_stack.py` e novos): imagens fixadas, ausência de portas públicas, retenção, rotação, pipeline de logs e regras de alerta.
+- Teste de integração do backend para a exportação de logs sanitizados.
+- Laboratório de observabilidade da CI estendido com consulta ao Loki.
+- Evidências operacionais no host (capturas datadas e saídas de comando sanitizadas).
+- Execução k6 registrada.
+
+**Dependências e riscos**
+
+- **Divergência entre Terraform e host publicado:** o host `labon-recovery-20261014` não é gerido pelo Terraform. Mudanças ficam documentadas no README de operação. A reconciliação está fora de escopo.
+- **Memória:** a VM tem cerca de 4 GB. Loki e Portainer podem pressionar a memória. Mitigação: limites por serviço e medição antes/depois.
+- **Acesso:** depende do OCI CLI configurado na máquina do operador (perfis `DEFAULT` e `LABON_GOAL`, região `sa-saopaulo-1`) e das chaves SSH do operador.
+- O carregamento automático de serviços novos não está no `deploy-release.sh`. Os serviços são ativados manualmente, como o overlay atual.
+- O teste de carga pode afetar usuários reais. Mitigação: janela combinada, limites e aborto automático.
+
+**Suposições**
+
+- O OCI Bastion pode ser usado na subnet do host publicado. Se não puder, o túnel é SSH direto com a chave do operador, aberto a partir do mesmo ambiente do OCI CLI.
+- O Grafana 13 suporta alert rules provisionadas por arquivo sem contact point externo, mostrando o estado só no painel.
+
+**Perguntas abertas**
+
+- Janela de horário para o teste de carga e o teste de alerta (definida na execução de T007/T008).
+
+**Decisões da validação de descoberta**
+
+| Decisão | Recomendação | Resposta confirmada | Impacto |
+|---|---|---|---|
+| Agrupamento | Um PRD para #558, #559 e #560 | Confirmado | Uma frente de operação |
+| Ferramenta de gestão | Portainer CE | Confirmado | Lista todos os contêineres sem reorganizar os compose |
+| Acesso aos painéis | Somente túnel | Via OCI CLI da máquina do operador | Sem portas novas; roteiro documentado |
+| Host-alvo | `labon-recovery-20261014` | Confirmado | Divergência com o Terraform registrada como risco |
+| Coleta de logs | OTLP do backend via Collector | Confirmado | Muda o backend e o Collector; sem `docker.sock` |
+| Notificação de alertas | Só no Grafana | Confirmado | Sem credenciais novas |
+| Escopo da carga | `health` + `products` com conta sintética | Confirmado | Conta criada e removida na janela |
+
+Issues relacionadas: #558, #560.
+
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/operacao-e-observabilidade-da-vm/prd.md).
+---
+
 <a id="prd-planilhas-materiais"></a>
 
 ## PRD — Importação e exportação de planilhas de materiais
@@ -3927,6 +4128,188 @@ Nenhuma.
 | Tratamento de lote com linha inválida | Rejeitar o lote inteiro e indicar linha e campo | Rejeitar o lote inteiro e indicar linha e campo | A pessoa corrige o arquivo e repete a operação sem precisar reconciliar registros já inseridos. |
 
 > Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/planilhas-materiais/prd.md).
+---
+
+<a id="prd-privacidade-e-lgpd"></a>
+
+## PRD: Privacidade e tratamento de dados pessoais conforme a LGPD
+
+- Status: aprovado
+- Issue: #555
+- Responsável: Nathan
+- Atualizado em: 2026-12-10
+- Validação de descoberta: confirmada
+
+**Contexto e problema**
+
+O LabOn trata dados pessoais de Administradores, Mentores e Mentorados: nome, e-mail, telefone opcional, instituição, curso, cidade, vínculo com o responsável, sessões, histórico de empréstimos, notificações e trilha de auditoria com IP e user agent. O inventário técnico e uma minuta interna existem desde a #524 (`docs/privacidade/aviso-rascunho.md` e `.codex/docs/specs/validacao-unidade-dois/evidencias/privacidade.md`), mas a minuta está marcada como "não publicar".
+
+Hoje:
+
+- nenhuma das 22 páginas da wiki menciona LGPD;
+- o cadastro (`CreateAccount.tsx`) diz "conforme nossa [Política de Privacidade]" em texto puro, sem link;
+- não existe rota pública de privacidade;
+- não existe procedimento documentado para solicitações de titulares;
+- a #524 foi fechada com esses itens pendentes, conforme o próprio comentário de encerramento.
+
+**Objetivo e métricas de sucesso**
+
+Dar transparência verificável ao tratamento de dados pessoais. Sucesso significa:
+
+- aviso aprovado e publicado, acessível sem login a partir do cadastro e do login;
+- página de privacidade e LGPD na wiki, ligada à Home e às páginas de segurança;
+- procedimento de atendimento a titulares documentado e ensaiado com um caso fictício.
+
+**Usuários e jornadas**
+
+- **Visitante**: antes de criar a conta, lê o aviso a partir do cadastro ou do login.
+- **Usuário autenticado**: consulta o aviso a qualquer momento pelo mesmo endereço público.
+- **Titular**: identifica o canal oficial para exercer direitos.
+- **Equipe e avaliador**: verificam na wiki como os dados são tratados.
+
+**Escopo**
+
+**Incluído**
+
+- Revisão da minuta com o IFPE como controlador e o canal da Controladoria (`controladoria@reitoria.ifpe.edu.br` e Fala.BR, assunto "Dados Pessoais – LGPD").
+- Registro da aprovação: nome e cargo de quem aprova, data e versão.
+- Página pública `/privacidade` no frontend, com links no cadastro e no login.
+- Página da wiki sobre privacidade e LGPD, com links a partir da Home, de Requisitos de Segurança e do Guia de Boas Práticas.
+- Procedimento operacional de atendimento a solicitações de titulares.
+- Correção das afirmações não verificadas sobre dados pessoais na wiki (ex.: RS-05, "todos os dados sensíveis criptografados").
+
+**Fora de escopo**
+
+- Parecer jurídico formal.
+- Mudanças no modelo de dados ou nos prazos de retenção já implementados.
+- Fluxo automatizado de solicitação de titular dentro do sistema.
+- Registro de consentimento por usuário.
+
+**Requisitos funcionais**
+
+**RF-001 — Aviso de privacidade aprovado**
+
+O aviso identifica o controlador (IFPE), o canal de atendimento, as finalidades, as categorias de dados, os critérios de retenção e descarte, o compartilhamento com operadores e os direitos do titular. Ele traz versão, data e o registro de aprovação.
+
+**RF-002 — Publicação pública do aviso**
+
+O aviso fica disponível em `/privacidade`, sem login, inclusive por acesso direto ao endereço ou ao recarregar a página.
+
+**RF-003 — Acesso a partir do cadastro e do login**
+
+O cadastro e o login trazem um link para `/privacidade`, que funciona com teclado. O texto "[Política de Privacidade]" sem link deixa de existir.
+
+**RF-004 — Página de LGPD na wiki**
+
+A wiki tem uma página sobre privacidade e LGPD, consistente com o aviso publicado e alcançável a partir da Home e das páginas de segurança.
+
+**RF-005 — Procedimento para solicitações de titulares**
+
+Um documento descreve recebimento, identificação proporcional do titular, encaminhamento, prazos de resposta, registro de acompanhamento e encerramento, com responsáveis e cuidados para não expor dados.
+
+**Requisitos não funcionais**
+
+**RNF-001 — Acessibilidade**
+
+A página `/privacidade` e os links atendem ao padrão de acessibilidade já validado no projeto: Axe sem violações sérias ou críticas, navegação por teclado e foco visível.
+
+**RNF-002 — Publicação condicionada à aprovação**
+
+Nenhuma versão do aviso é publicada ou linkada sem registro de aprovação. Até a aprovação, a minuta continua interna.
+
+**RNF-003 — Sem dados pessoais reais**
+
+Exemplos, evidências e o ensaio do procedimento usam apenas dados fictícios.
+
+**RNF-004 — Superfície pública controlada**
+
+A nova rota pública entra na allowlist do proxy do frontend sem abrir outras rotas e sem enfraquecer CSP ou cabeçalhos de segurança.
+
+**Critérios de aceitação**
+
+**CA-001 — Conteúdo do aviso (RF-001, RNF-002)**
+
+- Dado o aviso aprovado
+- Quando um revisor o compara com o inventário de privacidade
+- Então todas as categorias, finalidades, critérios de retenção, operadores e direitos listados no inventário aparecem no aviso, que mostra versão, data e responsável pela aprovação
+- Falha observável: categoria do inventário ausente do aviso, ou aviso sem registro de aprovação
+
+**CA-002 — Acesso anônimo à página (RF-002, RNF-004)**
+
+- Dado um visitante sem sessão
+- Quando acessa `https://labon.nmvr.me/privacidade` diretamente ou recarrega a página
+- Então recebe HTTP 200 com o aviso, e os cabeçalhos de segurança são os mesmos das demais rotas públicas
+- Falha observável: 404, redirecionamento para o login ou cabeçalhos de segurança ausentes
+
+**CA-003 — Link no cadastro e no login (RF-003, RNF-001)**
+
+- Dado o cadastro ou o login
+- Quando a pessoa navega com Tab até o link de privacidade e pressiona Enter
+- Então a página `/privacidade` abre com foco no título, sem perder o cadastro em andamento (nova aba ou retorno preservado)
+- Falha observável: o link não recebe foco, não abre o aviso ou o texto "[Política de Privacidade]" continua sem link
+
+**CA-004 — Acessibilidade da página (RNF-001)**
+
+- Dada a página `/privacidade` em desktop e celular
+- Quando a verificação Axe e o teste de teclado rodam
+- Então não há violações sérias ou críticas, e todo o conteúdo é alcançável
+- Falha observável: violação Axe sem exceção registrada
+
+**CA-005 — Wiki de LGPD (RF-004)**
+
+- Dada a wiki
+- Quando o avaliador parte da Home
+- Então chega à página de privacidade e LGPD em até um clique, a página aponta para `/privacidade` e o RS-05 deixa de afirmar criptografia não verificada
+- Falha observável: página inexistente, sem link na Home ou com conteúdo divergente do aviso
+
+**CA-006 — Procedimento de titular (RF-005, RNF-003)**
+
+- Dado o procedimento documentado
+- Quando a equipe ensaia uma solicitação fictícia de acesso e outra de correção
+- Então o registro mostra recebimento, identificação proporcional, encaminhamento, resposta dentro do prazo definido e encerramento, sem dados reais
+- Falha observável: etapa sem responsável ou ensaio com dado pessoal real
+
+**CA-007 — Bloqueio sem aprovação (RNF-002)**
+
+- Dada a minuta ainda sem aprovação registrada
+- Quando alguém tenta publicar o aviso ou linkar o cadastro
+- Então a tarefa de publicação fica `bloqueada` e a minuta continua com o aviso "não publicar"
+- Falha observável: publicação ou link sem registro de aprovação
+
+**Estratégia de validação**
+
+- Testes de componente (Vitest + Testing Library) para os links e a página.
+- Teste de rotas públicas (`routes.test.tsx`, `intendedRoute.test.ts`).
+- Teste de contrato do nginx (`test_browser_security_policy.py`).
+- E2E Playwright do acesso anônimo e da navegação por teclado, com Axe.
+- Revisão documental do aviso contra o inventário.
+- Ensaio registrado do procedimento de titular.
+
+**Dependências e riscos**
+
+- **Dependência externa:** a aprovação institucional depende da Controladoria do IFPE ou de quem ela designar. Risco alto de prazo, mitigado pelo bloqueio explícito (CA-007) e pela preparação de todo o restante.
+- Mudar a allowlist do nginx afeta a política de segurança do navegador; os testes de contrato existentes cobrem isso.
+- A wiki é editada à mão em repositório separado (`lab-solos.wiki`), fora do fluxo de PR do código.
+
+**Suposições**
+
+- O IFPE é o controlador e o canal da Controladoria aceita solicitações sobre o LabOn. Isso precisa ser confirmado pela aprovação (RF-001).
+- Os prazos de retenção atuais no código (auditoria 365 dias, diagnóstico 30 dias, logs 10 MB × 3) serão aceitos como critérios iniciais e revistos pelo controlador.
+
+**Perguntas abertas**
+
+- Quem, nominalmente, aprova o aviso pelo IFPE (bloqueia T004 do plano, não o PRD).
+
+**Decisões da validação de descoberta**
+
+| Decisão | Recomendação | Resposta confirmada | Impacto |
+|---|---|---|---|
+| Agrupamento | PRD próprio para privacidade | Confirmado (3 PRDs) | Bloqueio institucional isolado das outras frentes |
+| Controlador e canal | IFPE + canal da Controladoria | Confirmado | Aviso usa o canal oficial; publicação depende de aprovação registrada |
+| Local do aviso | Rota pública `/privacidade` no app | Confirmado | Exige rota, allowlist no nginx e testes; a wiki aponta para ela |
+| Alcance do fluxo | Até tasks e análise, sem execução | Confirmado | Nenhum código alterado neste ciclo |
+
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/privacidade-e-lgpd/prd.md).
 ---
 
 <a id="prd-protecao-acesso-autenticacao"></a>
@@ -4663,6 +5046,198 @@ Nenhuma decisão de produto bloqueante identificada. A disponibilidade efetiva d
 | Métrica | Branches por módulo, sem compensação | Autonomia delegada | Os totais críticos são reportados separados do gate de 70%. |
 
 > Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/qualidade-critica-e-acessibilidade/prd.md).
+---
+
+<a id="prd-qualidade-e-releases-unidade-2"></a>
+
+## PRD: Qualidade verificável, cobertura de 90% e higiene de releases
+
+- Status: aprovado
+- Issue: #557
+- Responsável: Nathan
+- Atualizado em: 2026-12-10
+- Validação de descoberta: confirmada
+
+**Contexto e problema**
+
+Quatro pendências da Unidade 2 têm o mesmo domínio: a qualidade e a rastreabilidade que o repositório comprova a quem avalia.
+
+- **Code Quality sem nota publicada (#556).** O workflow dinâmico de Code Quality e o CodeQL passam, e há 0 alertas abertos de code scanning e de Dependabot. Mesmo assim, não há evidência da nota "Good" ou superior. A API de métricas responde 404, e o README não tem badge de qualidade nem de vulnerabilidades.
+- **Cobertura geral abaixo da meta (#557).** O gate geral exige 70% de branches por módulo (`check_coverage.py`, `MINIMUM_PERCENT = 70`). A medição de 04/12 (run 47318031126) é de 81,45% no backend (3121/3832) e 82,55% no frontend (3070/3719). Os componentes críticos já têm gate de 90%. A wiki (`Plano-de-Testes.md`) fala em meta de 80% e não menciona o gate de críticos.
+- **Artefatos de build versionados (#561).** 159 arquivos de `backend/Tests/bin` e `obj` continuam versionados em `develop` e `main`. A remoção da #495 foi validada só localmente e nunca entrou em commit, e não há verificação na CI.
+- **Releases históricas inconsistentes (#562).** A tag `1.0.1` não tem release, `v1.0.0` é um rascunho e há imagens órfãs no GHCR. A matriz de exceções da #491 existe apenas em `.codex/docs/specs/rastreabilidade-de-releases/evidencias/T004.md`, sem visibilidade pública.
+
+**Objetivo e métricas de sucesso**
+
+- Cobertura de branches de no mínimo 90% no frontend e no backend, com gate de 90% na CI ao fim do PRD.
+- Nota de Code Quality igual ou superior a "Good", com evidência datada, e badges de qualidade e de vulnerabilidades no README.
+- Zero arquivos de `bin/` ou `obj/` versionados, com uma verificação na CI que impede o retorno.
+- Toda tag com release publicada ou exceção pública documentada, e nenhum rascunho de release antigo.
+
+**Usuários e jornadas**
+
+- **Avaliador:** abre o README e a wiki e confere qualidade, cobertura e releases sem precisar de acesso privilegiado.
+- **Pessoa contribuidora:** recebe na CI o bloqueio quando a cobertura cai abaixo do gate ou quando versiona um artefato de build.
+- **Equipe de release:** publica versões sem herdar inconsistências históricas sem explicação.
+
+**Escopo**
+
+**Incluído**
+
+- Testes de comportamento novos nos módulos com menos cobertura de branches, até 90% nos dois módulos.
+- Gate geral elevado em etapas até 90%, com o badge e a wiki alinhados.
+- Evidência da nota de Code Quality e badges de qualidade e de vulnerabilidades.
+- Remoção dos artefatos `bin` e `obj` do índice, regra de ignore na raiz e verificação na CI.
+- Release histórica para a tag `1.0.1`, remoção do rascunho `v1.0.0` e publicação da matriz de exceções no CHANGELOG e na wiki.
+
+**Fora de escopo**
+
+- Apagar ou republicar imagens no GHCR (irreversível; apenas documentar).
+- Excluir arquivos do cálculo de cobertura para inflar o número.
+- Mudar o gate de 90% dos componentes críticos.
+- Reescrever o histórico do Git.
+
+**Requisitos funcionais**
+
+**RF-001 — Cobertura geral de 90%**
+
+A cobertura de branches medida na CI chega a pelo menos 90% em cada módulo (frontend e backend), com testes que verificam comportamento.
+
+**RF-002 — Gate geral de 90%**
+
+O gate geral da CI exige 90% de branches por módulo. O badge muda de cor com base no mesmo limiar, e a wiki documenta meta, gate e números.
+
+**RF-003 — Evidência da nota de Code Quality**
+
+Uma evidência versionada mostra a nota de Code Quality por categoria, com data, commit e origem, e fica referenciada no índice de evidências da Unidade 2.
+
+**RF-004 — Badges de qualidade e vulnerabilidades**
+
+O README exibe um badge de qualidade e um de vulnerabilidades, ambos ligados a uma fonte verificável.
+
+**RF-005 — Sem artefatos de build versionados**
+
+Nenhum arquivo em diretórios `bin/` ou `obj/` de projetos .NET está versionado, e a CI falha se algum for adicionado.
+
+**RF-006 — Releases históricas consistentes**
+
+Toda tag tem uma release publicada ou uma exceção pública. A tag `1.0.1` tem release histórica, o rascunho `v1.0.0` deixa de existir e a matriz de exceções aparece no CHANGELOG e na wiki.
+
+**Requisitos não funcionais**
+
+**RNF-001 — Integridade da medição**
+
+Nenhum arquivo de código de produção é excluído do cálculo de cobertura, e nenhum teste é pulado, removido ou enfraquecido para atingir a meta.
+
+**RNF-002 — Tempo de CI**
+
+A CI não fica mais de 20% mais lenta, comparando a mediana de duração do `container-ci.yml` antes e depois.
+
+**RNF-003 — Operações externas reversíveis**
+
+Mudanças no GitHub (releases e rascunhos) só acontecem com autorização explícita na execução e são registradas com o estado anterior, para permitir restauração.
+
+**Critérios de aceitação**
+
+**CA-001 — Cobertura atingida (RF-001, RNF-001)**
+
+- Dada a CI de um PR para `develop` ao fim do PRD
+- Quando o job Coverage policy roda
+- Então frontend e backend medem cada um ≥ 90% de branches, sem nova exclusão no `vite.config.ts` ou no `collect_backend_coverage.py`
+- Falha observável: algum módulo abaixo de 90%, ou diff com exclusão nova de arquivo de produção
+
+**CA-002 — Gate bloqueia regressão (RF-002)**
+
+- Dado um relatório de cobertura com 89,99% de branches em um módulo
+- Quando `check_coverage.py` roda
+- Então o script sai com código 1 e indica o módulo abaixo do gate
+- Falha observável: saída 0 com 89,99%
+
+**CA-003 — Badge e wiki alinhados (RF-002)**
+
+- Dado o push em `develop` com os dois módulos ≥ 90%
+- Quando os badges são publicados e a wiki é consultada
+- Então o badge fica verde só a partir de 90%, e o Plano de Testes informa gate e meta de 90% e o gate de críticos
+- Falha observável: badge verde abaixo de 90%, ou wiki citando 70%/80%
+
+**CA-004 — Evidência de Code Quality (RF-003)**
+
+- Dado o painel de Code Quality do repositório
+- Quando a evidência é registrada em `docs/entregas/unidade-2/`
+- Então ela mostra nota ≥ "Good" por categoria, data e commit, e é citada em `validacao.md`
+- Falha observável: evidência sem data ou commit, ou nota abaixo de "Good" sem issue de correção aberta
+
+**CA-005 — Badges no README (RF-004)**
+
+- Dado o README em `develop`
+- Quando o avaliador clica nos badges de qualidade e de vulnerabilidades
+- Então cada um abre a fonte correspondente (painel de qualidade e alertas de segurança)
+- Falha observável: badge ausente, quebrado ou estático sem fonte
+
+**CA-006 — Artefatos removidos (RF-005)**
+
+- Dado `develop` após a entrega
+- Quando se executa `git ls-files | grep -E '(^|/)(bin|obj)/'`
+- Então não sai nenhuma linha, e build e testes do backend passam em checkout limpo
+- Falha observável: qualquer arquivo listado
+
+**CA-007 — CI impede retorno (RF-005)**
+
+- Dado um PR que versiona um arquivo em `backend/Tests/bin/`
+- Quando a CI roda
+- Então a verificação de artefatos falha e cita o caminho
+- Falha observável: CI verde com o artefato versionado
+
+**CA-008 — Releases reconciliadas (RF-006, RNF-003)**
+
+- Dada a lista de tags e releases do repositório
+- Quando a reconciliação termina
+- Então toda tag tem release publicada ou aparece na matriz de exceções pública, não há release em rascunho e o estado anterior está registrado em evidência
+- Falha observável: tag sem release e fora da matriz, ou rascunho `v1.0.0` ainda presente
+
+**CA-009 — Duração da CI preservada (RNF-002)**
+
+- Dada a mediana de duração do `container-ci.yml` nos 10 últimos runs de PR antes do PRD
+- Quando ela é comparada com os 10 primeiros runs após a entrega
+- Então o aumento é de no máximo 20%
+- Falha observável: mediana mais de 20% maior sem justificativa aprovada
+
+**Estratégia de validação**
+
+- Testes unitários dos scripts Python de gate e verificação (`.github/scripts/tests`).
+- Testes novos de comportamento em xUnit e Vitest para subir a cobertura.
+- Execução da CI em PR com os relatórios de cobertura.
+- Verificação manual registrada do painel de Code Quality.
+- Comandos `gh release list` e `gh api .../tags` antes e depois da reconciliação.
+
+**Dependências e riscos**
+
+- **Risco alto de esforço:** são cerca de 330 branches a cobrir no backend e 280 no frontend. Mitigação: um ranking por arquivo a partir do relatório HTML orienta tarefas por módulo, e o gate sobe em etapas (80% → 85% → 90%).
+- A nota de Code Quality só é visível na interface do GitHub. A captura é manual, feita por alguém com acesso ao painel.
+- Gate de 90% pode travar PRs de outras frentes durante a transição. Por isso, o gate final só sobe depois que a medição em `develop` já passou de 90%.
+- A tarefa de releases depende de autorização explícita para mutações no GitHub.
+
+**Suposições**
+
+- O painel de Code Quality do GitHub mostra uma nota por categoria acessível aos mantenedores.
+- Shields.io consegue gerar um badge de vulnerabilidades a partir de uma fonte pública, ou é gerado um badge estático no ramo `coverage` com o valor atualizado pela CI.
+
+**Perguntas abertas**
+
+Nenhuma bloqueante.
+
+**Decisões da validação de descoberta**
+
+| Decisão | Recomendação | Resposta confirmada | Impacto |
+|---|---|---|---|
+| Agrupamento | Um PRD para #556, #557, #561 e #562 | Confirmado | Uma frente de qualidade e higiene |
+| Meta e gate de cobertura | Gate 80% já, meta 90% | Gate de 90% ao fim do PRD | Gate sobe em etapas e chega a 90%; mais testes necessários |
+| Legado de releases | Corrigir o que é reversível | Confirmado | Release 1.0.1, remoção do rascunho, exceções públicas; GHCR só documentado |
+| Issue principal | #557 (maior esforço) | Registrado | Demais issues em Dependências; tarefas citam a issue específica |
+
+Issues relacionadas: #556, #561, #562.
+
+> Fonte: [PRD versionado no repositório principal](https://github.com/ifpebj-ti/lab-solos/blob/develop/.codex/docs/specs/qualidade-e-releases-unidade-2/prd.md).
 ---
 
 <a id="prd-rastreabilidade-de-releases"></a>
