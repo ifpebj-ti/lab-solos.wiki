@@ -22,7 +22,7 @@ Este documento tem como objetivo definir os requisitos de segurança necessário
 
 ### 2. Proteção de Dados
 
-- **RS-05**: Todos os dados sensíveis (credenciais, informações pessoais, estoque, histórico de empréstimos) devem ser armazenados em formato criptografado no banco de dados.
+- **RS-05**: Credenciais e conteúdos de recuperação de acesso devem ser protegidos no armazenamento: senhas e identificadores de sessão guardados somente como hash, e conteúdo de recuperação de acesso e aviso de troca de e-mail cifrados. Os demais dados pessoais (nome, e-mail, telefone, empréstimos, notificações) não são cifrados por campo no banco; sua proteção vem do controle de acesso por função, da rede privada do banco e da auditoria. A cifragem de todo o banco em repouso não foi verificada e não é afirmada. Ver [Privacidade e LGPD](https://github.com/ifpebj-ti/lab-solos/wiki/Privacidade-e-LGPD).
 - **RS-06**: A comunicação entre o cliente (navegador) e o servidor deve ser protegida por SSL/TLS para garantir a integridade e confidencialidade dos dados transmitidos.
 - **RS-07**: O sistema deve criptografar todas as senhas de usuários usando algoritmos seguros (ex: bcrypt ou Argon2).
 - **RS-08**: Logs de auditoria devem ser mantidos para rastrear alterações em dados críticos, como ajustes no estoque, cadastro e exclusão de usuários, empréstimos e devoluções de insumos.

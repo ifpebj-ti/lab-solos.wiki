@@ -7,7 +7,7 @@ Commit da aplicacao: 790ee6bd8a1a32ff7e5519d591b73931f537657b
 > **Revisão:** 22/09/2026<br>
 > **Responsável pela revisão:** execução documental da T009<br>
 > **Referência da aplicação:** [`790ee6bd8a1a32ff7e5519d591b73931f537657b`](https://github.com/ifpebj-ti/lab-solos/tree/790ee6bd8a1a32ff7e5519d591b73931f537657b)<br>
-> **Documento relacionado:** [Modelagem de Ameaças do LabOn](Modelagem-de-Ameaça.md)<br>
+> **Documento relacionado:** [Modelagem de Ameaças do LabOn](Modelagem-de-Ameaça.md) e [Privacidade e LGPD](https://github.com/ifpebj-ti/lab-solos/wiki/Privacidade-e-LGPD)<br>
 > **Estado:** processo e controles conferidos documentalmente; a execução de CI, a instalação de teste e as confirmações reservadas não são presumidas.
 
 ## Propósito e linguagem de estado

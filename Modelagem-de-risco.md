@@ -43,7 +43,7 @@ Este documento de modelagem de ameaças identifica as principais vulnerabilidade
 
    - *Vulnerabilidades:* Falta de proteção para dados pessoais e de empréstimo armazenados.
    - *Riscos:* Exposição de informações de usuários e rastreamento inadequado de insumos.
-   - *Mitigação:* Criptografia de dados sensíveis no banco de dados, controle de acesso baseado em funções para visualização de dados.
+   - *Mitigação:* Controle de acesso baseado em funções para visualização de dados, auditoria e proteção de credenciais (hash de senha, hash de identificadores de sessão e conteúdo de recuperação de acesso cifrado). Dados pessoais comuns não são cifrados por campo no banco. Ver [Privacidade e LGPD](https://github.com/ifpebj-ti/lab-solos/wiki/Privacidade-e-LGPD).
 
 6. **Falta de Monitoramento de Vulnerabilidades no Sistema**
 
@@ -94,7 +94,7 @@ As ameaças identificadas foram avaliadas com base em sua gravidade e probabilid
 
 ### Exposição de Dados Sensíveis
 
-- Criptografia de dados em trânsito e em repouso.
+- Proteção em trânsito por TLS, hash de senha e de identificadores de sessão e conteúdo de recuperação de acesso cifrado. A cifragem de todos os dados em repouso não foi verificada e não é afirmada.
 - Controle rigoroso de quem pode visualizar os históricos de empréstimos e informações sensíveis no sistema.
 - Implementação de logs de auditoria para monitorar o acesso a dados sensíveis.
 
